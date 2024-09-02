@@ -9,38 +9,33 @@ import Foundation
 
 struct EarningsCalculator {
     static func calculateCurrentEarned(startTime: Date, endTime: Date, hourlyWage: Double) -> (earned: Double, showCongratulations: Bool) {
-        let currentTime = Date()
-        let calendar = Calendar.current
+        let now = Date()
 
-        // Get the current date and last reset date
-        let currentDate = calendar.startOfDay(for: currentTime)
-        let lastResetDate = UserDefaults.standard.object(forKey: "lastResetDate") as? Date ?? Date.distantPast
+        // Determine if the congratulations message should be shown
+        let showCongratulations = now > endTime
         
-        // Check if the current date is different from the last reset date
-        if currentDate > lastResetDate {
-            // Update the last reset date in UserDefaults
-            UserDefaults.standard.set(currentDate, forKey: "lastResetDate")
-            
-            return (0.0, false) // Reset earnings and congratulations at the start of a new day
+        // If now is after endTime, calculate the earnings from startTime to endTime
+        if now > endTime {
+            let timeInterval = endTime.timeIntervalSince(startTime)
+            let earned = timeInterval / 3600 * hourlyWage
+            return (earned, showCongratulations)
         }
 
-        var elapsedTime: TimeInterval
-        
-        // Check if the current time has passed the endTime
-        if currentTime > endTime {
-            elapsedTime = endTime.timeIntervalSince(startTime) // Calculate up to the endTime
-        } else {
-            elapsedTime = currentTime.timeIntervalSince(startTime) // Calculate up to the current time
+        // If now is before startTime or after endTime, earnings should be 0
+        guard now > startTime && now < endTime else {
+            return (0.0, showCongratulations)
         }
 
-        let elapsedHours = elapsedTime / 3600.0
-        let earned = elapsedHours * hourlyWage
+        // Calculate the time interval between startTime and now
+        let timeInterval = now.timeIntervalSince(startTime)
 
-        // Show congratulations if the current time is greater than endTime
-        let showCongratulations = currentTime > endTime
-        
+        // Calculate the earnings
+        let earned = timeInterval / 3600 * hourlyWage
+
         return (earned, showCongratulations)
     }
 }
+
+
 
 

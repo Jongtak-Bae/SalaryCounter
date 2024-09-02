@@ -35,33 +35,35 @@ struct SalaryCounterWidgetView: View,Identifiable {
                             .font(.subheadline)
                             .foregroundColor(.white)
                             .multilineTextAlignment(.center)
+                            .foregroundColor(.white.opacity(0.8))
                         
                         Text(localCurrencySymbol ?? "$")
-                            .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
-                            .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
+                            .font(.largeTitle)
+                            .fontWeight(.medium)
                             .foregroundColor(.white)
                         + Text((String(format: "%.2f", entry.currentEarned)))
-                            .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
-                            .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
+                            .font(.largeTitle)
+                            .fontWeight(.medium)
                             .foregroundColor(.white)
                         
                     } else {
+                        Spacer()
                         Text("You have earned")
                             .font(.subheadline)
                             .padding(.top,20)
                             .foregroundColor(.white.opacity(0.8))
                         //.background(.blue)
                         Text(localCurrencySymbol ?? "$")
-                            .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
-                            .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
+                            .font(.largeTitle)
+                            .fontWeight(.medium)
                             .foregroundColor(.white)
                         + Text((String(format: "%.2f", entry.currentEarned)))
-                            .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
-                            .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
+                            .font(.largeTitle)
+                            .fontWeight(.medium)
                             .foregroundColor(.white)
                         //.background(.yellow)
                         ZStack {
-                            CircularProgressView(progress: entry.progress/2, startColor: .yellow, endColor: .yellow)
+                            CircularProgressView(progress: entry.progress/2, startColor: Color(hex: 0xFCF438), endColor: Color(hex: 0xFCF438))
                                 .frame(width: 124, height: 80)
                                 .offset(y:10)
                                 .unredacted()
@@ -89,13 +91,13 @@ struct SalaryCounterWidgetView: View,Identifiable {
                             .foregroundColor(.white)
                             .multilineTextAlignment(.center)
                         Text(localCurrencySymbol ?? "$")
-                            .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
-                            .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
+                            .font(.title)
+                            .fontWeight(.medium)
                             .foregroundColor(.white)
                         
                         + Text((String(format: "%.2f", entry.currentEarned)))
                             .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
-                            .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
+                            .fontWeight(.medium)
                             .foregroundColor(.white)
                     } else {
                         
@@ -106,12 +108,12 @@ struct SalaryCounterWidgetView: View,Identifiable {
                             
                        
                             Text(localCurrencySymbol ?? "$")
-                                .font(.title2)
-                                .fontWeight(.bold)
+                                .font(.title)
+                                .fontWeight(.medium)
                                 .foregroundColor(.white)
                             + Text((String(format: "%.2f", entry.currentEarned)))
-                                .font(.title2)
-                                .fontWeight(.bold)
+                                .font(.title)
+                                .fontWeight(.medium)
                                 .foregroundColor(.white)
                           
                             LazyVGrid(columns: columns, spacing: 0) {
@@ -139,30 +141,30 @@ struct SalaryCounterWidgetView: View,Identifiable {
                             .multilineTextAlignment(.center)
                         Text(localCurrencySymbol ?? "$")
                             .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
-                            .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
+                            .fontWeight(.medium)
                             .foregroundColor(.white.opacity(0.9))
                         + Text((String(format: "%.2f", entry.currentEarned)))
                             .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
-                            .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
+                            .fontWeight(.medium)
                             .foregroundColor(.white.opacity(0.8))
                     } else {
                         let columns = [
                             GridItem(.adaptive(minimum: 6))//min size to fit the emojis
                         ]
                         
-                        VStack(alignment: .leading){
+                        VStack(alignment: .center){
                             Text("You have earned")
                                 .font(.footnote)
                                 .foregroundColor(.white.opacity(0.6))
                             
                        
                             Text(localCurrencySymbol ?? "$")
-                                .font(.title2)
-                                .fontWeight(.bold)
+                                .font(.title)
+                                .fontWeight(.medium)
                                 .foregroundColor(.white.opacity(0.9))
                             + Text((String(format: "%.2f", entry.currentEarned)))
-                                .font(.title2)
-                                .fontWeight(.bold)
+                                .font(.title)
+                                .fontWeight(.medium)
                                 .foregroundColor(.white.opacity(0.9))
                           
                             LazyVGrid(columns: columns, spacing: 0) {

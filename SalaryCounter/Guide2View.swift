@@ -19,7 +19,7 @@ struct Guide2View: View {
                         Image("guide2-1", label: Text("guide2-1"))
                         HStack{
                             Image(systemName: "1.circle.fill")
-                            Text("Touch and hold an empty area until the apps jiggle")
+                            Text("Lock and charge your phone, put it in landscape orientation.")
                         }
                     }
                     VStack(spacing: 100){
@@ -27,7 +27,7 @@ struct Guide2View: View {
                         Image("guide2-2", label: Text("guide2-2"))
                         HStack{
                             Image(systemName: "2.circle.fill")
-                            Text("Tap the Add button \(Image(systemName: "plus")) in the upper-left corner.")
+                            Text("Press and hold any of the widget")
                         }
                     }
                     VStack(spacing: 100){
@@ -35,7 +35,7 @@ struct Guide2View: View {
                         Image("guide2-3", label: Text("guide2-3"))
                         HStack{
                             Image(systemName: "3.circle.fill")
-                            Text("Search Salary Counter or find from the list, then tap Add Widget.")
+                            Text("Tap the \(Image(systemName: "plus")) button on the top left corner and search for MotivCount.")
                         }
                     }
                     VStack(spacing: 100){
@@ -43,7 +43,7 @@ struct Guide2View: View {
                         Image("guide2-4", label: Text("guide2-4"))
                         HStack{
                             Image(systemName: "4.circle.fill")
-                            Text("Touch and hold the widget on the home screen to edit Widget face")
+                            Text("Add it to the widget page")
                         }
                     }
                     VStack(spacing: 100){
@@ -51,7 +51,7 @@ struct Guide2View: View {
                         Image("guide2-5", label: Text("guide2-5"))
                         HStack{
                             Image(systemName: "5.circle.fill")
-                            Text("Touch and hold the widget on the home screen to edit Widget face")
+                            Text("Tap the widget again to choose widget faces")
                         }
                     }
                    

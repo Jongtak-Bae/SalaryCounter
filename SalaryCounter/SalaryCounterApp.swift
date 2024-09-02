@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct SalaryCounterApp: App {
+   
     var body: some Scene {
         WindowGroup {
             ContentView()
+              
+                }
         }
     }
-}
+

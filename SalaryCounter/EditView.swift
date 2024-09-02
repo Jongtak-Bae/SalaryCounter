@@ -2,11 +2,16 @@ import SwiftUI
 import WidgetKit
 
 struct EditView: View {
-    @Binding var monthlyWage: Double
-    @Binding var workHoursPerDay: Double
-    @Binding var workDaysPerWeek: Double
-    @Binding var startTime: Date
-    @Binding var endTime: Date
+    @Environment(\.presentationMode) var presentationMode
+    
+    @Binding var monthlyWage: Double //get from user input and pass to home view
+    @Binding var workHoursPerDay: Double//get from user input and pass to home view
+    @Binding var workDaysPerWeek: Double //get from user input and pass to home view
+   
+    @Binding var startTime: Date//get from user input and pass to home view
+    @Binding var endTime: Date//get from user input and pass to home view
+    
+    @Binding var hourlyWage: Double // this should be calcaulated by user input
     
     @State private var monthlyWageText: String = ""
     @State private var workHoursPerDayText: String = ""
@@ -23,9 +28,9 @@ struct EditView: View {
     }
     
     
-    @Binding var hourlyWage: Double
+   
     
-    @Environment(\.presentationMode) var presentationMode
+   
     
     var body: some View {
         NavigationView {
@@ -44,7 +49,7 @@ struct EditView: View {
                                 .textFieldStyle(RoundedBorderTextFieldStyle())
                                 .focused($focusedField, equals: .monthlyWage)
                                 .onChange(of: monthlyWageText) {
-                                    if let value = Double($0) {
+                                    if let value = Double(monthlyWageText) {
                                         monthlyWage = value
                                     }
                                 }
@@ -84,7 +89,7 @@ struct EditView: View {
                             .textFieldStyle(RoundedBorderTextFieldStyle())
                             .focused($focusedField, equals: .workHoursPerDay)
                             .onChange(of: workHoursPerDayText) {
-                                if let value = Double($0) {
+                                if let value = Double(workHoursPerDayText) {
                                     workHoursPerDay = value
                                 }
                             }
@@ -156,6 +161,14 @@ struct EditView: View {
         }
     }
     
+    private func calculateHourlyWage()-> Double{
+        let workDaysPerMonth = workDaysPerWeek * 4
+        hourlyWage = monthlyWage / (workHoursPerDay * workDaysPerMonth)
+        
+        return hourlyWage
+        
+        
+    }
     private func saveSettings() {
         hideKeyboard()
         hourlyWage = calculateHourlyWage()
@@ -168,8 +181,6 @@ struct EditView: View {
         sharedDefaults?.set(hourlyWage, forKey: "hourlyWage")
         sharedDefaults?.set(startTime, forKey: "startTime")
         sharedDefaults?.set(endTime, forKey: "endTime")
-        let hourlywagefromuserdefault = sharedDefaults?.double(forKey: "hourlyWage")
-        print( "hourlywagefromuserdefault is \(hourlywagefromuserdefault ?? 0.0)")
         WidgetCenter.shared.reloadAllTimelines()
     }
     
@@ -184,14 +195,7 @@ struct EditView: View {
         
     }
     
-    private func calculateHourlyWage()-> Double{
-        let workDaysPerMonth = workDaysPerWeek * 4
-        hourlyWage = monthlyWage / (workHoursPerDay * workDaysPerMonth)
-        print(hourlyWage)
-        return hourlyWage
-        
-        
-    }
+  
     
 }
 struct SettingsView_Previews: PreviewProvider {

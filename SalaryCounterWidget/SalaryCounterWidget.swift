@@ -143,7 +143,7 @@ struct WidgetBackground: ShapeStyle, View {
     var colors: [Color] {
         switch entry.widgetTypes.name {
         case "Progress Ring":
-            return [Color(hex: 0x34A318), Color(hex: 0x46C527)]
+            return [Color(hex: 0x46C527), Color(hex: 0x34A318)]
         case "Money Money":
             return [Color(hex: 0x8A56DE), Color(hex: 0x6F3FBE)]
         case "Progress Dot":
