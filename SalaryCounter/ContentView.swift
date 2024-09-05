@@ -1,6 +1,6 @@
 import SwiftUI
 import WidgetKit
-
+import StoreKit
 struct ContentView: View {
     // Store a flag that triggers if the welcome screen should show in `UserDefaults`.
     @AppStorage("showWelcome") var showWelcome: Bool = true
@@ -41,8 +41,16 @@ struct HomeView: View {
     @AppStorage("hourlyWage") private var hourlyWage: Double = 25.0 // store hourlywage in appstorage otherwise it gets reset after force quit
     @AppStorage("currentEarned") private var currentEarned: Double = 0.0
     
-    @State private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
-    @State private var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600)
+    @State private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600) {
+        didSet {
+            saveStartAndEndTimeToUsersDefaults()
+          }
+    }
+    @State private var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600){
+        didSet {
+            saveStartAndEndTimeToUsersDefaults()
+          }
+    }
     
     
    
@@ -74,10 +82,13 @@ struct HomeView: View {
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 150))]
     
+    @StateObject private var store = Store()
+    @State private var showProductView = false
     var body: some View {
         NavigationStack {
             ScrollView {
-               
+                
+    
                 Spacer()
                 if selectedWidgetViewList.count == 1 {
                     HStack {
@@ -181,13 +192,16 @@ struct HomeView: View {
             
         }
         .onAppear(){
-            
-            
+            //print("Start Time is \(startTime)")
+            checkForDateChange()
+            progress = calculateProgress()
+            checkForMidnightReset()
+            updateEarnings()
             WidgetCenter.shared.reloadAllTimelines()
             getSelectedWidgetListInUserDefaults(selectedWidgetViewList: selectedWidgetViewList)
             getStartAndEndTimeinUserDefaults()
             //startEarningsCalculation()
-            
+            //print("Start Time in userdefaults is \(startTime)")
             
         }
         
@@ -269,6 +283,7 @@ struct HomeView: View {
   
     
     private func checkForMidnightReset() {
+       
         let now = Date()
         if isMidnight(now: now) && !Calendar.current.isDate(now, inSameDayAs: lastResetDate) {
             resetEarnings()
@@ -303,10 +318,43 @@ struct HomeView: View {
         progress = 0.0
         lastResetDate = Date()
         print("Earnings reset at midnight.")
+        
+        // Save updated start and end times
+        saveStartAndEndTimeToUsersDefaults()
     }
 
-    
-   
+    // Check if the day has passed and update startTime and endTime if necessary
+     private func checkForDateChange() {
+         let now = Date()
+         let calendar = Calendar.current
+
+         // Check if the current day is different from the day when startTime and endTime were last set
+         if !calendar.isDate(now, inSameDayAs: lastResetDate) {
+             updateStartAndEndTimesForToday()
+         } else {
+//             // If it's the same day, load from UserDefaults
+//             startTime = storedStartTime
+//             endTime = storedEndTime
+         }
+     }
+    // Update startTime and endTime for the current day
+      private func updateStartAndEndTimesForToday() {
+          let calendar = Calendar.current
+          let now = Date()
+
+          // Update startTime and endTime for today
+          let todayStartTime = calendar.startOfDay(for: now).addingTimeInterval(9 * 3600)
+          let todayEndTime = calendar.startOfDay(for: now).addingTimeInterval(17 * 3600)
+
+          startTime = todayStartTime
+          endTime = todayEndTime
+
+          // Save to UserDefaults
+          saveStartAndEndTimeToUsersDefaults()
+          lastResetDate = now
+
+          print("startTime and endTime updated for the new day.")
+      }
     
     private func removeWidgetFromSelected(currentWidgetViewName: String) {
         var tempList = selectedWidgetViewList
@@ -368,14 +416,5 @@ extension Date: RawRepresentable {
         self = Date(timeIntervalSinceReferenceDate: Double(rawValue) ?? 0.0)
     }
 }
-
-
-
-
-
-
-
-
-
 
 

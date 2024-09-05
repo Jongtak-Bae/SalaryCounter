@@ -19,6 +19,12 @@
 		B1287A2F2C580B7B00D0B0C6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1CF22B92C514DD200782F9A /* ContentView.swift */; };
 		B16779F12C60E53400002F98 /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16779F02C60E53400002F98 /* CircularProgressView.swift */; };
 		B16779F22C60E53400002F98 /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16779F02C60E53400002F98 /* CircularProgressView.swift */; };
+		B173EF862C8608EE00BDEA67 /* MotivCount+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = B173EF852C8608EE00BDEA67 /* MotivCount+View.swift */; };
+		B173EF872C8608EE00BDEA67 /* MotivCount+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = B173EF852C8608EE00BDEA67 /* MotivCount+View.swift */; };
+		B173EF892C87206E00BDEA67 /* MotivCountPlusConfiguration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B173EF882C87206E00BDEA67 /* MotivCountPlusConfiguration.storekit */; };
+		B173EF8A2C87206E00BDEA67 /* MotivCountPlusConfiguration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B173EF882C87206E00BDEA67 /* MotivCountPlusConfiguration.storekit */; };
+		B173EF8C2C87213E00BDEA67 /* IAPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B173EF8B2C87213E00BDEA67 /* IAPManager.swift */; };
+		B173EF8D2C87213E00BDEA67 /* IAPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B173EF8B2C87213E00BDEA67 /* IAPManager.swift */; };
 		B19B79002C7B4F09007EDAC5 /* EarningsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B78FF2C7B4F09007EDAC5 /* EarningsCalculator.swift */; };
 		B19B79012C7B4F09007EDAC5 /* EarningsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B78FF2C7B4F09007EDAC5 /* EarningsCalculator.swift */; };
 		B19B79032C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B79022C7B7473007EDAC5 /* SalaryCounterWidgetView.swift */; };
@@ -96,6 +102,9 @@
 		B1287A322C582D0C00D0B0C6 /* SalaryCounter.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SalaryCounter.entitlements; sourceTree = "<group>"; };
 		B1287A332C582D4100D0B0C6 /* SalaryCounterWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SalaryCounterWidgetExtension.entitlements; sourceTree = "<group>"; };
 		B16779F02C60E53400002F98 /* CircularProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgressView.swift; sourceTree = "<group>"; };
+		B173EF852C8608EE00BDEA67 /* MotivCount+View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MotivCount+View.swift"; sourceTree = "<group>"; };
+		B173EF882C87206E00BDEA67 /* MotivCountPlusConfiguration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = MotivCountPlusConfiguration.storekit; sourceTree = "<group>"; };
+		B173EF8B2C87213E00BDEA67 /* IAPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManager.swift; sourceTree = "<group>"; };
 		B19B78FF2C7B4F09007EDAC5 /* EarningsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarningsCalculator.swift; sourceTree = "<group>"; };
 		B19B79022C7B7473007EDAC5 /* SalaryCounterWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalaryCounterWidgetView.swift; sourceTree = "<group>"; };
 		B19B79052C7BBCA2007EDAC5 /* ProgressCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressCalculator.swift; sourceTree = "<group>"; };
@@ -194,6 +203,9 @@
 				B16779F02C60E53400002F98 /* CircularProgressView.swift */,
 				B19B79052C7BBCA2007EDAC5 /* ProgressCalculator.swift */,
 				B1CF22BB2C514DD500782F9A /* Assets.xcassets */,
+				B173EF852C8608EE00BDEA67 /* MotivCount+View.swift */,
+				B173EF882C87206E00BDEA67 /* MotivCountPlusConfiguration.storekit */,
+				B173EF8B2C87213E00BDEA67 /* IAPManager.swift */,
 				B1CF22BD2C514DD500782F9A /* Preview Content */,
 			);
 			path = SalaryCounter;
@@ -290,6 +302,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B1287A262C580B2900D0B0C6 /* Assets.xcassets in Resources */,
+				B173EF8A2C87206E00BDEA67 /* MotivCountPlusConfiguration.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -298,6 +311,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B1CF22BF2C514DD500782F9A /* Preview Assets.xcassets in Resources */,
+				B173EF892C87206E00BDEA67 /* MotivCountPlusConfiguration.storekit in Resources */,
 				B1CF22BC2C514DD500782F9A /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -315,6 +329,8 @@
 				B19B79042C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */,
 				B107C9E52C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift in Sources */,
 				B19B79012C7B4F09007EDAC5 /* EarningsCalculator.swift in Sources */,
+				B173EF872C8608EE00BDEA67 /* MotivCount+View.swift in Sources */,
+				B173EF8D2C87213E00BDEA67 /* IAPManager.swift in Sources */,
 				B107C9E82C62BB3C000A2F7E /* SalaryCounterWidgetProvider.swift in Sources */,
 				B1287A2F2C580B7B00D0B0C6 /* ContentView.swift in Sources */,
 				B19B79072C7BBCA2007EDAC5 /* ProgressCalculator.swift in Sources */,
@@ -333,6 +349,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B173EF8C2C87213E00BDEA67 /* IAPManager.swift in Sources */,
 				DC24E8CF2C63ECD9004CE700 /* WidgetTypeIntent.swift in Sources */,
 				B1D8B4B42C637A9700281594 /* SalaryCounterWidgetEntry.swift in Sources */,
 				B19B79062C7BBCA2007EDAC5 /* ProgressCalculator.swift in Sources */,
@@ -341,6 +358,7 @@
 				B19B79032C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */,
 				B1CF22BA2C514DD200782F9A /* ContentView.swift in Sources */,
 				DC8609752C75214C0040C215 /* Guide2View.swift in Sources */,
+				B173EF862C8608EE00BDEA67 /* MotivCount+View.swift in Sources */,
 				B19B79002C7B4F09007EDAC5 /* EarningsCalculator.swift in Sources */,
 				B16779F12C60E53400002F98 /* CircularProgressView.swift in Sources */,
 				DC8609302C729F370040C215 /* EditView.swift in Sources */,
