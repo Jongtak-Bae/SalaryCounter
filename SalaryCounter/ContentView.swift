@@ -77,17 +77,16 @@ struct HomeView: View {
     
     
     // Track when the last reset happened
-    @AppStorage("lastResetDate") private var lastResetDate: Date = Date()
+    @AppStorage("lastResetDate") private var lastResetDate: Date?
     //timer that fires every sec
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 150))]
     
-    @StateObject private var store = Store()
     @State private var showProductView = false
     var body: some View {
         NavigationStack {
             ScrollView {
-                
+           
     
                 Spacer()
                 if selectedWidgetViewList.count == 1 {
@@ -186,23 +185,24 @@ struct HomeView: View {
         }
         // Trigger the update every sec the timer fires
         .onReceive(timer) { _ in
-            progress = calculateProgress()
-            checkForMidnightReset()
-            updateEarnings()
-            
+           checkForMidnightReset()
+           
+           updateEarnings()
+        progress = calculateProgress()
         }
         .onAppear(){
-            //print("Start Time is \(startTime)")
-            checkForDateChange()
-            progress = calculateProgress()
-            checkForMidnightReset()
-            updateEarnings()
-            WidgetCenter.shared.reloadAllTimelines()
-            getSelectedWidgetListInUserDefaults(selectedWidgetViewList: selectedWidgetViewList)
+            if lastResetDate == nil {
+                               // First launch, set the current date as lastResetDate
+                               lastResetDate = Date()
+                           }
             getStartAndEndTimeinUserDefaults()
-            //startEarningsCalculation()
-            //print("Start Time in userdefaults is \(startTime)")
+            checkForMidnightReset()
+            progress = calculateProgress()
+            updateEarnings()
+            getSelectedWidgetListInUserDefaults(selectedWidgetViewList: selectedWidgetViewList)
             
+            WidgetCenter.shared.reloadAllTimelines()
+           
         }
         
         .sheet(isPresented: $showEdit) {
@@ -283,75 +283,54 @@ struct HomeView: View {
   
     
     private func checkForMidnightReset() {
-       
-        let now = Date()
-        if isMidnight(now: now) && !Calendar.current.isDate(now, inSameDayAs: lastResetDate) {
-            resetEarnings()
-        }
-    }
-    
-    private func isMidnight(now: Date) -> Bool {
-        let components = Calendar.current.dateComponents([.hour, .minute], from: now)
-        return components.hour == 0 && components.minute == 0
-    }
-    
-    private func resetEarnings() {
-        // Extract the hour and minute components from the current start and end times
-        let startHour = Calendar.current.component(.hour, from: startTime)
-        let startMinute = Calendar.current.component(.minute, from: startTime)
-        let endHour = Calendar.current.component(.hour, from: endTime)
-        let endMinute = Calendar.current.component(.minute, from: endTime)
         
-        // Create new Date objects for today's date with the extracted hour and minute values
         let now = Date()
         let calendar = Calendar.current
-        let todayComponents = calendar.dateComponents([.year, .month, .day], from: now)
-        //change the startTime and endtime to be today's time after passing midnight
-        if let todayDate = calendar.date(from: todayComponents) {
-            startTime = calendar.date(bySettingHour: startHour, minute: startMinute, second: 0, of: todayDate) ?? startTime
-            endTime = calendar.date(bySettingHour: endHour, minute: endMinute, second: 0, of: todayDate) ?? endTime
-        }
-        
+        if !calendar.isDate(now, inSameDayAs: lastResetDate ?? Date()) {
+            resetEarnings()
+       } else {
+           print("date is not changed")
+       }
+    }
+    
+//    private func isMidnight(now: Date) -> Bool {
+//        let components = Calendar.current.dateComponents([.hour, .minute], from: now)
+//        return components.hour == 0 && components.minute == 0
+//    }
+    
+    private func resetEarnings() {
+      
+        updateStartAndEndTimesForToday()
         // Reset the earnings and related state
         currentEarned = 0.0
         showCongratulations = false
         progress = 0.0
         lastResetDate = Date()
-        print("Earnings reset at midnight.")
         
-        // Save updated start and end times
-        saveStartAndEndTimeToUsersDefaults()
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
-    // Check if the day has passed and update startTime and endTime if necessary
-     private func checkForDateChange() {
-         let now = Date()
-         let calendar = Calendar.current
-
-         // Check if the current day is different from the day when startTime and endTime were last set
-         if !calendar.isDate(now, inSameDayAs: lastResetDate) {
-             updateStartAndEndTimesForToday()
-         } else {
-//             // If it's the same day, load from UserDefaults
-//             startTime = storedStartTime
-//             endTime = storedEndTime
-         }
-     }
+    
     // Update startTime and endTime for the current day
       private func updateStartAndEndTimesForToday() {
-          let calendar = Calendar.current
+          // Extract the hour and minute components from the current start and end times
+          let startHour = Calendar.current.component(.hour, from: startTime)
+          let startMinute = Calendar.current.component(.minute, from: startTime)
+          let endHour = Calendar.current.component(.hour, from: endTime)
+          let endMinute = Calendar.current.component(.minute, from: endTime)
+          
+          // Create new Date objects for today's date with the extracted hour and minute values
           let now = Date()
-
-          // Update startTime and endTime for today
-          let todayStartTime = calendar.startOfDay(for: now).addingTimeInterval(9 * 3600)
-          let todayEndTime = calendar.startOfDay(for: now).addingTimeInterval(17 * 3600)
-
-          startTime = todayStartTime
-          endTime = todayEndTime
+          let calendar = Calendar.current
+          let todayComponents = calendar.dateComponents([.year, .month, .day], from: now)
+          //change the startTime and endtime to be today's time after passing midnight
+          if let todayDate = calendar.date(from: todayComponents) {
+              startTime = calendar.date(bySettingHour: startHour, minute: startMinute, second: 0, of: todayDate) ?? startTime
+              endTime = calendar.date(bySettingHour: endHour, minute: endMinute, second: 0, of: todayDate) ?? endTime
+          }
 
           // Save to UserDefaults
           saveStartAndEndTimeToUsersDefaults()
-          lastResetDate = now
 
           print("startTime and endTime updated for the new day.")
       }

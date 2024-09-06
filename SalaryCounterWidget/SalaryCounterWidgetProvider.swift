@@ -24,9 +24,9 @@ struct SalaryCounterWidgetProvider: AppIntentTimelineProvider {
 
         var entries: [SalaryCounterWidgetEntry] = []
         let currentDate = Date()
+        // if currentDate is still within today and if the hour and minute are both 0, which would indicate midnight.
+        let isMidnight = Calendar.current.isDateInToday(currentDate) && Calendar.current.component(.hour, from: currentDate) == 0 && Calendar.current.component(.minute, from: currentDate) == 0
 
-        // Check if it's past midnight, reset earnings if necessary
-        let isMidnight = Calendar.current.isDateInToday(currentDate) == false
         if isMidnight {
             // Reset currentEarned, showCongratulations, and progress
            
