@@ -9,36 +9,17 @@ import SwiftUI
 import StoreKit
 
 struct SettingsView: View {
+    // MARK: - Properties
     @Environment(\.openURL) var openURL
     @Environment(\.presentationMode) var presentationMode
-    @Environment(\.requestReview) var requestReview
-    @Binding var showGuideinSetting: Bool
+    @ObservedObject var storeManager: StoreManager
+    
+    @State private var showPayWallinSetting: Bool = false
     @State private var versionNumber: String = ""
     
+    @Binding var showGuideinSetting: Bool
     
-    
-  
-    func getAppVersion()->(){
-        if let text = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
-            versionNumber = text
-                    }
-        
-        
-    }
-    
-    func writeReview()->URL {
-        // Replace the placeholder value below with the App Store ID for your app.
-        // You can find the App Store ID in your app's product URL.
-        let url = "https://apps.apple.com/app/idYour App Store ID?action=write-review"
-
-
-        guard let writeReviewURL = URL(string: url) else {
-            fatalError("Expected a valid URL")
-        }
-        return writeReviewURL
-   
-    }
-    
+    // MARK: - Body
     var body: some View {
         NavigationStack{
             VStack{
@@ -51,14 +32,29 @@ struct SettingsView: View {
                         .foregroundColor(Color("Secondary"))
                 }
                 List {
+                    Section{
+                        NavigationLink{
+                            PaywallView(storeManager: storeManager)
+                        } label: {
+                            HStack() {
+                                Image(systemName: "dollarsign.circle.fill")
+                                    .resizable()
+                                    .frame(width: 26, height: 26)
+                                    .foregroundStyle(.white, .orange)
+                                
+                                Text("MotivCount+")
+                                    .foregroundColor(Color("Primary"))
+                                
+                            }
+                        }
+                    }
+                    
                     Section(header: Text("Helps")){
                         NavigationLink{
                             GuideView(showGuideinSetting: $showGuideinSetting)
                                 .onAppear(){
                                     showGuideinSetting = true
                                 }
-                            
-                            
                         } label: {
                             HStack() {
                                 Image(systemName: "plus.square.fill")
@@ -71,31 +67,23 @@ struct SettingsView: View {
                                 
                             }
                         }
-                            
-                           
-                            NavigationLink{
-                                Guide2View(showGuideinSetting: $showGuideinSetting)
-                                    .onAppear(){
-                                        showGuideinSetting = true
-                                    }
-                            } label: {
-                                HStack() {
-                                    Image(systemName: "platter.2.filled.ipad.landscape")
-                                        .resizable()
-                                        .frame(width: 26, height: 26)
-                                        .foregroundStyle(.green)
-                                    
-                                    Text("StandBy Widget")
-                                        .foregroundColor(Color("Primary"))
-                                    
+                        NavigationLink{
+                            Guide2View(showGuideinSetting: $showGuideinSetting)
+                                .onAppear(){
+                                    showGuideinSetting = true
                                 }
+                        } label: {
+                            HStack() {
+                                Image(systemName: "platter.2.filled.ipad.landscape")
+                                    .resizable()
+                                    .frame(width: 26, height: 26)
+                                    .foregroundStyle(.green)
+                                
+                                Text("StandBy Widget")
+                                    .foregroundColor(Color("Primary"))
                             }
-                            
-                            
-                            
-                            
-                          
                         }
+                    }
                     Section{
                         
                         Link(destination: writeReview(), label: {
@@ -107,13 +95,13 @@ struct SettingsView: View {
                                     Image(systemName: "hand.thumbsup.fill")
                                     .foregroundColor(.white)}
                                 .frame(width: 26, height: 26)
-                            
+                                
                                 Text("Rate Us")
                                     .foregroundColor(Color("Primary"))
-                              
+                                
                             }
                         })
-                       
+                        
                     }
                     Section{
                         Link(destination: URL(string: "https://sites.google.com/view/motivcountprivacypolicy/home")!, label: {
@@ -125,11 +113,9 @@ struct SettingsView: View {
                                 
                                 Text("Privacy Policy")
                                     .foregroundColor(Color("Primary"))
-                                
                             }
                             
                         })
-                        
                         Link(destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!, label: {
                             HStack {
                                 ZStack {
@@ -139,21 +125,14 @@ struct SettingsView: View {
                                     Image(systemName: "doc.plaintext")
                                     .foregroundColor(.white)}
                                 .frame(width: 26, height: 26)
-                                
-                                
                                 Text("Terms & Conditions")
                                     .foregroundColor(Color("Primary"))
-                                
-                                
                                 
                             }
                         }
                         )
-                   
                         
                     }
-                    
-                    
                     Section{
                         HStack() {
                             ZStack {
@@ -172,27 +151,6 @@ struct SettingsView: View {
                         }
                     }
                     
-                        
-                        
-                        
-                        
-                        //Send Email feedback.
-                        //                    HStack {
-                        //                        ZStack {
-                        //                            Image(systemName: "square.fill")
-                        //                                .resizable()
-                        //                                .foregroundColor(.orange)
-                        //                            Image(systemName: "envelope")
-                        //                            .foregroundColor(.white)}
-                        //                        .frame(width: 26, height: 26)
-                        //
-                        //                        Text("Send Feeback")
-                        //
-                        //                    }
-                        
-                    
-                    
-                    
                 }
                 .listStyle(.insetGrouped)
                 
@@ -204,23 +162,38 @@ struct SettingsView: View {
                             .foregroundColor(Color("Primary"))
                     }
                 )
-                //.navigationTitle("Settings")
                 
-               
             }
-            
             
         }
         .onAppear(){
             getAppVersion()
         }
-        
     }
+    
+    // MARK: - Functions
+    private func getAppVersion()->(){
+        if let text = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
+            versionNumber = text
+        }
+    }
+    
+    private func writeReview()->URL {
+        let appID = "6670250582"
+        let url = "https://apps.apple.com/app/id\(appID)?action=write-review"
+        guard let writeReviewURL = URL(string: url) else {
+            fatalError("Expected a valid URL")
+        }
+        return writeReviewURL
+    }
+    
 }
-    #Preview {
-        SettingsView(
-            showGuideinSetting: .constant(false)
-            
-        )
-    }
+// MARK: - Preview
+#Preview {
+    SettingsView(
+        storeManager: StoreManager(), showGuideinSetting: .constant(false)
+        
+    )
+}
+
 

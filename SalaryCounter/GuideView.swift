@@ -11,6 +11,7 @@ struct GuideView: View {
     
     @Environment(\.presentationMode) var presentationMode
     @Binding var showGuideinSetting: Bool
+    
     var body: some View {
         NavigationView{
             VStack{
@@ -20,10 +21,10 @@ struct GuideView: View {
                         HStack{
                             Image(systemName: "1.circle.fill")
                             Text("Press and hold anywhere on your Home Screen")
+                               
                         }
                     }
                     VStack(spacing: 24){
-                        
                         Image("onboarding2", label: Text("onboarding2"))
                         HStack{
                             Image(systemName: "2.circle.fill")
@@ -31,7 +32,6 @@ struct GuideView: View {
                         }
                     }
                     VStack(spacing: 24){
-                        
                         Image("onboarding3", label: Text("onboarding3"))
                         HStack{
                             Image(systemName: "3.circle.fill")
@@ -46,10 +46,6 @@ struct GuideView: View {
                             Text("Press and hold MotivCount widget to edit Widget face")
                         }
                     }
-                   
-                   
-                    
-                   
                 }
                 .tabViewStyle(.page)
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
@@ -65,44 +61,17 @@ struct GuideView: View {
                 ToolbarItem(placement: .navigationBarLeading){
                     if !showGuideinSetting {
                         Button{
-                            
                             presentationMode.wrappedValue.dismiss()
-                            
                         } label: {
                             Image(systemName: "xmark")
                                 .foregroundColor(Color("Primary"))
                         }
                             
-                    } 
-//                    else {
-//                        Button{
-//                            
-//                            presentationMode.wrappedValue.dismiss()
-//                        } label: {
-//                            Image(systemName: "chevron.left")
-//                                .foregroundColor(Color("Primary"))
-//                        }
-//                    }
+                    }
                     }
                 }
             }
-            
-            
-            
-//            .navigationBarItems(
-//                if true {
-//                leading: Button(action: {
-//                    presentationMode.wrappedValue.dismiss()
-//                }) {
-//                    Image(systemName: "xmark")
-//                        .foregroundColor(Color("Primary"))
-//                }
-//                }
-//               
-//            )
         }
-       
-        
     }
 
 

@@ -4,9 +4,7 @@ import StoreKit
 struct ContentView: View {
     // Store a flag that triggers if the welcome screen should show in `UserDefaults`.
     @AppStorage("showWelcome") var showWelcome: Bool = true
-    
-    
-    
+       
     var body: some View {
         if showWelcome {
             WelcomeView(showWelcome: $showWelcome)
@@ -19,9 +17,8 @@ struct ContentView: View {
         }
     }
 }
-
+// MARK: - HomeView
 struct HomeView: View {
-    
     
     @AppStorage("monthlyWage") private var monthlyWage: Double = 4000 {
         didSet {
@@ -40,56 +37,56 @@ struct HomeView: View {
     }
     @AppStorage("hourlyWage") private var hourlyWage: Double = 25.0 // store hourlywage in appstorage otherwise it gets reset after force quit
     @AppStorage("currentEarned") private var currentEarned: Double = 0.0
+    @AppStorage("lastResetDate") private var lastResetDate: Date?// Track when the last reset happened
     
+    // essional properites in widget including startTIme, endTime, showCongrations, progress
     @State private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600) {
         didSet {
-            saveStartAndEndTimeToUsersDefaults()
+            saveStartAndEndTimeToUsersDefaults()// if startTime changed by user, update it in userdefaults
           }
     }
     @State private var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600){
         didSet {
-            saveStartAndEndTimeToUsersDefaults()
+            saveStartAndEndTimeToUsersDefaults()// if endTime changed by user, update it in userdefaults
           }
     }
-    
-    
-   
-    
+        
     @State private var showCongratulations: Bool = false {
         didSet {
-              //update widget if showcongratulation is changed
-                    WidgetCenter.shared.reloadAllTimelines()
-             
-      
+            //update widget if showcongratulation is changed
+            WidgetCenter.shared.reloadAllTimelines()
         }
     }
     
     @State private var progress: Double = 0.0
-    
+    //the widget user pick from gallery
     @State private var selectedWidgetViewList: [String] = []
-    
     //toggle subpage on and off
     @State private var showSettings: Bool = false
     @State private var showEdit: Bool = false
     @State private var showGuide: Bool = false
     @State private var showGallery: Bool = false
     @State private var showGuideinSetting: Bool = false
-    
-    
-    // Track when the last reset happened
-    @AppStorage("lastResetDate") private var lastResetDate: Date?
+    // storeManager handles all in-app-purchase feature
+    @StateObject var storeManager = StoreManager()
+
+
     //timer that fires every sec
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    // the width of each item in the grid
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 150))]
     
-    @State private var showProductView = false
+   
+    
+   
+    
+  // MARK: - Body
     var body: some View {
         NavigationStack {
             ScrollView {
-           
-    
+        
                 Spacer()
-                if selectedWidgetViewList.count == 1 {
+                if selectedWidgetViewList.count == 1 { // show a puls icon when no widget is selected by user
                     HStack {
                         ZStack {
                             Image(systemName: "plus.circle.fill")
@@ -112,12 +109,26 @@ struct HomeView: View {
                         ForEach(selectedWidgetViewList.dropFirst(), id: \.self) { widgetViewName in
                             VStack {
                                 
-                                SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(date: Date(), currentEarned: currentEarned, progress: progress, showCongratulations: showCongratulations, widgetTypes: WidgetType(id: widgetViewName, name: widgetViewName)), id: UUID(), name: widgetViewName)
+                                SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
+                                    date: Date(),
+                                    startTime: startTime,
+                                    endTime: endTime,
+                                    currentEarned: currentEarned,
+                                    progress: progress,
+                                    showCongratulations: showCongratulations,
+                                    widgetTypes: WidgetType(id: widgetViewName, name: widgetViewName)), id: UUID(), name: widgetViewName)
                                     .frame(width: 158, height: 158)
-                                    .background(WidgetBackground(entry: SalaryCounterWidgetEntry(date: Date(), currentEarned: 120.00, progress: progress, showCongratulations: false, widgetTypes: WidgetType(id: widgetViewName, name: widgetViewName))))
+                                    .background(WidgetBackground(entry: SalaryCounterWidgetEntry(
+                                        date: Date(),
+                                        startTime: startTime,
+                                        endTime: endTime,
+                                        currentEarned: 120.00,
+                                        progress: progress,
+                                        showCongratulations: false,
+                                        widgetTypes: WidgetType(id: widgetViewName, name: widgetViewName))))
                                     .cornerRadius(21)
-                                    .shadow(color: .black.opacity(0.1), radius: 2, x: 0, y: 1)
-                                    .shadow(color: .black.opacity(0.2), radius: 15, x: 0, y: 4)
+//                                    .shadow(color: .black.opacity(0.1), radius: 2, x: 0, y: 1)
+//                                    .shadow(color: .black.opacity(0.2), radius: 15, x: 0, y: 4)
                                 
                                 
                                 
@@ -202,6 +213,9 @@ struct HomeView: View {
             getSelectedWidgetListInUserDefaults(selectedWidgetViewList: selectedWidgetViewList)
             
             WidgetCenter.shared.reloadAllTimelines()
+            
+            
+           
            
         }
         
@@ -216,40 +230,18 @@ struct HomeView: View {
             )
         }
         .sheet(isPresented: $showGallery) {
-            GalleryView(currentEarned: $currentEarned, selectedWidgetViewList: $selectedWidgetViewList, progress: $progress, endTime: $endTime)
+            GalleryView(storeManager: storeManager, currentEarned: $currentEarned, selectedWidgetViewList: $selectedWidgetViewList, progress: $progress, startTime: $startTime, endTime: $endTime)
         }
         .sheet(isPresented: $showGuide) {
             GuideView(showGuideinSetting: $showGuideinSetting)
         }
         .sheet(isPresented: $showSettings) {
-            SettingsView(showGuideinSetting: $showGuideinSetting)
+            SettingsView(storeManager: storeManager, showGuideinSetting: $showGuideinSetting)
         }
+       
     }
     
-//    private func startEarningsCalculation() {
-//        let now = Date()
-//        
-//        if now >= startTime && now <= endTime {
-//            let earnings = EarningsCalculator.calculateCurrentEarned(
-//                startTime: startTime,
-//                endTime: endTime,
-//                hourlyWage: hourlyWage
-//            )
-//            currentEarned = earnings.earned
-//            showCongratulations = earnings.showCongratulations
-//        } else if now < startTime {
-//            currentEarned = 0.0
-//        } else if now > endTime {
-//            if !showCongratulations {
-//                currentEarned = EarningsCalculator.calculateCurrentEarned(
-//                    startTime: startTime,
-//                    endTime: endTime,
-//                    hourlyWage: hourlyWage
-//                ).earned
-//                showCongratulations = true
-//            }
-//        }
-//    }
+
     private func updateEarnings() {
         // Update currentEarned every sec
        
@@ -288,15 +280,9 @@ struct HomeView: View {
         let calendar = Calendar.current
         if !calendar.isDate(now, inSameDayAs: lastResetDate ?? Date()) {
             resetEarnings()
-       } else {
-           print("date is not changed")
        }
     }
     
-//    private func isMidnight(now: Date) -> Bool {
-//        let components = Calendar.current.dateComponents([.hour, .minute], from: now)
-//        return components.hour == 0 && components.minute == 0
-//    }
     
     private func resetEarnings() {
       
@@ -372,28 +358,6 @@ struct HomeView: View {
 }
 
 
-// Used for creating colors using hex codes.
-extension Color {
-    init(hex: Int, opacity: Double = 1) {
-        self.init(
-            .sRGB,
-            red: Double((hex >> 16) & 0xff) / 255,
-            green: Double((hex >> 08) & 0xff) / 255,
-            blue: Double((hex >> 00) & 0xff) / 255,
-            opacity: opacity
-        )
-    }
-}
 
-
-extension Date: RawRepresentable {
-    public var rawValue: String {
-        self.timeIntervalSinceReferenceDate.description
-    }
-    
-    public init?(rawValue: String) {
-        self = Date(timeIntervalSinceReferenceDate: Double(rawValue) ?? 0.0)
-    }
-}
 
 

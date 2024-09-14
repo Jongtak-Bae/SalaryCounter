@@ -54,10 +54,6 @@ struct Guide2View: View {
                             Text("Tap the widget again to choose widget faces")
                         }
                     }
-                   
-                   
-                    
-                   
                 }
                 .tabViewStyle(.page)
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
@@ -79,38 +75,13 @@ struct Guide2View: View {
                             Image(systemName: "xmark")
                                 .foregroundColor(Color("Primary"))
                         }
-                            
-                    }
-//                    else {
-//                        Button{
-//
-//                            presentationMode.wrappedValue.dismiss()
-//                        } label: {
-//                            Image(systemName: "chevron.left")
-//                                .foregroundColor(Color("Primary"))
-//                        }
-//                    }
+                        
                     }
                 }
             }
-            
-            
-            
-//            .navigationBarItems(
-//                if true {
-//                leading: Button(action: {
-//                    presentationMode.wrappedValue.dismiss()
-//                }) {
-//                    Image(systemName: "xmark")
-//                        .foregroundColor(Color("Primary"))
-//                }
-//                }
-//
-//            )
         }
-       
-        
     }
+}
 
 
 #Preview {

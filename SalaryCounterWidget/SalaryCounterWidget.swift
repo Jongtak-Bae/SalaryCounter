@@ -107,7 +107,17 @@ struct SalaryCounterWidget: Widget {
             provider: SalaryCounterWidgetProvider()
             
         ) { entry in
-            SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(date: Date(), currentEarned: entry.currentEarned, progress: entry.progress, showCongratulations: entry.showCongratulations, widgetTypes: entry.widgetTypes), id: UUID(), name: entry.widgetTypes.name)
+            SalaryCounterWidgetView(
+                entry: SalaryCounterWidgetEntry(
+                    date: Date(),
+                    startTime: entry.startTime,
+                    endTime: entry.endTime,
+                    currentEarned: entry.currentEarned,
+                    progress: entry.progress,
+                    showCongratulations: entry.showCongratulations,
+                    widgetTypes: entry.widgetTypes),
+                                    id: UUID(),
+                                    name: entry.widgetTypes.name)
                 .containerBackground(for: .widget) {
                     WidgetBackground(entry: entry)
                         }
@@ -136,27 +146,8 @@ struct SalaryCounterWidget: Widget {
 }
 
 
-//Store each widget View UI background
-struct WidgetBackground: ShapeStyle, View {
-    let entry: SalaryCounterWidgetEntry
-    
-    var colors: [Color] {
-        switch entry.widgetTypes.name {
-        case "Progress Ring":
-            return [Color(hex: 0x46C527), Color(hex: 0x34A318)]
-        case "Money Money":
-            return [Color(hex: 0x8A56DE), Color(hex: 0x6F3FBE)]
-        case "Progress Dot":
-            return [Color(hex: 0xE87645), Color(hex: 0xD85821)]
-        default:
-            return [Color(""), Color("")]
-        }
-    }
-    
-    func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
-        LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
-    }
-}
+
+
 
 
 //struct AccessoryCircularView: View {

@@ -14,6 +14,7 @@ struct SalaryCounterApp: App {
         WindowGroup {
             ContentView()
               
+              
                 }
         }
     }

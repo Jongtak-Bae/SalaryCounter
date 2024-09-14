@@ -85,7 +85,7 @@
          referenceType = "1">
       </LocationScenarioReference>
       <StoreKitConfigurationFileReference
-         identifier = "../../SalaryCounter/MotivCount+.storekit">
+         identifier = "../../SalaryCounter/MotivCountPlusConfiguration.storekit">
       </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
