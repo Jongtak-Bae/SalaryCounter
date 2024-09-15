@@ -46,9 +46,8 @@ struct GalleryView: View {
                                     currentEarned: currentEarned,
                                     progress: progress,
                                     showCongratulations: false,
-                                    widgetTypes: WidgetType(id: widgetViewName, name: widgetViewName)),
-                                                        id: UUID(),
-                                                        name: widgetViewName
+                                    widgetFace: WidgetFace(id: widgetViewName))
+                                                       
                                 )
                                 .sensoryFeedback(.increase, trigger: selectedWidgetViewList)
                                 .frame(width: 158, height: 158)
@@ -59,29 +58,12 @@ struct GalleryView: View {
                                     currentEarned: 0.0,
                                     progress: progress,
                                     showCongratulations: false,
-                                    widgetTypes: WidgetType(id: widgetViewName, name: widgetViewName)
+                                    widgetFace: WidgetFace(id: widgetViewName)
                                 )))
                                 .cornerRadius(21)
                                 .onTapGesture {
                                     
-                                    if !selectedWidgetViewList.contains(where: { $0 == widgetViewName }){ // check if user already added in the view
-                                        if index < 3 {
-                                            selectedWidgetViewList.append(widgetViewName)
-                                            updateSelectedWidgetListInUserDefaults()
-                                            presentationMode.wrappedValue.dismiss()
-                                        } else if storeManager.hasPremiumAccess {
-                                            selectedWidgetViewList.append(widgetViewName)
-                                            updateSelectedWidgetListInUserDefaults()
-                                            presentationMode.wrappedValue.dismiss()
-                                        }else {
-                                            checkPremiumAccess()
-                                        }
-                                    } else {
-                                        showAlert = true
-                                    }
-                                    
-                                    
-                                    //
+                                    addToSelectedWidgetList(itemIndex:index, widgetViewName:widgetViewName)
                                 }
                                 
                                 if storeManager.hasPremiumAccess || index < 3{
@@ -148,7 +130,23 @@ struct GalleryView: View {
         
     }
     
-    
+    private func addToSelectedWidgetList(itemIndex: Int, widgetViewName: String){
+        if !selectedWidgetViewList.contains(where: { $0 == widgetViewName }){ // check if user already added in the view
+            if itemIndex < 3 {//frist three widget faces are free
+                selectedWidgetViewList.append(widgetViewName)
+                updateSelectedWidgetListInUserDefaults()
+                presentationMode.wrappedValue.dismiss()
+            } else if storeManager.hasPremiumAccess {
+                selectedWidgetViewList.append(widgetViewName)
+                updateSelectedWidgetListInUserDefaults()
+                presentationMode.wrappedValue.dismiss()
+            }else {
+                checkPremiumAccess()
+            }
+        } else {
+            showAlert = true
+        }
+    }
     private func checkPremiumAccess() {
         if storeManager.hasPremiumAccess {
             print("already purchased")

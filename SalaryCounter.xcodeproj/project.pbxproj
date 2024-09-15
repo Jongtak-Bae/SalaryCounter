@@ -39,6 +39,10 @@
 		B1E74D412C95A79F0044407A /* WidgetBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D3F2C95A79F0044407A /* WidgetBackground.swift */; };
 		B1E74D432C95A8A20044407A /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D422C95A8A20044407A /* Extensions.swift */; };
 		B1E74D442C95A8A20044407A /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D422C95A8A20044407A /* Extensions.swift */; };
+		B1E74D472C96025F0044407A /* WidgetViewFamily.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D462C96025F0044407A /* WidgetViewFamily.swift */; };
+		B1E74D482C96025F0044407A /* WidgetViewFamily.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D462C96025F0044407A /* WidgetViewFamily.swift */; };
+		B1E74D4A2C9603100044407A /* LockScreenWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D492C9603100044407A /* LockScreenWidget.swift */; };
+		B1E74D4B2C9603100044407A /* LockScreenWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D492C9603100044407A /* LockScreenWidget.swift */; };
 		B1EF0FEE2C6F6DD1000971C2 /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1EF0FED2C6F6DD1000971C2 /* GuideView.swift */; };
 		B1EF0FEF2C6F6DD1000971C2 /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1EF0FED2C6F6DD1000971C2 /* GuideView.swift */; };
 		B1FAFF052C8B414A00BAE1D1 /* MotivCountPlusConfiguration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1FAFF042C8B414A00BAE1D1 /* MotivCountPlusConfiguration.storekit */; };
@@ -123,6 +127,8 @@
 		B1E74D392C9338450044407A /* ProgressBar2View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar2View.swift; sourceTree = "<group>"; };
 		B1E74D3F2C95A79F0044407A /* WidgetBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBackground.swift; sourceTree = "<group>"; };
 		B1E74D422C95A8A20044407A /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		B1E74D462C96025F0044407A /* WidgetViewFamily.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViewFamily.swift; sourceTree = "<group>"; };
+		B1E74D492C9603100044407A /* LockScreenWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenWidget.swift; sourceTree = "<group>"; };
 		B1EF0FED2C6F6DD1000971C2 /* GuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideView.swift; sourceTree = "<group>"; };
 		B1FAFF042C8B414A00BAE1D1 /* MotivCountPlusConfiguration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = MotivCountPlusConfiguration.storekit; sourceTree = "<group>"; };
 		B1FAFF072C8B425900BAE1D1 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
@@ -176,7 +182,9 @@
 				B107C9E62C62BB3C000A2F7E /* SalaryCounterWidgetProvider.swift */,
 				DC24E8CE2C63ECD9004CE700 /* WidgetTypeIntent.swift */,
 				B1287A232C580B2600D0B0C6 /* SalaryCounterWidget.swift */,
+				B1E74D462C96025F0044407A /* WidgetViewFamily.swift */,
 				B19B79022C7B7473007EDAC5 /* SalaryCounterWidgetView.swift */,
+				B1E74D492C9603100044407A /* LockScreenWidget.swift */,
 				B1E74D3F2C95A79F0044407A /* WidgetBackground.swift */,
 				B1287A252C580B2900D0B0C6 /* Assets.xcassets */,
 				B1287A272C580B2900D0B0C6 /* Info.plist */,
@@ -369,6 +377,7 @@
 				B19B79012C7B4F09007EDAC5 /* EarningsCalculator.swift in Sources */,
 				B1E74D3B2C9338450044407A /* ProgressBar2View.swift in Sources */,
 				B107C9E82C62BB3C000A2F7E /* SalaryCounterWidgetProvider.swift in Sources */,
+				B1E74D482C96025F0044407A /* WidgetViewFamily.swift in Sources */,
 				B1287A2F2C580B7B00D0B0C6 /* ContentView.swift in Sources */,
 				B19B79072C7BBCA2007EDAC5 /* ProgressCalculator.swift in Sources */,
 				B1E74D372C9219A00044407A /* ProgressBarView.swift in Sources */,
@@ -381,6 +390,7 @@
 				DC8609342C729F7E0040C215 /* SettingsView.swift in Sources */,
 				B1FAFF0D2C8B485100BAE1D1 /* StoreManager.swift in Sources */,
 				B1287A222C580B2600D0B0C6 /* SalaryCounterWidgetLiveActivity.swift in Sources */,
+				B1E74D4B2C9603100044407A /* LockScreenWidget.swift in Sources */,
 				DC24E8D42C65B445004CE700 /* GalleryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -402,6 +412,7 @@
 				B1E74D402C95A79F0044407A /* WidgetBackground.swift in Sources */,
 				B1CF22BA2C514DD200782F9A /* ContentView.swift in Sources */,
 				DC8609752C75214C0040C215 /* Guide2View.swift in Sources */,
+				B1E74D472C96025F0044407A /* WidgetViewFamily.swift in Sources */,
 				B19B79002C7B4F09007EDAC5 /* EarningsCalculator.swift in Sources */,
 				B16779F12C60E53400002F98 /* CircularProgressView.swift in Sources */,
 				DC8609302C729F370040C215 /* EditView.swift in Sources */,
@@ -410,6 +421,7 @@
 				DC24E8D32C65B445004CE700 /* GalleryView.swift in Sources */,
 				B1CF22B82C514DD200782F9A /* SalaryCounterApp.swift in Sources */,
 				B1EF0FEE2C6F6DD1000971C2 /* GuideView.swift in Sources */,
+				B1E74D4A2C9603100044407A /* LockScreenWidget.swift in Sources */,
 				DC8609332C729F7E0040C215 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

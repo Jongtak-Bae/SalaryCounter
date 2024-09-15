@@ -6,13 +6,51 @@
 //
 
 import SwiftUI
+import WidgetKit
 
-struct LockScreenWidget: View {
+
+struct AccessoryCircularView: View {
+    var entry: SalaryCounterWidgetEntry
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack{
+            Gauge(value: entry.progress) {
+                Image(systemName: "dollarsign")
+            }
+            .gaugeStyle(.accessoryCircularCapacity)
+        }
+        .unredacted()
+    }
+    
+}
+
+
+struct AccessoryRectangularWidget: View {
+    var entry: SalaryCounterWidgetEntry
+
+    var body: some View{
+        VStack(alignment: .leading, spacing: 4){
+            Text("Earned")
+            Text((String(format: "$%.2f", entry.currentEarned)))
+                .font(.title3)
+            
+            Gauge(value: entry.progress){
+                
+            }
+            .gaugeStyle(.accessoryLinearCapacity)
+            .padding(0)
+            
+            
+        }
+        .unredacted()
     }
 }
 
-#Preview {
-    LockScreenWidget()
+
+struct AccessoryInlineWidget: View {
+    var entry: SalaryCounterWidgetEntry
+    var body: some View {
+        Text((String(format: "Earned $%.2f", entry.currentEarned)))
+            .unredacted()
+    }
 }

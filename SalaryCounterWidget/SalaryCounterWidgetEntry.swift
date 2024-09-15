@@ -8,5 +8,5 @@ struct SalaryCounterWidgetEntry: TimelineEntry {
     let currentEarned: Double
     let progress: Double
     let showCongratulations: Bool
-    let widgetTypes: WidgetType
+    let widgetFace: WidgetFace
 }

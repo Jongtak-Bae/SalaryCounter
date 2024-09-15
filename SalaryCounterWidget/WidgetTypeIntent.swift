@@ -1,9 +1,9 @@
 import AppIntents
 import SwiftUI
-
-struct WidgetType: AppEntity {
+// MARK: - Edit Widget faces
+struct WidgetFace: AppEntity {
     var id: String
-    var name: String
+    //var name: String
     
     static var typeDisplayRepresentation: TypeDisplayRepresentation = ""
     
@@ -13,12 +13,12 @@ struct WidgetType: AppEntity {
     
     static var defaultQuery = WidgetTypeQuery()
     
-    static var allTypes: [WidgetType] {
-        //print("Fetching allTypes...")
+    static var allFaces: [WidgetFace] {
+        //print("Fetching allFaces...")
         let types = loadUserDefaults().map {
-            WidgetType(id: $0, name: $0)
+            WidgetFace(id: $0)
         }
-        //print("allTypes: \(types)")
+        //print("allFaces: \(types)")
         return types
     }
     
@@ -29,7 +29,7 @@ struct WidgetType: AppEntity {
         return items
     }
 }
-
+// MARK: - Get data from selectedWidgetViewList in userdefault
 class fetchUserDefaults {
     var items: [String]? {
         didSet {
@@ -62,25 +62,25 @@ extension Notification.Name {
 }
 
 struct WidgetTypeQuery: EntityQuery {
-    func entities(for identifiers: [WidgetType.ID]) async throws -> [WidgetType] {
-        WidgetType.allTypes.filter {
+    func entities(for identifiers: [WidgetFace.ID]) async throws -> [WidgetFace] {
+        WidgetFace.allFaces.filter {
             identifiers.contains($0.id)
         }
     }
     
-    func suggestedEntities() async throws -> [WidgetType] {
-        WidgetType.allTypes
+    func suggestedEntities() async throws -> [WidgetFace] {
+        WidgetFace.allFaces
     }
     
-    func defaultResult() async -> WidgetType? {
-        WidgetType(id: "Choose", name: "Choose")
+    func defaultResult() async -> WidgetFace? {
+        WidgetFace(id: "Choose")
     }
 }
 
-struct WidgetTypeIntent: AppIntent, WidgetConfigurationIntent {
+struct WidgetFaceIntent: AppIntent, WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "Widget Type"
     static var description: IntentDescription = IntentDescription("Select Widget Type")
     
     @Parameter(title: "Current Widget")
-    var widgetType: WidgetType
+    var WidgetFace: WidgetFace
 }

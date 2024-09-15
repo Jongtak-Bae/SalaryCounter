@@ -116,7 +116,7 @@ struct HomeView: View {
                                     currentEarned: currentEarned,
                                     progress: progress,
                                     showCongratulations: showCongratulations,
-                                    widgetTypes: WidgetType(id: widgetViewName, name: widgetViewName)), id: UUID(), name: widgetViewName)
+                                    widgetFace: WidgetFace(id: widgetViewName)))
                                     .frame(width: 158, height: 158)
                                     .background(WidgetBackground(entry: SalaryCounterWidgetEntry(
                                         date: Date(),
@@ -125,7 +125,7 @@ struct HomeView: View {
                                         currentEarned: 120.00,
                                         progress: progress,
                                         showCongratulations: false,
-                                        widgetTypes: WidgetType(id: widgetViewName, name: widgetViewName))))
+                                        widgetFace: WidgetFace(id: widgetViewName))))
                                     .cornerRadius(21)
 //                                    .shadow(color: .black.opacity(0.1), radius: 2, x: 0, y: 1)
 //                                    .shadow(color: .black.opacity(0.2), radius: 15, x: 0, y: 4)

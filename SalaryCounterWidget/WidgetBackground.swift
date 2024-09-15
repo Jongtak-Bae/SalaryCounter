@@ -11,7 +11,7 @@ struct WidgetBackground: ShapeStyle, View {
     let entry: SalaryCounterWidgetEntry
     
     var colors: [Color] {
-        switch entry.widgetTypes.name {
+        switch entry.widgetFace.id{
         case "Progress Ring":
             return [Color(hex: 0x46C527), Color(hex: 0x34A318)]
         case "Money Money":
@@ -28,7 +28,7 @@ struct WidgetBackground: ShapeStyle, View {
     }
     
     var gradientType: String {
-        switch entry.widgetTypes.name {
+        switch entry.widgetFace.id {
         case "Gold Coin":
             return "Radial" // Use radial gradient for these types
         case "Money Money", "Progress Dot", "Progress Ring", "Progress Bar":

@@ -12,39 +12,13 @@ struct SalaryCounterWidgetView: View,Identifiable {
     
     var entry: SalaryCounterWidgetEntry
     var id = UUID()
-    var name: String
-    
-    private var currentEarnedInt: String {
-        let currentEarned = entry.currentEarned // Replace with your actual value
-        let formattedString = String(format: "%.2f", currentEarned)
-        
-        // Separate the whole part and the decimal part
-        let components = formattedString.split(separator: ".")
-        let wholePartString = String(components[0]) // This is the part before the decimal
-        return wholePartString
-    }
-    
-    private var currentEarnedDecimal: String {
-        let currentEarned = entry.currentEarned // Replace with your actual value
-        let formattedString = String(format: "%.2f", currentEarned)
-        
-        // Separate the whole part and the decimal part
-        let components = formattedString.split(separator: ".")
-        let decimalPartString = String(components[1]) //  // This is the part after the decimal (2 digits)
-        return decimalPartString
-    }
-    
-    private var localCurrencySymbol: String? {
-        
-        getLocalCurrencySymbol()
-        
-    }
-    
+  
+ // MARK: - Body
     var body: some View {
         
         VStack() {
             
-            switch name {
+            switch entry.widgetFace.id {
             case "Progress Ring":
                 VStack(spacing: 4){
                     if entry.showCongratulations {
@@ -146,8 +120,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                         
                     }
                 }
-                
-                
+              
             case "Progress Dot":
                 VStack {
                     
@@ -174,8 +147,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                             Text("You have earned")
                                 .font(.footnote)
                                 .foregroundColor(.white.opacity(0.6))
-                            
-                            
+                           
                             Text(localCurrencySymbol ?? "$")
                                 .font(.title)
                                 .fontWeight(.medium)
@@ -197,8 +169,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                                             .foregroundColor(.white.opacity(0.5))
                                             .frame(width: 10, height: 20)
                                     }
-                                    
-                                    
+                                   
                                 }
                                 
                             }
@@ -224,9 +195,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                                 .foregroundColor(.white.opacity(0.6))
                                 .padding(.top, 16)
                         }
-                        
-                        
-                        
+                      
                         Text(localCurrencySymbol ?? "$")
                             .font(.custom("DIN Alternate Bold", size: 36))
                             .fontWeight(.medium)
@@ -247,8 +216,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                                 .foregroundColor(.white.opacity(0.5))
                                 .font(.caption2)
                         }
-                        //.padding(.bottom, -4)
-                        
+                
                         if  entry.showCongratulations {
                             ZStack(alignment: .center){
                                 ProgressBar(progress: entry.progress)
@@ -256,27 +224,20 @@ struct SalaryCounterWidgetView: View,Identifiable {
                                 Image(systemName: "checkmark.seal.fill")
                                     .font(.title)
                                     .padding(.bottom, 16)
-                                
-                                
                             }
                             
                         } else {
                             ProgressBar(progress: entry.progress)
                                 .padding(.bottom, 16)
                         }
-                        
-                        
-                        
-                        
                     }.padding(.horizontal)
                     
                     
                     
                 }
-                .containerBackground(Color.black, for: .widget)
                 
             case "Gold Coin":
-                GeometryReader { geometry in
+                GeometryReader { geometry in // use geometry to get the container width and height
                    
                     ZStack(alignment: .topLeading){
                         
@@ -312,12 +273,10 @@ struct SalaryCounterWidgetView: View,Identifiable {
                             VStack(alignment: .leading){
                                 Text("Today you earned")
                                     .font(.headline)
-                                  
                                     .foregroundColor(.white)
                                 Text((String(format: "$%.2f", entry.currentEarned)))
                                     .font(.headline)
                                     .fontWeight(.bold)
-                                  
                                     .foregroundColor(.white)
                             }
                             .padding()
@@ -355,10 +314,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                         }
                        
                     }
-                   
                     .frame(width: geometry.size.width, height: geometry.size.height)
-                    
-                
                     .background(
                         RadialGradient(gradient: Gradient(colors: [Color(hex: 0xC300B6),Color(hex: 0xE44AD9),Color(hex: 0xffffff)]), center:  UnitPoint(x: 0.7, y: 0.1) , startRadius: 5, endRadius: 150)
                             .blur(radius: 10)
@@ -366,18 +322,9 @@ struct SalaryCounterWidgetView: View,Identifiable {
                     )//gradient background
                     
                     .containerBackground(
-                        AnyShapeStyle(
-                            Color.clear
-                            
-                        )
-                        
-                        
-                        , for: .widget)
-                    
+                        AnyShapeStyle(Color.clear) , for: .widget
+                    )// must have this to let preview work
                 }
-                
-                
-                
                 
             default:
                 ZStack(alignment: .center){
@@ -385,23 +332,18 @@ struct SalaryCounterWidgetView: View,Identifiable {
                     Image(systemName: "square.and.pencil")
                         .font(.title)
                         .offset(y:-20)
-                    //                        .foregroundColor(Color("Secondary"))
                     Text("Tap and hold to edit")
                         .multilineTextAlignment(.center)
                         .offset(y:20)
-                    //.foregroundColor(.blue)
                         .padding()
                 }
                 .unredacted()// without this, the widget will be redacted in widget gallery
                 
             }
-            
         }
-        
-        
-        
     }
     
+    // MARK: - Functions
     private func convertHourToString(time: Date)-> String{
         let time = time
         let formatter = DateFormatter()
@@ -410,25 +352,43 @@ struct SalaryCounterWidgetView: View,Identifiable {
         
         return hourString
     }
-    
-    
-    
-    
-    
-    
+   
     private func getLocalCurrencySymbol() -> String? {
         let locale = Locale.current
         let localCurrencySymbol = locale.currencySymbol
-        
+    
         return localCurrencySymbol
         
+    }
+    
+    private var currentEarnedInt: String {
+        let currentEarned = entry.currentEarned
+        let formattedString = String(format: "%.2f", currentEarned)
+        
+        // Separate the whole part and the decimal part
+        let components = formattedString.split(separator: ".")
+        let wholePartString = String(components[0]) // This is the part before the decimal
+        return wholePartString
+    }
+    
+    private var currentEarnedDecimal: String {
+        let currentEarned = entry.currentEarned
+        let formattedString = String(format: "%.2f", currentEarned)
+        
+        // Separate the whole part and the decimal part
+        let components = formattedString.split(separator: ".")
+        let decimalPartString = String(components[1]) // This is the part after the decimal (2 digits)
+        return decimalPartString
+    }
+    
+    private var localCurrencySymbol: String? {
+        getLocalCurrencySymbol()
     }
     
 }
 
 
-
-
+// MARK: - Preview
 struct SalaryCounterWidgetView_Previews: PreviewProvider {
     
     static var previews: some View {
@@ -444,9 +404,9 @@ struct SalaryCounterWidgetView_Previews: PreviewProvider {
                     currentEarned: 85.00,
                     progress: 0.5,
                     showCongratulations: true,
-                    widgetTypes: WidgetType(id: "", name: "Gold Coin")
-                ),
-                name: "Gold Coin"
+                    widgetFace: WidgetFace(id: "Cold Coin")
+                )
+                
             )
             .previewContext(WidgetPreviewContext(family: .systemSmall))
         }
