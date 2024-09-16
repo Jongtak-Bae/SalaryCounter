@@ -9,11 +9,18 @@ import Foundation
 
 struct EarningsCalculator {
     static func calculateCurrentEarned(startTime: Date, endTime: Date, hourlyWage: Double) -> (earned: Double, showCongratulations: Bool) {
-        let now = Date()
-
-        // Determine if the congratulations message should be shown
-        let showCongratulations = now > endTime
         
+        let now = Date()
+        
+        var earned = 0.0
+        var showCongratulations = now > endTime
+        
+        //check if now is a new day, if so, reset earnings
+        if isDifferentDate(from: startTime) {
+            earned = 0.0
+            showCongratulations = false
+        }
+       
         // If now is after endTime, calculate the earnings from startTime to endTime
         if now > endTime {
             let timeInterval = endTime.timeIntervalSince(startTime)
@@ -30,7 +37,9 @@ struct EarningsCalculator {
         let timeInterval = now.timeIntervalSince(startTime)
 
         // Calculate the earnings
-        let earned = timeInterval / 3600 * hourlyWage
+       earned = timeInterval / 3600 * hourlyWage
+        
+   
 
         return (earned, showCongratulations)
     }

@@ -57,10 +57,6 @@ class fetchUserDefaults {
     }
 }
 
-extension Notification.Name {
-    static let userDefaultsChanged = Notification.Name("userDefaultsChanged")
-}
-
 struct WidgetTypeQuery: EntityQuery {
     func entities(for identifiers: [WidgetFace.ID]) async throws -> [WidgetFace] {
         WidgetFace.allFaces.filter {

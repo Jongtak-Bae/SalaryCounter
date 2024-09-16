@@ -31,3 +31,17 @@ extension Date: RawRepresentable {
         self = Date(timeIntervalSinceReferenceDate: Double(rawValue) ?? 0.0)
     }
 }
+
+
+extension Notification.Name {
+    static let userDefaultsChanged = Notification.Name("userDefaultsChanged")
+}
+
+func isDifferentDate(from date: Date) -> Bool {
+    let now = Date()
+    // Check if `now` and the given `date` are on different days
+    return !Calendar.current.isDate(now, inSameDayAs: date)
+}
+
+
+

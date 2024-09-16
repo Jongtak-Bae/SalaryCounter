@@ -1,6 +1,6 @@
 import StoreKit
 import SwiftUI
-
+import WidgetKit
 class StoreManager: ObservableObject {
     @Published var products: [Product] = []  // Holds available products
     @Published var hasPremiumAccess: Bool = UserDefaults.standard.bool(forKey: "hasPremiumAccess")
@@ -39,8 +39,11 @@ class StoreManager: ObservableObject {
                     if case .verified(let transaction) = verification {
                         DispatchQueue.main.async {
                             self.hasPremiumAccess = true
-                            UserDefaults.standard.set(true, forKey: "hasPremiumAccess")
-                            print("Purchase successful!")
+                            let defaults = UserDefaults(suiteName: "group.salarycounter")
+                            defaults?.set(true, forKey: "hasPremiumAccess")
+                               
+                            WidgetCenter.shared.reloadAllTimelines()// refresh widget after purchase
+                           
                         }
                         await transaction.finish()
                     } else {

@@ -2,6 +2,7 @@ import SwiftUI
 import WidgetKit
 
 struct EditView: View {
+    // MARK: - Properies
     @Environment(\.presentationMode) var presentationMode
     
     @Binding var monthlyWage: Double //get from user input and pass to home view
@@ -26,12 +27,8 @@ struct EditView: View {
     enum Field: Hashable {
         case monthlyWage, workHoursPerDay
     }
-    
-    
    
-    
-   
-    
+   // MARK: - Body
     var body: some View {
         NavigationView {
             ScrollView {
@@ -160,7 +157,7 @@ struct EditView: View {
             
         }
     }
-    
+   // MARK: - Functions
     private func calculateHourlyWage()-> Double{
         let workDaysPerMonth = workDaysPerWeek * 4
         hourlyWage = monthlyWage / (workHoursPerDay * workDaysPerMonth)
@@ -176,7 +173,7 @@ struct EditView: View {
         presentationMode.wrappedValue.dismiss()
     }
     
-    func updateUserDefaults() {
+    private func updateUserDefaults() {
         let sharedDefaults = UserDefaults(suiteName: "group.salarycounter")
         sharedDefaults?.set(hourlyWage, forKey: "hourlyWage")
         sharedDefaults?.set(startTime, forKey: "startTime")

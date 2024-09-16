@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 struct PaywallView: View {
     @ObservedObject var storeManager: StoreManager
@@ -63,6 +64,7 @@ struct PaywallView: View {
                     SuccessBannerView()
                     
                     
+                    
                 }else {
                     // Default case to show buttons before any transaction occurs
                     PurchaseButtons(storeManager: storeManager)
@@ -105,6 +107,7 @@ struct PaywallView: View {
                 RoundedRectangle(cornerRadius: 16)
                     .stroke(.gray.opacity(0.5), lineWidth: 1)
             )
+           
         }
     }
     

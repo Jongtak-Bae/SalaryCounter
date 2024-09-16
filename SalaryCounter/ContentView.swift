@@ -4,7 +4,7 @@ import StoreKit
 struct ContentView: View {
     // Store a flag that triggers if the welcome screen should show in `UserDefaults`.
     @AppStorage("showWelcome") var showWelcome: Bool = true
-       
+    
     var body: some View {
         if showWelcome {
             WelcomeView(showWelcome: $showWelcome)
@@ -19,7 +19,7 @@ struct ContentView: View {
 }
 // MARK: - HomeView
 struct HomeView: View {
-    
+    // MARK: - Properies
     @AppStorage("monthlyWage") private var monthlyWage: Double = 4000 {
         didSet {
             updateHourlyWage()
@@ -40,17 +40,10 @@ struct HomeView: View {
     @AppStorage("lastResetDate") private var lastResetDate: Date?// Track when the last reset happened
     
     // essional properites in widget including startTIme, endTime, showCongrations, progress
-    @State private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600) {
-        didSet {
-            saveStartAndEndTimeToUsersDefaults()// if startTime changed by user, update it in userdefaults
-          }
-    }
-    @State private var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600){
-        didSet {
-            saveStartAndEndTimeToUsersDefaults()// if endTime changed by user, update it in userdefaults
-          }
-    }
-        
+    @State private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
+         
+    @State private var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600)
+    
     @State private var showCongratulations: Bool = false {
         didSet {
             //update widget if showcongratulation is changed
@@ -69,22 +62,22 @@ struct HomeView: View {
     @State private var showGuideinSetting: Bool = false
     // storeManager handles all in-app-purchase feature
     @StateObject var storeManager = StoreManager()
-
-
+    
+    
     //timer that fires every sec
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     // the width of each item in the grid
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 150))]
     
-   
     
-   
     
-  // MARK: - Body
+    
+    
+    // MARK: - Body
     var body: some View {
         NavigationStack {
             ScrollView {
-        
+                
                 Spacer()
                 if selectedWidgetViewList.count == 1 { // show a puls icon when no widget is selected by user
                     HStack {
@@ -117,34 +110,30 @@ struct HomeView: View {
                                     progress: progress,
                                     showCongratulations: showCongratulations,
                                     widgetFace: WidgetFace(id: widgetViewName)))
-                                    .frame(width: 158, height: 158)
-                                    .background(WidgetBackground(entry: SalaryCounterWidgetEntry(
-                                        date: Date(),
-                                        startTime: startTime,
-                                        endTime: endTime,
-                                        currentEarned: 120.00,
-                                        progress: progress,
-                                        showCongratulations: false,
-                                        widgetFace: WidgetFace(id: widgetViewName))))
-                                    .cornerRadius(21)
-//                                    .shadow(color: .black.opacity(0.1), radius: 2, x: 0, y: 1)
-//                                    .shadow(color: .black.opacity(0.2), radius: 15, x: 0, y: 4)
-                                
-                                
-                                
-                                    .onTapGesture {
-                                        showEdit = true
-                                        
+                                .frame(width: 158, height: 158)
+                                .background(WidgetBackground(entry: SalaryCounterWidgetEntry(
+                                    date: Date(),
+                                    startTime: startTime,
+                                    endTime: endTime,
+                                    currentEarned: 120.00,
+                                    progress: progress,
+                                    showCongratulations: false,
+                                    widgetFace: WidgetFace(id: widgetViewName))))
+                                .cornerRadius(21)
+                                .contextMenu {
+                                    Button {
+                                        removeWidgetFromSelected(currentWidgetViewName: widgetViewName)
+                                        updateSelectedWidgetListInUserDefaults()
+                                    } label: {
+                                        Label("Remove Widget", systemImage: "trash")
                                     }
-                                    .contextMenu {
-                                        Button {
-                                            removeWidgetFromSelected(currentWidgetViewName: widgetViewName)
-                                            updateSelectedWidgetListInUserDefaults()
-                                        } label: {
-                                            Label("Remove Widget", systemImage: "trash")
-                                        }
-                                    }
+                                }
+                                
                                 Text(widgetViewName)
+                            }
+                            .onTapGesture {
+                                showEdit = true
+                                
                             }
                         }
                     }
@@ -194,31 +183,6 @@ struct HomeView: View {
             .padding(.bottom)
             Spacer()
         }
-        // Trigger the update every sec the timer fires
-        .onReceive(timer) { _ in
-           checkForMidnightReset()
-           
-           updateEarnings()
-        progress = calculateProgress()
-        }
-        .onAppear(){
-            if lastResetDate == nil {
-                               // First launch, set the current date as lastResetDate
-                               lastResetDate = Date()
-                           }
-            getStartAndEndTimeinUserDefaults()
-            checkForMidnightReset()
-            progress = calculateProgress()
-            updateEarnings()
-            getSelectedWidgetListInUserDefaults(selectedWidgetViewList: selectedWidgetViewList)
-            
-            WidgetCenter.shared.reloadAllTimelines()
-            
-            
-           
-           
-        }
-        
         .sheet(isPresented: $showEdit) {
             EditView(
                 monthlyWage: $monthlyWage,
@@ -238,30 +202,47 @@ struct HomeView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView(storeManager: storeManager, showGuideinSetting: $showGuideinSetting)
         }
-       
-    }
-    
-
-    private func updateEarnings() {
-        // Update currentEarned every sec
-       
-            let earnings = EarningsCalculator.calculateCurrentEarned(
-                startTime: startTime,
-                endTime: endTime,
-                hourlyWage: hourlyWage
-            )
-            currentEarned = earnings.earned
-            showCongratulations = earnings.showCongratulations
-  
-    
-           
-      
+        // Trigger the update every sec the timer fires
+        .onReceive(timer) { _ in
+            checkForMidnightReset()
+            updateEarnings()
+            progress = calculateProgress()
+        }
+        .onAppear(){
+            if lastResetDate == nil {
+                // First launch, set the current date as lastResetDate
+                lastResetDate = Date()
+            }
+            getStartAndEndTimeinUserDefaults()
+            checkForMidnightReset()
+            progress = calculateProgress()
+            updateEarnings()
+            getSelectedWidgetListInUserDefaults(selectedWidgetViewList: selectedWidgetViewList)
+            
+            WidgetCenter.shared.reloadAllTimelines()
+            
+        }
         
     }
+    
+    // MARK: - Functions
+    private func updateEarnings() {
+        // Update currentEarned every sec
+        
+        let earnings = EarningsCalculator.calculateCurrentEarned(
+            startTime: startTime,
+            endTime: endTime,
+            hourlyWage: hourlyWage
+        )
+        currentEarned = earnings.earned
+        showCongratulations = earnings.showCongratulations
+    }
+    
     private func ShowCongratulation () -> Bool {
         let showCongratulation =  EarningsCalculator.calculateCurrentEarned(startTime: startTime, endTime: endTime, hourlyWage: hourlyWage)
         return showCongratulation.showCongratulations
     }
+    
     private func calculateProgress () -> Double {
         let progress = ProgressCalculator.calculateProgress(startTime: startTime, endTime: endTime)
         return progress
@@ -272,20 +253,17 @@ struct HomeView: View {
         
     }
     
-  
-    
     private func checkForMidnightReset() {
         
         let now = Date()
         let calendar = Calendar.current
         if !calendar.isDate(now, inSameDayAs: lastResetDate ?? Date()) {
             resetEarnings()
-       }
+        }
     }
     
-    
     private func resetEarnings() {
-      
+        
         updateStartAndEndTimesForToday()
         // Reset the earnings and related state
         currentEarned = 0.0
@@ -293,33 +271,32 @@ struct HomeView: View {
         progress = 0.0
         lastResetDate = Date()
         
-        WidgetCenter.shared.reloadAllTimelines()
+        WidgetCenter.shared.reloadAllTimelines()//this ask widget provider to refresh the timeline to ensure data is updated
     }
-
     
     // Update startTime and endTime for the current day
-      private func updateStartAndEndTimesForToday() {
-          // Extract the hour and minute components from the current start and end times
-          let startHour = Calendar.current.component(.hour, from: startTime)
-          let startMinute = Calendar.current.component(.minute, from: startTime)
-          let endHour = Calendar.current.component(.hour, from: endTime)
-          let endMinute = Calendar.current.component(.minute, from: endTime)
-          
-          // Create new Date objects for today's date with the extracted hour and minute values
-          let now = Date()
-          let calendar = Calendar.current
-          let todayComponents = calendar.dateComponents([.year, .month, .day], from: now)
-          //change the startTime and endtime to be today's time after passing midnight
-          if let todayDate = calendar.date(from: todayComponents) {
-              startTime = calendar.date(bySettingHour: startHour, minute: startMinute, second: 0, of: todayDate) ?? startTime
-              endTime = calendar.date(bySettingHour: endHour, minute: endMinute, second: 0, of: todayDate) ?? endTime
-          }
-
-          // Save to UserDefaults
-          saveStartAndEndTimeToUsersDefaults()
-
-          print("startTime and endTime updated for the new day.")
-      }
+    private func updateStartAndEndTimesForToday() {
+        // Extract the hour and minute components from the current start and end times
+        let startHour = Calendar.current.component(.hour, from: startTime)
+        let startMinute = Calendar.current.component(.minute, from: startTime)
+        let endHour = Calendar.current.component(.hour, from: endTime)
+        let endMinute = Calendar.current.component(.minute, from: endTime)
+        
+        // Create new Date objects for today's date with the extracted hour and minute values
+        let now = Date()
+        let calendar = Calendar.current
+        let todayComponents = calendar.dateComponents([.year, .month, .day], from: now)
+        //change the startTime and endtime to be today's time after passing midnight
+        if let todayDate = calendar.date(from: todayComponents) {
+            startTime = calendar.date(bySettingHour: startHour, minute: startMinute, second: 0, of: todayDate) ?? startTime
+            endTime = calendar.date(bySettingHour: endHour, minute: endMinute, second: 0, of: todayDate) ?? endTime
+        }
+        
+        // Save to UserDefaults
+        saveStartAndEndTimeToUsersDefaults()
+        
+        print("startTime and endTime updated for the new day.")
+    }
     
     private func removeWidgetFromSelected(currentWidgetViewName: String) {
         var tempList = selectedWidgetViewList
@@ -335,10 +312,7 @@ struct HomeView: View {
     }
     
     private func getSelectedWidgetListInUserDefaults(selectedWidgetViewList: [String]){
-        
-        
         let defaults = UserDefaults(suiteName: "group.salarycounter")
-        
         self.selectedWidgetViewList = defaults?.object(forKey: "selectedWidgetViewList") as? [String] ?? [""]
         
     }

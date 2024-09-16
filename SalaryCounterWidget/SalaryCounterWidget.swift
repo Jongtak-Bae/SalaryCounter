@@ -24,10 +24,7 @@ import SwiftUI
             .configurationDisplayName("MotivCount")
             .description("Displays the current earnings.")
             .supportedFamilies([
-                .systemSmall,
-                .accessoryCircular,
-                .accessoryRectangular,
-              .accessoryInline
+                .systemSmall
               
                 
             ])
@@ -39,35 +36,36 @@ import SwiftUI
 
 
    
-//    struct LockScreenWidget: Widget {
-//        
-//        let kind: String = "LockScreenWidget"
-//        
-//        var body: some WidgetConfiguration {
-//            
-//            StaticConfiguration(
-//                kind: kind,
-//                provider: SalaryCounterWidgetProvider()
-//                
-//            ) { entry in
-//                WidgetViewFamily(entry: entry)
-//             
-//                
-//            }
-//           
-//            .configurationDisplayName("MotivCount")
-//            .description("Displays the current earnings.")
-//            .supportedFamilies([
-//                .accessoryCircular,
-//                .accessoryRectangular,
-//                .accessoryInline
-//    
-//                
-//            ])
-//            
-//        }
-//        
-//    }
+    struct LockScreenWidget: Widget {
+        
+        let kind: String = "LockScreenWidget"
+        
+        var body: some WidgetConfiguration {
+            
+          AppIntentConfiguration(
+                kind: kind,
+                intent: WidgetFaceIntent.self,
+                provider: SalaryCounterWidgetProvider()
+                
+            ) { entry in
+                WidgetViewFamily(entry: entry)
+             
+                
+            }
+           
+            .configurationDisplayName("Lock Screen Widget")
+            .description("Displays the current earnings.")
+            .supportedFamilies([
+                .accessoryCircular,
+                .accessoryRectangular,
+                .accessoryInline
+    
+                
+            ])
+            
+        }
+        
+    }
 
 
 
