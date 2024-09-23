@@ -1,6 +1,6 @@
 import WidgetKit
 import SwiftUI
-   
+ // MARK: - Main Widget
     struct SalaryCounterWidget: Widget {
         
         let kind: String = "SalaryCounterWidget"
@@ -10,7 +10,7 @@ import SwiftUI
             AppIntentConfiguration(
                 kind: kind,
                 intent: WidgetFaceIntent.self,
-                provider: SalaryCounterWidgetProvider()
+                provider: AppIntentProvider()
                 
             ) { entry in
                 WidgetViewFamily(entry: entry)
@@ -25,42 +25,33 @@ import SwiftUI
             .description("Displays the current earnings.")
             .supportedFamilies([
                 .systemSmall
-              
-                
             ])
             
         }
         
     }
 
-
-
-   
+// MARK: - Lock Screen Widget
     struct LockScreenWidget: Widget {
         
         let kind: String = "LockScreenWidget"
         
         var body: some WidgetConfiguration {
             
-          AppIntentConfiguration(
+          StaticConfiguration(
                 kind: kind,
-                intent: WidgetFaceIntent.self,
-                provider: SalaryCounterWidgetProvider()
+                provider: StaticProvider()
                 
             ) { entry in
                 WidgetViewFamily(entry: entry)
-             
-                
             }
-           
+    
             .configurationDisplayName("Lock Screen Widget")
             .description("Displays the current earnings.")
             .supportedFamilies([
                 .accessoryCircular,
                 .accessoryRectangular,
-                .accessoryInline
-    
-                
+                .accessoryInline               
             ])
             
         }

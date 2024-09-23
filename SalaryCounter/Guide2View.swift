@@ -69,7 +69,6 @@ struct Guide2View: View {
                 ToolbarItem(placement: .navigationBarLeading){
                     if !showGuideinSetting {
                         Button{
-                            
                             presentationMode.wrappedValue.dismiss()
                         } label: {
                             Image(systemName: "xmark")

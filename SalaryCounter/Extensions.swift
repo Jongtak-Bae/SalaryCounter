@@ -43,5 +43,15 @@ func isDifferentDate(from date: Date) -> Bool {
     return !Calendar.current.isDate(now, inSameDayAs: date)
 }
 
-
+enum DayOfWeek: String, CaseIterable, Identifiable {
+    case monday = "Mon"
+    case tuesday = "Tue"
+    case wednesday = "Wed"
+    case thursday = "Thu"
+    case friday = "Fri"
+    case saturday = "Sat"
+    case sunday = "Sun"
+    
+    var id: String { self.rawValue }
+}
 

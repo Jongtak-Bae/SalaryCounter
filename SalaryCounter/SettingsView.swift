@@ -22,19 +22,21 @@ struct SettingsView: View {
     // MARK: - Body
     var body: some View {
         NavigationStack{
-            VStack{
-                VStack{
-                    Image("appiconimage")
-                        .resizable()
-                        .frame(width: 48, height: 48)
-                        .cornerRadius(14)
-                    Text("version \(versionNumber)")
-                        .foregroundColor(Color("Secondary"))
-                }
                 List {
+                    VStack{
+                        Image("appiconimage")
+                            .resizable()
+                            .frame(width: 48, height: 48)
+                            .cornerRadius(14)
+                        Text("version \(versionNumber)")
+                            .foregroundColor(Color("Secondary"))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .listRowBackground(Color.clear)  // Remove the default background
+                    
                     Section{
                         NavigationLink{
-                            PaywallView(storeManager: storeManager)
+                            PaywallView(storeManager: storeManager, showStorePayWall: .constant(false), isInSettings: true)
                         } label: {
                             HStack() {
                                 Image(systemName: "dollarsign.circle.fill")
@@ -134,6 +136,7 @@ struct SettingsView: View {
                         
                     }
                     Section{
+                        //Support link
                         HStack() {
                             ZStack {
                                 Image(systemName: "square.fill")
@@ -143,12 +146,48 @@ struct SettingsView: View {
                                 .foregroundColor(.white)}
                             .frame(width: 26, height: 26)
                             
-                            Text("Contact")
+                            Text("Support")
                                 .foregroundColor(Color("Primary"))
+                            Spacer()
                             Text("motivcount.app@gmail.com")
-                                .foregroundColor(Color("Primary"))
+                                .foregroundStyle(Color("Primary"))
                             
                         }
+                        //Follow me on X
+                        Link(destination: URL(string: "https://x.com/JeongtaeBae")!, label: {
+                            HStack() {
+                                    Image("icons-twitterx")
+                                        .resizable()
+                                        .foregroundColor(.purple)
+                                        .frame(width: 26, height: 26)
+                                
+                                Text("Follow me on X")
+                                    .foregroundColor(Color("Primary"))
+                                Spacer()
+                                Text("@JeongtaeBae")
+                                    .foregroundColor(Color("Secondary"))
+                                
+                            }
+                        })
+                        //Ins link
+                        Link(destination: URL(string: "https://www.instagram.com/jeongpei/")!, label: {
+                            HStack() {
+                                    Image("icons8-instagram")
+                                        .resizable()
+                                        .foregroundStyle(.pink)
+                                        .frame(width: 32, height: 32)
+                                        .offset(x: -2)
+                                
+                                Text("Instagram")
+                                    .foregroundColor(Color("Primary"))
+                                    .offset(x: -4)
+                                Spacer()
+                                Text("@JeongPei")
+                                    .foregroundColor(Color("Secondary"))
+                                
+                            }
+                        })
+                       
                     }
                     
                 }
@@ -163,7 +202,7 @@ struct SettingsView: View {
                     }
                 )
                 
-            }
+          
             
         }
         .onAppear(){

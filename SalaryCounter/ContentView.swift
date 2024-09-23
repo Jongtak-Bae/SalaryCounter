@@ -20,7 +20,7 @@ struct ContentView: View {
 // MARK: - HomeView
 struct HomeView: View {
     // MARK: - Properies
-    @AppStorage("monthlyWage") private var monthlyWage: Double = 4000 {
+    @AppStorage("wage") private var wage: Double = 4000 {
         didSet {
             updateHourlyWage()
         }
@@ -38,6 +38,7 @@ struct HomeView: View {
     @AppStorage("hourlyWage") private var hourlyWage: Double = 25.0 // store hourlywage in appstorage otherwise it gets reset after force quit
     @AppStorage("currentEarned") private var currentEarned: Double = 0.0
     @AppStorage("lastResetDate") private var lastResetDate: Date?// Track when the last reset happened
+    @AppStorage("isTodayOff") private var isTodayOff: Bool = false
     
     // essional properites in widget including startTIme, endTime, showCongrations, progress
     @State private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
@@ -60,19 +61,15 @@ struct HomeView: View {
     @State private var showGuide: Bool = false
     @State private var showGallery: Bool = false
     @State private var showGuideinSetting: Bool = false
+    @State private var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
     // storeManager handles all in-app-purchase feature
     @StateObject var storeManager = StoreManager()
-    
     
     //timer that fires every sec
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     // the width of each item in the grid
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 150))]
-    
-    
-    
-    
-    
+       
     // MARK: - Body
     var body: some View {
         NavigationStack {
@@ -104,6 +101,7 @@ struct HomeView: View {
                                 
                                 SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
                                     date: Date(),
+                                    isOff: isTodayOff,
                                     startTime: startTime,
                                     endTime: endTime,
                                     currentEarned: currentEarned,
@@ -113,11 +111,12 @@ struct HomeView: View {
                                 .frame(width: 158, height: 158)
                                 .background(WidgetBackground(entry: SalaryCounterWidgetEntry(
                                     date: Date(),
+                                    isOff: false,
                                     startTime: startTime,
                                     endTime: endTime,
-                                    currentEarned: 120.00,
+                                    currentEarned: currentEarned,
                                     progress: progress,
-                                    showCongratulations: false,
+                                    showCongratulations: showCongratulations,
                                     widgetFace: WidgetFace(id: widgetViewName))))
                                 .cornerRadius(21)
                                 .contextMenu {
@@ -141,8 +140,7 @@ struct HomeView: View {
                 Spacer()
             }
             .contentMargins(.top, 24, for: .scrollContent)
-            .navigationTitle("")
-            
+            .navigationTitle("")            
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button(action: {
@@ -185,12 +183,14 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showEdit) {
             EditView(
-                monthlyWage: $monthlyWage,
+                wage: $wage,
                 workHoursPerDay: $workHoursPerDay,
                 workDaysPerWeek: $workDaysPerWeek,
                 startTime: $startTime,
                 endTime: $endTime,
-                hourlyWage: $hourlyWage
+                hourlyWage: $hourlyWage, 
+                selectedWorkdays: $selectedWorkdays,
+                isTodayOff: $isTodayOff
             )
         }
         .sheet(isPresented: $showGallery) {
@@ -218,7 +218,6 @@ struct HomeView: View {
             progress = calculateProgress()
             updateEarnings()
             getSelectedWidgetListInUserDefaults(selectedWidgetViewList: selectedWidgetViewList)
-            
             WidgetCenter.shared.reloadAllTimelines()
             
         }
@@ -250,7 +249,6 @@ struct HomeView: View {
     
     private func updateHourlyWage() {
         WidgetCenter.shared.reloadAllTimelines() // Reload widgets when wage data changes
-        
     }
     
     private func checkForMidnightReset() {
@@ -274,7 +272,7 @@ struct HomeView: View {
         WidgetCenter.shared.reloadAllTimelines()//this ask widget provider to refresh the timeline to ensure data is updated
     }
     
-    // Update startTime and endTime for the current day
+    // Update startTime and endTime to today
     private func updateStartAndEndTimesForToday() {
         // Extract the hour and minute components from the current start and end times
         let startHour = Calendar.current.component(.hour, from: startTime)
@@ -294,8 +292,6 @@ struct HomeView: View {
         
         // Save to UserDefaults
         saveStartAndEndTimeToUsersDefaults()
-        
-        print("startTime and endTime updated for the new day.")
     }
     
     private func removeWidgetFromSelected(currentWidgetViewName: String) {
@@ -329,6 +325,8 @@ struct HomeView: View {
         defaults?.set(startTime, forKey: "startTime")
         defaults?.set(endTime, forKey: "endTime")
     }
+    
+  
 }
 
 

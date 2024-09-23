@@ -63,6 +63,7 @@ struct GuideView: View {
                         Button{
                             presentationMode.wrappedValue.dismiss()
                         } label: {
+                            
                             Image(systemName: "xmark")
                                 .foregroundColor(Color("Primary"))
                         }

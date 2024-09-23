@@ -22,10 +22,10 @@ struct GalleryView: View {
     @State private var showStorePayWall: Bool  = false
     
     let widgetViewListGallery = [
-        "Progress Ring", "Money Money", "Progress Dot", "Progress Bar", "Gold Coin"
+        "Progress Ring", "Money Money", "Progress Dot", "Progress Bar", "Gold Coin", "Dollars"
     ]
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 158))]//define the width of the grid view
-    
+// MARK: - Body view
     var body: some View {
         NavigationView{
             ScrollView(.vertical){
@@ -41,28 +41,28 @@ struct GalleryView: View {
                             VStack {
                                 SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
                                     date: Date(),
+                                    isOff: false,
                                     startTime: startTime,
                                     endTime: endTime,
                                     currentEarned: currentEarned,
                                     progress: progress,
                                     showCongratulations: false,
                                     widgetFace: WidgetFace(id: widgetViewName))
-                                                       
                                 )
                                 .sensoryFeedback(.increase, trigger: selectedWidgetViewList)
                                 .frame(width: 158, height: 158)
                                 .background(WidgetBackground.init(entry: SalaryCounterWidgetEntry(
                                     date: Date(),
+                                    isOff: false,
                                     startTime: startTime,
                                     endTime: endTime,
-                                    currentEarned: 0.0,
+                                    currentEarned: currentEarned,
                                     progress: progress,
                                     showCongratulations: false,
-                                    widgetFace: WidgetFace(id: widgetViewName)
-                                )))
+                                    widgetFace: WidgetFace(id: widgetViewName))
+                                ))
                                 .cornerRadius(21)
                                 .onTapGesture {
-                                    
                                     addToSelectedWidgetList(itemIndex:index, widgetViewName:widgetViewName)
                                 }
                                 
@@ -105,24 +105,28 @@ struct GalleryView: View {
             }
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
-            .navigationBarItems(
-                leading: Button(action: {
-                    presentationMode.wrappedValue.dismiss()
-                }) {
-                    Image(systemName: "xmark")
-                        .foregroundColor(Color("Primary"))
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading){
+                        Button{
+                            presentationMode.wrappedValue.dismiss()
+                        } label: {
+                            Image(systemName: "xmark")
+                                .foregroundColor(Color("Primary"))
+                        }
+                            
+                 
+                    }
                 }
-            )
         }
         .sheet(isPresented: $showStorePayWall) {
-            PaywallView(storeManager: storeManager)
+            PaywallView(storeManager: storeManager, showStorePayWall: $showStorePayWall)
             
         }
         
         
         
     }
-    
+ // MARK: - Functions
     private func updateSelectedWidgetListInUserDefaults() {
         
         let defaults = UserDefaults(suiteName: "group.salarycounter")
@@ -131,6 +135,7 @@ struct GalleryView: View {
     }
     
     private func addToSelectedWidgetList(itemIndex: Int, widgetViewName: String){
+     
         if !selectedWidgetViewList.contains(where: { $0 == widgetViewName }){ // check if user already added in the view
             if itemIndex < 3 {//frist three widget faces are free
                 selectedWidgetViewList.append(widgetViewName)
@@ -149,14 +154,10 @@ struct GalleryView: View {
     }
     private func checkPremiumAccess() {
         if storeManager.hasPremiumAccess {
-            print("already purchased")
+            //print("already purchased")
             showStorePayWall = false
         } else {
             showStorePayWall = true // Trigger sheet presentation
         }
     }
 }
-
-
-
-

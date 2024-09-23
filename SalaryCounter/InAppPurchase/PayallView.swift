@@ -4,14 +4,15 @@ import WidgetKit
 struct PaywallView: View {
     @ObservedObject var storeManager: StoreManager
     @Environment(\.presentationMode) var presentationMode
-  
+    @Binding var showStorePayWall: Bool
+    var isInSettings: Bool = false
     var body: some View {
         NavigationView {
             
             VStack(spacing: 20) {
                 Spacer()
                 // App Icon
-                Image("appiconimage") // Replace with your app's icon
+                Image("appiconimage")
                     .resizable()
                     .frame(width: 100, height: 100)
                     .cornerRadius(21)
@@ -27,9 +28,9 @@ struct PaywallView: View {
                         .font(.system(size: 30, weight: .bold))
                     
                     Text("Access to all features")
-                        .font(.headline)
-                        .padding(.top, 8)
+                        .font(.subheadline)
                         .padding(.bottom, 24)
+                        .foregroundColor(.gray)
                 }
                 
                 
@@ -38,21 +39,21 @@ struct PaywallView: View {
                         .font(.headline)
                         .foregroundColor(Color(hex: 0xFFA740))
                     +
-                    Text("Unlimited widget styles")
+                    Text(" Unlimited widget styles")
                         .font(.headline)
                     
                     Text(Image(systemName: "checkmark"))
                         .font(.headline)
                         .foregroundColor(Color(hex: 0xFFA740))
                     +
-                    Text("Lock screen widget")
+                    Text(" Lock screen widget")
                         .font(.headline)
                     
                     Text(Image(systemName: "checkmark"))
                         .font(.headline)
                         .foregroundColor(Color(hex: 0xFFA740))
                     +
-                    Text("Future updates")
+                    Text(" Future updates")
                         .font(.headline)
                 }
                 .padding(.top, 8)
@@ -61,23 +62,49 @@ struct PaywallView: View {
                 
                 // Transaction feedback
                 if storeManager.hasPremiumAccess {
-                    SuccessBannerView()
-                    
-                    
-                    
+                    SuccessBannerView(showStorePayWall: $showStorePayWall)
                 }else {
                     // Default case to show buttons before any transaction occurs
                     PurchaseButtons(storeManager: storeManager)
                 }
                 
-                if let error = storeManager.purchaseError {
-                    Text("Error: \(error)")
-                        .foregroundColor(.red)
-                        .font(.subheadline)
+//                if let error = storeManager.purchaseError {
+//                    Text("Error: \(error)")
+//                        .foregroundColor(.red)
+//                        .font(.subheadline)
+//                }
+                HStack{
+                    Link(destination: URL(string: "https://sites.google.com/view/motivcountprivacypolicy/home")!) {
+                        Text("Privacy Policy")
+                            .foregroundColor(.gray)
+                            .font(.caption)
+                    }
+                    Text("|")
+                        .foregroundColor(.gray)
+                        .font(.caption)
+        
+                    Link(destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!) {
+                        Text("Terms & Conditions")
+                            .foregroundColor(.gray)
+                            .font(.caption)
+                    }
                 }
+                .padding(.bottom)
+                
+                
             }
             .padding(.horizontal)
-        
+            .toolbar{
+                if !isInSettings {
+                    ToolbarItem(placement: .topBarLeading){
+                        Image(systemName: "xmark")
+                            .onTapGesture {
+                                presentationMode.wrappedValue.dismiss()
+                            }
+                    }
+                }
+                
+            }
             
             
             .onAppear {
@@ -87,9 +114,9 @@ struct PaywallView: View {
             }
         }
     }
-    
+  // MARK: - Subviews
     struct SuccessBannerView: View {
-        @Environment(\.dismiss) var dismiss
+        @Binding var showStorePayWall: Bool
         var body: some View {
             VStack(spacing: 16) {
                 Image(systemName: "checkmark.circle.fill")
@@ -100,6 +127,20 @@ struct PaywallView: View {
                 Text("You can enjoy the full features now")
                     .font(.footnote)
                     .foregroundColor(.gray)
+                
+                // Dismiss button
+                          Button(action: {
+                              showStorePayWall = false
+                          }) {
+                              Text("Done")
+                                  .font(.headline)
+                                  .frame(maxWidth: .infinity)
+                                  .padding()
+                                  .background(Color("Primary"))
+                                  .foregroundColor(Color("White"))
+                                  .cornerRadius(10)
+                          }
+                          .padding(.top, 16)
             }
             .frame(maxWidth: .infinity)
             .padding()
@@ -110,7 +151,7 @@ struct PaywallView: View {
            
         }
     }
-    
+ 
     struct PurchaseButtons: View {
         @ObservedObject var storeManager = StoreManager()
         var body: some View {
@@ -144,7 +185,12 @@ struct PaywallView: View {
             }
         }
     }
-    
-    
+   
+}
+// MARK: - Preview
+#Preview {
+    let storeManager = StoreManager()
+        storeManager.hasPremiumAccess = true // Simulate successful purchase
+    return PaywallView(storeManager: storeManager, showStorePayWall: .constant(true))
     
 }
