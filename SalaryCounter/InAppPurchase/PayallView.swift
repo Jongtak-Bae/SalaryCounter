@@ -61,13 +61,13 @@ struct PaywallView: View {
                 Spacer()
                 
                 // Transaction feedback
-                if storeManager.hasPremiumAccess {
-                    SuccessBannerView(showStorePayWall: $showStorePayWall)
-                }else {
-                    // Default case to show buttons before any transaction occurs
-                    PurchaseButtons(storeManager: storeManager)
-                }
-                
+              
+                    if storeManager.hasPremiumAccess {
+                        SuccessBannerView(showStorePayWall: $showStorePayWall)
+                    }else {
+                        // Default case to show buttons before any transaction occurs
+                        PurchaseButtons(storeManager: storeManager)
+                    }
 //                if let error = storeManager.purchaseError {
 //                    Text("Error: \(error)")
 //                        .foregroundColor(.red)
@@ -155,24 +155,29 @@ struct PaywallView: View {
     struct PurchaseButtons: View {
         @ObservedObject var storeManager = StoreManager()
         var body: some View {
-            // Purchase button
-            if let product = storeManager.products.first {
-                Button(action: {
-                    storeManager.purchaseProduct(product)
-                }) {
-                    Text("$\(product.price) One time purchase")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color("Primary"))
-                        .foregroundColor(Color("White"))
-                        .cornerRadius(10)
-                }
-                .padding(.horizontal)
+            if storeManager.isLoading {
+                ProgressView("Loading...")
             } else {
-                Text("Loading product info...")
-                    .font(.subheadline)
+                // Purchase button
+                if let product = storeManager.products.first {
+                    Button(action: {
+                        storeManager.purchaseProduct(product)
+                    }) {
+                        Text("$\(product.price) One time purchase")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color("Primary"))
+                            .foregroundColor(Color("White"))
+                            .cornerRadius(10)
+                    }
+                    .padding(.horizontal)
+                } else {
+                    Text("Loading product info...")
+                        .font(.subheadline)
+                }
             }
+         
             
             // Restore Purchase button
             Button(action: {

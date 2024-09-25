@@ -1,10 +1,12 @@
 import StoreKit
 import SwiftUI
 import WidgetKit
+
 class StoreManager: ObservableObject {
     @Published var products: [Product] = []  // Holds available products
     @Published var hasPremiumAccess: Bool = UserDefaults.standard.bool(forKey: "hasPremiumAccess")
     @Published var purchaseError: String?
+    @Published var isLoading: Bool = false   // Indicates loading state
 
     init() {
         // Fetch products on init
@@ -17,13 +19,20 @@ class StoreManager: ObservableObject {
     // Fetch available products
     func fetchProducts() {
         Task {
+            DispatchQueue.main.async {
+                self.isLoading = true  // Start loading
+            }
             do {
                 let storeProducts = try await Product.products(for: ["com.jeongpei.motivcount.motivcountplus"])
                 DispatchQueue.main.async {
                     self.products = storeProducts
+                    self.isLoading = false  // End loading
                 }
             } catch {
-                print("Failed to load products: \(error)")
+                DispatchQueue.main.async {
+                    print("Failed to load products: \(error)")
+                    self.isLoading = false  // End loading on error
+                }
             }
         }
     }
@@ -31,6 +40,9 @@ class StoreManager: ObservableObject {
     // Initiate a purchase
     func purchaseProduct(_ product: Product) {
         Task {
+            DispatchQueue.main.async {
+                self.isLoading = true  // Start loading
+            }
             do {
                 let result = try await product.purchase()
                 
@@ -41,28 +53,37 @@ class StoreManager: ObservableObject {
                             self.hasPremiumAccess = true
                             let defaults = UserDefaults(suiteName: "group.salarycounter")
                             defaults?.set(true, forKey: "hasPremiumAccess")
-                               
-                            WidgetCenter.shared.reloadAllTimelines()// refresh widget after purchase
-                           
+                            WidgetCenter.shared.reloadAllTimelines()  // Refresh widget after purchase
+                            self.isLoading = false  // End loading
                         }
                         await transaction.finish()
                     } else {
+                        DispatchQueue.main.async {
+                            self.isLoading = false  // End loading if verification fails
+                        }
                         print("Purchase failed verification.")
                     }
                     
                 case .userCancelled:
+                    DispatchQueue.main.async {
+                        self.isLoading = false  // End loading on cancel
+                    }
                     print("User cancelled the purchase.")
                     
                 case .pending:
+                    DispatchQueue.main.async {
+                        self.isLoading = false  // End loading on pending state
+                    }
                     print("Purchase is pending.")
                 @unknown default:
                     fatalError()
                 }
             } catch {
-                print("Purchase failed: \(error.localizedDescription)")
                 DispatchQueue.main.async {
                     self.purchaseError = error.localizedDescription
+                    self.isLoading = false  // End loading on error
                 }
+                print("Purchase failed: \(error.localizedDescription)")
             }
         }
     }
@@ -70,6 +91,9 @@ class StoreManager: ObservableObject {
     // Restore purchases
     func restorePurchases() {
         Task {
+            DispatchQueue.main.async {
+                self.isLoading = true  // Start loading
+            }
             do {
                 try await AppStore.sync()
                 for await result in Transaction.currentEntitlements {
@@ -77,15 +101,19 @@ class StoreManager: ObservableObject {
                         DispatchQueue.main.async {
                             self.hasPremiumAccess = true
                             UserDefaults.standard.set(true, forKey: "hasPremiumAccess")
+                            self.isLoading = false  // End loading after restore
                             print("Purchase restored!")
                         }
+                    } else {
+                        print("No verified transactions found.")
                     }
                 }
             } catch {
-                print("Failed to restore purchases: \(error)")
                 DispatchQueue.main.async {
                     self.purchaseError = error.localizedDescription
+                    self.isLoading = false  // End loading on error
                 }
+                print("Failed to restore purchases: \(error)")
             }
         }
     }
