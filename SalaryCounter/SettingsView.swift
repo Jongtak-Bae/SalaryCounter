@@ -21,6 +21,7 @@ struct SettingsView: View {
     
     // MARK: - Body
     var body: some View {
+        #if os(iOS)
         NavigationStack{
                 List {
                     VStack{
@@ -208,6 +209,7 @@ struct SettingsView: View {
         .onAppear(){
             getAppVersion()
         }
+        #endif
     }
     
     // MARK: - Functions

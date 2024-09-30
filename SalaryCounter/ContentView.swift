@@ -1,6 +1,8 @@
+
 import SwiftUI
 import WidgetKit
 import StoreKit
+import WatchConnectivity
 struct ContentView: View {
     // Store a flag that triggers if the welcome screen should show in `UserDefaults`.
     @AppStorage("showWelcome") var showWelcome: Bool = true
@@ -20,6 +22,8 @@ struct ContentView: View {
 // MARK: - HomeView
 struct HomeView: View {
     // MARK: - Properies
+    @ObservedObject var viewModel = iOSViewModel()
+    
     @AppStorage("wage") private var wage: Double = 4000 {
         didSet {
             updateHourlyWage()
@@ -51,7 +55,7 @@ struct HomeView: View {
             WidgetCenter.shared.reloadAllTimelines()
         }
     }
-    
+    @State private var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
     @State private var progress: Double = 0.0
     //the widget user pick from gallery
     @State private var selectedWidgetViewList: [String] = []
@@ -61,7 +65,7 @@ struct HomeView: View {
     @State private var showGuide: Bool = false
     @State private var showGallery: Bool = false
     @State private var showGuideinSetting: Bool = false
-    @State private var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
+    
     // storeManager handles all in-app-purchase feature
     @StateObject var storeManager = StoreManager()
     
@@ -72,6 +76,7 @@ struct HomeView: View {
        
     // MARK: - Body
     var body: some View {
+
         NavigationStack {
             ScrollView {
                 
@@ -196,9 +201,11 @@ struct HomeView: View {
         .sheet(isPresented: $showGallery) {
             GalleryView(storeManager: storeManager, currentEarned: $currentEarned, selectedWidgetViewList: $selectedWidgetViewList, progress: $progress, startTime: $startTime, endTime: $endTime)
         }
+        #if os(iOS)
         .sheet(isPresented: $showGuide) {
             GuideView(showGuideinSetting: $showGuideinSetting)
         }
+        #endif
         .sheet(isPresented: $showSettings) {
             SettingsView(storeManager: storeManager, showGuideinSetting: $showGuideinSetting)
         }
@@ -223,6 +230,7 @@ struct HomeView: View {
         }
         
     }
+   
     
     // MARK: - Functions
     private func updateEarnings() {
@@ -328,8 +336,5 @@ struct HomeView: View {
     
   
 }
-
-
-
 
 

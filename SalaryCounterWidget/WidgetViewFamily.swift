@@ -4,6 +4,7 @@
 //
 //  Created by Jeong on 2024-09-14.
 //
+
 import SwiftUI
 import WidgetKit
 
@@ -27,6 +28,8 @@ struct WidgetViewFamily: View {
                 AccessoryRectangularWidget(entry: entry)
             case .accessoryInline:
                 AccessoryInlineWidget(entry: entry)
+            case .accessoryCorner:
+                Text("accessoryCorner")
             @unknown default:
                 SalaryCounterWidgetView(entry: entry)
             }
@@ -35,3 +38,4 @@ struct WidgetViewFamily: View {
         
     }
 }
+

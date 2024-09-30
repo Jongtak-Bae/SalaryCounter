@@ -1,3 +1,4 @@
+
 import WidgetKit
 import SwiftUI
 
@@ -121,3 +122,4 @@ struct StaticProvider: TimelineProvider {
         }
     }
 }
+

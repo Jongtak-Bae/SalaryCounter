@@ -12,6 +12,7 @@ struct Guide2View: View {
     @Environment(\.presentationMode) var presentationMode
     @Binding var showGuideinSetting: Bool
     var body: some View {
+        #if os(iOS)
         NavigationView{
             VStack{
                 TabView {
@@ -79,7 +80,9 @@ struct Guide2View: View {
                 }
             }
         }
+#endif
     }
+    
 }
 
 

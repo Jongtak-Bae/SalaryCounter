@@ -25,8 +25,9 @@ struct GalleryView: View {
         "Progress Ring", "Money Money", "Progress Dot", "Progress Bar", "Gold Coin", "Dollars"
     ]
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 158))]//define the width of the grid view
-// MARK: - Body view
+    // MARK: - Body view
     var body: some View {
+        #if os(iOS)
         NavigationView{
             ScrollView(.vertical){
                 VStack(alignment: .leading) {
@@ -34,7 +35,7 @@ struct GalleryView: View {
                         .padding()
                         .font(.title3)
                         .fontWeight(.bold)
-                                        
+                    
                     LazyVGrid(columns: adaptiveColumn, spacing: 36){
                         
                         ForEach(Array(widgetViewListGallery.enumerated()), id: \.offset) { index, widgetViewName in
@@ -105,28 +106,34 @@ struct GalleryView: View {
             }
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
+#if os(iOS)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading){
-                        Button{
-                            presentationMode.wrappedValue.dismiss()
-                        } label: {
-                            Image(systemName: "xmark")
-                                .foregroundColor(Color("Primary"))
-                        }
-                            
-                 
+                    Button{
+                        presentationMode.wrappedValue.dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .foregroundColor(Color("Primary"))
                     }
+                    
+                    
                 }
+            }
+            
+#endif
         }
+        
         .sheet(isPresented: $showStorePayWall) {
             PaywallView(storeManager: storeManager, showStorePayWall: $showStorePayWall)
             
         }
         
-        
+#endif
         
     }
- // MARK: - Functions
+    
+    
+    // MARK: - Functions
     private func updateSelectedWidgetListInUserDefaults() {
         
         let defaults = UserDefaults(suiteName: "group.salarycounter")
@@ -135,7 +142,7 @@ struct GalleryView: View {
     }
     
     private func addToSelectedWidgetList(itemIndex: Int, widgetViewName: String){
-     
+        
         if !selectedWidgetViewList.contains(where: { $0 == widgetViewName }){ // check if user already added in the view
             if itemIndex < 3 {//frist three widget faces are free
                 selectedWidgetViewList.append(widgetViewName)

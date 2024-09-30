@@ -1,3 +1,4 @@
+
 import SwiftUI
 import WidgetKit
 
@@ -40,10 +41,11 @@ struct EditView: View {
         var id: String { self.rawValue }
     }
     
-   
+    
     
     // MARK: - Body
     var body: some View {
+#if os(iOS)
         NavigationView {
             ScrollView {
                 VStack(spacing: 20) {
@@ -58,10 +60,12 @@ struct EditView: View {
             }
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
+            
             .navigationBarItems(
                 leading: dismissButton,
                 trailing: saveButton
             )
+            
             .onTapGesture {
                 hideKeyboard()
             }
@@ -70,8 +74,10 @@ struct EditView: View {
             loadSavedSettings()
             initializeTextFields()
         }
+#endif
     }
     
+    #if os(iOS)
     // MARK: - View Components
     private var salaryInputSection: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -108,6 +114,7 @@ struct EditView: View {
         .padding(.horizontal)
         .padding(.bottom, 20)
     }
+    
     
     private var salaryTypePicker: some View {
         Picker("Salary Type", selection: $selectedSalaryType) {
@@ -180,7 +187,7 @@ struct EditView: View {
                 .padding(.horizontal)
         }
     }
-    
+    #endif
     // MARK: - Buttons
     private var dismissButton: some View {
         Button(action: {
@@ -252,7 +259,7 @@ struct EditView: View {
     }
     
     
-
+    
     
     private func saveSettings() {
         hideKeyboard()
@@ -314,7 +321,10 @@ struct EditView: View {
         // Convert Set<DayOfWeek> to Array<String>
         let selectedDaysArray = Array(selectedWorkdays.map { $0.rawValue })
         sharedDefaults?.set(selectedDaysArray, forKey: "selectedWorkdays")
-        
+        sharedDefaults?.synchronize()
+        // Post a notification to indicate UserDefaults was updated
+        NotificationCenter.default.post(name: UserDefaults.didChangeNotification, object: nil)
+        print("user default update")
     }
     
     private func hideKeyboard() {
@@ -346,24 +356,24 @@ struct EditView: View {
     private func calculateWorkHours(startTime: Date, endTime: Date) {
         if startTime < endTime {
             let calendar = Calendar.current
-
+            
             // Calculate the difference in time between startTime and endTime
             let components = calendar.dateComponents([.hour, .minute], from: startTime, to: endTime)
-
+            
             // Get the hours and minutes
             let hours = components.hour ?? 0
             let minutes = components.minute ?? 0
-
+            
             // Convert the time to hours as Double
             workHoursPerDay = Double(hours) + Double(minutes) / 60.0
         }else {
             workHoursPerDay = 0.0
         }
-                
-        }
- 
+        
+    }
+    
+    
 }
-
 // MARK: - ChipView
 struct ChipView: View {
     let day: DayOfWeek
@@ -397,7 +407,7 @@ struct ChipView: View {
     }
 }
 
-
+#if os(iOS)
 // MARK: - Custom Text Field
 struct CustomTextField: View {
     @Binding var text: String
@@ -433,7 +443,7 @@ struct CustomTextField: View {
         )
     }
 }
-
+#endif
 
 // MARK: - Preview
 //struct SettingsView_Previews: PreviewProvider {
@@ -449,3 +459,4 @@ struct CustomTextField: View {
 //        .preferredColorScheme(.dark)
 //    }
 //}
+

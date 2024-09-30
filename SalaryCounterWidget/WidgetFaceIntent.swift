@@ -31,12 +31,14 @@ struct WidgetFace: AppEntity {
 }
 // MARK: - Get data from selectedWidgetViewList in userdefault
 class fetchUserDefaults {
+  
     var items: [String]? {
         didSet {
             //print("UserDefaults items updated to: \(items ?? ["nil"])")
             NotificationCenter.default.post(name: .userDefaultsChanged, object: nil)
         }
     }
+   
     
     init() {
         let sharedDefaults = UserDefaults(suiteName: "group.salarycounter")

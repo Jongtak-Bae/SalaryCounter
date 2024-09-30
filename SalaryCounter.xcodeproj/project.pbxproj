@@ -7,76 +7,68 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B107C9E52C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B107C9E32C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift */; };
-		B107C9E82C62BB3C000A2F7E /* AppIntentProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B107C9E62C62BB3C000A2F7E /* AppIntentProvider.swift */; };
-		B1287A1B2C580B2600D0B0C6 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B1287A1A2C580B2600D0B0C6 /* WidgetKit.framework */; };
-		B1287A1D2C580B2600D0B0C6 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B1287A1C2C580B2600D0B0C6 /* SwiftUI.framework */; };
-		B1287A202C580B2600D0B0C6 /* SalaryCounterWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1287A1F2C580B2600D0B0C6 /* SalaryCounterWidgetBundle.swift */; };
-		B1287A222C580B2600D0B0C6 /* SalaryCounterWidgetLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1287A212C580B2600D0B0C6 /* SalaryCounterWidgetLiveActivity.swift */; };
-		B1287A242C580B2600D0B0C6 /* SalaryCounterWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1287A232C580B2600D0B0C6 /* SalaryCounterWidget.swift */; };
-		B1287A262C580B2900D0B0C6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1287A252C580B2900D0B0C6 /* Assets.xcassets */; };
-		B1287A2A2C580B2900D0B0C6 /* SalaryCounterWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B1287A182C580B2600D0B0C6 /* SalaryCounterWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		B1287A2F2C580B7B00D0B0C6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1CF22B92C514DD200782F9A /* ContentView.swift */; };
 		B1327AB02C98AB5D007B5865 /* StaticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1327AAF2C98AB5D007B5865 /* StaticProvider.swift */; };
-		B1327AB12C98AB5D007B5865 /* StaticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1327AAF2C98AB5D007B5865 /* StaticProvider.swift */; };
 		B1327AB32C9B6744007B5865 /* SimleDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1327AB22C9B6744007B5865 /* SimleDot.swift */; };
-		B1327AB42C9B6744007B5865 /* SimleDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1327AB22C9B6744007B5865 /* SimleDot.swift */; };
 		B1327ABA2C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1327AB92C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit */; };
-		B1327ABB2C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1327AB92C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit */; };
+		B15442632CA60973009F86D5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15442622CA60973009F86D5 /* ContentView.swift */; };
+		B15442652CA60975009F86D5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B15442642CA60975009F86D5 /* Assets.xcassets */; };
+		B15442682CA60975009F86D5 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B15442672CA60975009F86D5 /* Preview Assets.xcassets */; };
+		B154426B2CA60975009F86D5 /* SalaryCounterWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = B154425E2CA60973009F86D5 /* SalaryCounterWatch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B15442702CA609E2009F86D5 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D422C95A8A20044407A /* Extensions.swift */; };
+		B15442712CA609E7009F86D5 /* ProgressCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B79052C7BBCA2007EDAC5 /* ProgressCalculator.swift */; };
+		B15442722CA609E9009F86D5 /* EarningsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B78FF2C7B4F09007EDAC5 /* EarningsCalculator.swift */; };
+		B15442732CA609F3009F86D5 /* SalaryCounterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1CF22B72C514DD200782F9A /* SalaryCounterApp.swift */; };
+		B15442742CA60AAB009F86D5 /* SalaryCounterWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B79022C7B7473007EDAC5 /* SalaryCounterWidgetView.swift */; };
+		B15442752CA60AB0009F86D5 /* WidgetViewFamily.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D462C96025F0044407A /* WidgetViewFamily.swift */; };
+		B15442762CA60AB5009F86D5 /* SalaryCounterWidgetEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B107C9E32C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift */; };
+		B15442772CA60AB5009F86D5 /* SalaryCounterWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1ED5CC52CA497C7007C288C /* SalaryCounterWidget.swift */; };
+		B15442782CA60AB5009F86D5 /* WidgetBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D3F2C95A79F0044407A /* WidgetBackground.swift */; };
+		B15442792CA60AB5009F86D5 /* SimleDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1327AB22C9B6744007B5865 /* SimleDot.swift */; };
+		B154427A2CA60AB5009F86D5 /* WidgetFaceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC24E8CE2C63ECD9004CE700 /* WidgetFaceIntent.swift */; };
+		B154427B2CA60AB5009F86D5 /* LockScreenWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D492C9603100044407A /* LockScreenWidgetView.swift */; };
+		B154427C2CA60AB5009F86D5 /* StaticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1327AAF2C98AB5D007B5865 /* StaticProvider.swift */; };
+		B154427D2CA60AB5009F86D5 /* AppIntentProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B107C9E62C62BB3C000A2F7E /* AppIntentProvider.swift */; };
+		B154427E2CA60AB5009F86D5 /* SalaryCounterWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1287A1F2C580B2600D0B0C6 /* SalaryCounterWidgetBundle.swift */; };
+		B154427F2CA60AC2009F86D5 /* ProgressBar2View.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D392C9338450044407A /* ProgressBar2View.swift */; };
+		B15442802CA60AC2009F86D5 /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16779F02C60E53400002F98 /* CircularProgressView.swift */; };
+		B15442812CA60AC2009F86D5 /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D352C9219A00044407A /* ProgressBarView.swift */; };
 		B16779F12C60E53400002F98 /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16779F02C60E53400002F98 /* CircularProgressView.swift */; };
-		B16779F22C60E53400002F98 /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16779F02C60E53400002F98 /* CircularProgressView.swift */; };
+		B19A43E42CA4812000070F7A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1CF22BB2C514DD500782F9A /* Assets.xcassets */; };
 		B19B79002C7B4F09007EDAC5 /* EarningsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B78FF2C7B4F09007EDAC5 /* EarningsCalculator.swift */; };
-		B19B79012C7B4F09007EDAC5 /* EarningsCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B78FF2C7B4F09007EDAC5 /* EarningsCalculator.swift */; };
 		B19B79032C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B79022C7B7473007EDAC5 /* SalaryCounterWidgetView.swift */; };
-		B19B79042C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B79022C7B7473007EDAC5 /* SalaryCounterWidgetView.swift */; };
 		B19B79062C7BBCA2007EDAC5 /* ProgressCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B79052C7BBCA2007EDAC5 /* ProgressCalculator.swift */; };
-		B19B79072C7BBCA2007EDAC5 /* ProgressCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B79052C7BBCA2007EDAC5 /* ProgressCalculator.swift */; };
 		B1CF22B82C514DD200782F9A /* SalaryCounterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1CF22B72C514DD200782F9A /* SalaryCounterApp.swift */; };
 		B1CF22BA2C514DD200782F9A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1CF22B92C514DD200782F9A /* ContentView.swift */; };
-		B1CF22BC2C514DD500782F9A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1CF22BB2C514DD500782F9A /* Assets.xcassets */; };
 		B1D8B4B42C637A9700281594 /* SalaryCounterWidgetEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B107C9E32C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift */; };
 		B1D8B4B52C637A9A00281594 /* AppIntentProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B107C9E62C62BB3C000A2F7E /* AppIntentProvider.swift */; };
 		B1E74D362C9219A00044407A /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D352C9219A00044407A /* ProgressBarView.swift */; };
-		B1E74D372C9219A00044407A /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D352C9219A00044407A /* ProgressBarView.swift */; };
 		B1E74D3A2C9338450044407A /* ProgressBar2View.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D392C9338450044407A /* ProgressBar2View.swift */; };
-		B1E74D3B2C9338450044407A /* ProgressBar2View.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D392C9338450044407A /* ProgressBar2View.swift */; };
 		B1E74D402C95A79F0044407A /* WidgetBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D3F2C95A79F0044407A /* WidgetBackground.swift */; };
-		B1E74D412C95A79F0044407A /* WidgetBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D3F2C95A79F0044407A /* WidgetBackground.swift */; };
 		B1E74D432C95A8A20044407A /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D422C95A8A20044407A /* Extensions.swift */; };
-		B1E74D442C95A8A20044407A /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D422C95A8A20044407A /* Extensions.swift */; };
 		B1E74D472C96025F0044407A /* WidgetViewFamily.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D462C96025F0044407A /* WidgetViewFamily.swift */; };
-		B1E74D482C96025F0044407A /* WidgetViewFamily.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D462C96025F0044407A /* WidgetViewFamily.swift */; };
 		B1E74D4A2C9603100044407A /* LockScreenWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D492C9603100044407A /* LockScreenWidgetView.swift */; };
-		B1E74D4B2C9603100044407A /* LockScreenWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D492C9603100044407A /* LockScreenWidgetView.swift */; };
+		B1ED5CC62CA497C7007C288C /* SalaryCounterWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1ED5CC52CA497C7007C288C /* SalaryCounterWidget.swift */; };
 		B1EF0FEE2C6F6DD1000971C2 /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1EF0FED2C6F6DD1000971C2 /* GuideView.swift */; };
-		B1EF0FEF2C6F6DD1000971C2 /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1EF0FED2C6F6DD1000971C2 /* GuideView.swift */; };
+		B1F557142CA741B900791DA8 /* iOSViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1F557132CA741B900791DA8 /* iOSViewModel.swift */; };
+		B1F557162CA8143900791DA8 /* WatchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1F557152CA8143900791DA8 /* WatchViewModel.swift */; };
 		B1FAFF082C8B425A00BAE1D1 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B1FAFF072C8B425900BAE1D1 /* StoreKit.framework */; };
 		B1FAFF0A2C8B42F500BAE1D1 /* PayallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1FAFF092C8B42F500BAE1D1 /* PayallView.swift */; };
 		B1FAFF0C2C8B451900BAE1D1 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1FAFF0B2C8B451900BAE1D1 /* StoreManager.swift */; };
-		B1FAFF0D2C8B485100BAE1D1 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1FAFF0B2C8B451900BAE1D1 /* StoreManager.swift */; };
-		B1FAFF0E2C8B485700BAE1D1 /* PayallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1FAFF092C8B42F500BAE1D1 /* PayallView.swift */; };
 		DC24E8CF2C63ECD9004CE700 /* WidgetFaceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC24E8CE2C63ECD9004CE700 /* WidgetFaceIntent.swift */; };
-		DC24E8D02C63ECD9004CE700 /* WidgetFaceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC24E8CE2C63ECD9004CE700 /* WidgetFaceIntent.swift */; };
-		DC24E8D12C64DDDD004CE700 /* SalaryCounterWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1287A232C580B2600D0B0C6 /* SalaryCounterWidget.swift */; };
 		DC24E8D32C65B445004CE700 /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC24E8D22C65B445004CE700 /* GalleryView.swift */; };
-		DC24E8D42C65B445004CE700 /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC24E8D22C65B445004CE700 /* GalleryView.swift */; };
 		DC8609302C729F370040C215 /* EditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC86092F2C729F360040C215 /* EditView.swift */; };
-		DC8609312C729F370040C215 /* EditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC86092F2C729F360040C215 /* EditView.swift */; };
 		DC8609332C729F7E0040C215 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8609322C729F7E0040C215 /* SettingsView.swift */; };
-		DC8609342C729F7E0040C215 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8609322C729F7E0040C215 /* SettingsView.swift */; };
 		DC8609362C735A330040C215 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8609352C735A330040C215 /* WelcomeView.swift */; };
-		DC8609372C735F0E0040C215 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8609352C735A330040C215 /* WelcomeView.swift */; };
 		DC8609752C75214C0040C215 /* Guide2View.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8609742C75214C0040C215 /* Guide2View.swift */; };
-		DC8609762C75214C0040C215 /* Guide2View.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8609742C75214C0040C215 /* Guide2View.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		B1287A282C580B2900D0B0C6 /* PBXContainerItemProxy */ = {
+		B15442692CA60975009F86D5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B1CF22AC2C514DD200782F9A /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = B1287A172C580B2600D0B0C6;
-			remoteInfo = SalaryCounterWidgetExtension;
+			remoteGlobalIDString = B154425D2CA60973009F86D5;
+			remoteInfo = "SalaryCounterWatch Watch App";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -97,30 +89,47 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				B1287A2A2C580B2900D0B0C6 /* SalaryCounterWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B19FD1C22CA44885001DAC44 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				B154426B2CA60975009F86D5 /* SalaryCounterWatch Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		B102C2112CA573DD002AEAAC /* SalaryCounterWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SalaryCounterWidgetExtension.entitlements; sourceTree = "<group>"; };
+		B102C2232CA5743A002AEAAC /* SalaryCounterWidgetExtension copy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "SalaryCounterWidgetExtension copy-Info.plist"; path = "/Users/peizhengze/Documents/SalaryCounter/SalaryCounterWidgetExtension copy-Info.plist"; sourceTree = "<absolute>"; };
 		B107C9E32C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalaryCounterWidgetEntry.swift; sourceTree = "<group>"; };
 		B107C9E62C62BB3C000A2F7E /* AppIntentProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntentProvider.swift; sourceTree = "<group>"; };
-		B1287A182C580B2600D0B0C6 /* SalaryCounterWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SalaryCounterWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B1287A1A2C580B2600D0B0C6 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		B1287A1C2C580B2600D0B0C6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		B1287A1F2C580B2600D0B0C6 /* SalaryCounterWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalaryCounterWidgetBundle.swift; sourceTree = "<group>"; };
-		B1287A212C580B2600D0B0C6 /* SalaryCounterWidgetLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalaryCounterWidgetLiveActivity.swift; sourceTree = "<group>"; };
-		B1287A232C580B2600D0B0C6 /* SalaryCounterWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalaryCounterWidget.swift; sourceTree = "<group>"; };
 		B1287A252C580B2900D0B0C6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B1287A272C580B2900D0B0C6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B1287A322C582D0C00D0B0C6 /* SalaryCounter.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SalaryCounter.entitlements; sourceTree = "<group>"; };
-		B1287A332C582D4100D0B0C6 /* SalaryCounterWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SalaryCounterWidgetExtension.entitlements; sourceTree = "<group>"; };
 		B1327AAF2C98AB5D007B5865 /* StaticProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaticProvider.swift; sourceTree = "<group>"; };
 		B1327AB22C9B6744007B5865 /* SimleDot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimleDot.swift; sourceTree = "<group>"; };
 		B1327AB92C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = MotivCountPlusConfiguration.storekit; sourceTree = "<group>"; };
+		B154425E2CA60973009F86D5 /* SalaryCounterWatch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SalaryCounterWatch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B15442622CA60973009F86D5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B15442642CA60975009F86D5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B15442672CA60975009F86D5 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		B154426F2CA609BB009F86D5 /* SalaryCounterWatch Watch AppRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "SalaryCounterWatch Watch AppRelease.entitlements"; sourceTree = "<group>"; };
 		B16779F02C60E53400002F98 /* CircularProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgressView.swift; sourceTree = "<group>"; };
+		B16A60EC2CA5E23500505020 /* SalaryCounterWatchAppRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SalaryCounterWatchAppRelease.entitlements; sourceTree = "<group>"; };
+		B19A43ED2CA4830600070F7A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B19A43EF2CA4830700070F7A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B19A43F22CA4830700070F7A /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		B19B78FF2C7B4F09007EDAC5 /* EarningsCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarningsCalculator.swift; sourceTree = "<group>"; };
 		B19B79022C7B7473007EDAC5 /* SalaryCounterWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalaryCounterWidgetView.swift; sourceTree = "<group>"; };
 		B19B79052C7BBCA2007EDAC5 /* ProgressCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressCalculator.swift; sourceTree = "<group>"; };
@@ -134,7 +143,10 @@
 		B1E74D422C95A8A20044407A /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
 		B1E74D462C96025F0044407A /* WidgetViewFamily.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViewFamily.swift; sourceTree = "<group>"; };
 		B1E74D492C9603100044407A /* LockScreenWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenWidgetView.swift; sourceTree = "<group>"; };
+		B1ED5CC52CA497C7007C288C /* SalaryCounterWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalaryCounterWidget.swift; sourceTree = "<group>"; };
 		B1EF0FED2C6F6DD1000971C2 /* GuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideView.swift; sourceTree = "<group>"; };
+		B1F557132CA741B900791DA8 /* iOSViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSViewModel.swift; sourceTree = "<group>"; };
+		B1F557152CA8143900791DA8 /* WatchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchViewModel.swift; sourceTree = "<group>"; };
 		B1FAFF072C8B425900BAE1D1 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		B1FAFF092C8B42F500BAE1D1 /* PayallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayallView.swift; sourceTree = "<group>"; };
 		B1FAFF0B2C8B451900BAE1D1 /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
@@ -147,12 +159,10 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		B1287A152C580B2600D0B0C6 /* Frameworks */ = {
+		B154425B2CA60973009F86D5 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B1287A1D2C580B2600D0B0C6 /* SwiftUI.framework in Frameworks */,
-				B1287A1B2C580B2600D0B0C6 /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -181,14 +191,13 @@
 			isa = PBXGroup;
 			children = (
 				B1287A1F2C580B2600D0B0C6 /* SalaryCounterWidgetBundle.swift */,
-				B1287A212C580B2600D0B0C6 /* SalaryCounterWidgetLiveActivity.swift */,
 				B107C9E32C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift */,
 				B107C9E62C62BB3C000A2F7E /* AppIntentProvider.swift */,
 				B1327AAF2C98AB5D007B5865 /* StaticProvider.swift */,
 				DC24E8CE2C63ECD9004CE700 /* WidgetFaceIntent.swift */,
-				B1287A232C580B2600D0B0C6 /* SalaryCounterWidget.swift */,
 				B1E74D462C96025F0044407A /* WidgetViewFamily.swift */,
 				B19B79022C7B7473007EDAC5 /* SalaryCounterWidgetView.swift */,
+				B1ED5CC52CA497C7007C288C /* SalaryCounterWidget.swift */,
 				B1E74D492C9603100044407A /* LockScreenWidgetView.swift */,
 				B1E74D3F2C95A79F0044407A /* WidgetBackground.swift */,
 				B1327AB22C9B6744007B5865 /* SimleDot.swift */,
@@ -198,14 +207,56 @@
 			path = SalaryCounterWidget;
 			sourceTree = "<group>";
 		};
+		B154425F2CA60973009F86D5 /* SalaryCounterWatch Watch App */ = {
+			isa = PBXGroup;
+			children = (
+				B154426F2CA609BB009F86D5 /* SalaryCounterWatch Watch AppRelease.entitlements */,
+				B15442622CA60973009F86D5 /* ContentView.swift */,
+				B1F557152CA8143900791DA8 /* WatchViewModel.swift */,
+				B15442642CA60975009F86D5 /* Assets.xcassets */,
+				B15442662CA60975009F86D5 /* Preview Content */,
+			);
+			path = "SalaryCounterWatch Watch App";
+			sourceTree = "<group>";
+		};
+		B15442662CA60975009F86D5 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				B15442672CA60975009F86D5 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		B19A43EA2CA4830600070F7A /* SalaryCounterWatch */ = {
+			isa = PBXGroup;
+			children = (
+				B19A43ED2CA4830600070F7A /* ContentView.swift */,
+				B19A43EF2CA4830700070F7A /* Assets.xcassets */,
+				B19A43F12CA4830700070F7A /* Preview Content */,
+			);
+			path = SalaryCounterWatch;
+			sourceTree = "<group>";
+		};
+		B19A43F12CA4830700070F7A /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				B19A43F22CA4830700070F7A /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
 		B1CF22AB2C514DD200782F9A = {
 			isa = PBXGroup;
 			children = (
-				B1287A332C582D4100D0B0C6 /* SalaryCounterWidgetExtension.entitlements */,
+				B16A60EC2CA5E23500505020 /* SalaryCounterWatchAppRelease.entitlements */,
+				B102C2112CA573DD002AEAAC /* SalaryCounterWidgetExtension.entitlements */,
 				B1CF22B62C514DD200782F9A /* SalaryCounter */,
 				B1287A1E2C580B2600D0B0C6 /* SalaryCounterWidget */,
+				B19A43EA2CA4830600070F7A /* SalaryCounterWatch */,
+				B154425F2CA60973009F86D5 /* SalaryCounterWatch Watch App */,
 				B1287A192C580B2600D0B0C6 /* Frameworks */,
 				B1CF22B52C514DD200782F9A /* Products */,
+				B102C2232CA5743A002AEAAC /* SalaryCounterWidgetExtension copy-Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
@@ -213,7 +264,7 @@
 			isa = PBXGroup;
 			children = (
 				B1CF22B42C514DD200782F9A /* MotivCount.app */,
-				B1287A182C580B2600D0B0C6 /* SalaryCounterWidgetExtension.appex */,
+				B154425E2CA60973009F86D5 /* SalaryCounterWatch Watch App.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -233,6 +284,7 @@
 				B19B78FF2C7B4F09007EDAC5 /* EarningsCalculator.swift */,
 				B19B79052C7BBCA2007EDAC5 /* ProgressCalculator.swift */,
 				B1E74D422C95A8A20044407A /* Extensions.swift */,
+				B1F557132CA741B900791DA8 /* iOSViewModel.swift */,
 				B1CF22BB2C514DD500782F9A /* Assets.xcassets */,
 				B1E74D382C93368F0044407A /* ProgressBar */,
 				B1E74D452C95A8E80044407A /* InAppPurchase */,
@@ -263,22 +315,22 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		B1287A172C580B2600D0B0C6 /* SalaryCounterWidgetExtension */ = {
+		B154425D2CA60973009F86D5 /* SalaryCounterWatch Watch App */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B1287A2B2C580B2900D0B0C6 /* Build configuration list for PBXNativeTarget "SalaryCounterWidgetExtension" */;
+			buildConfigurationList = B154426C2CA60975009F86D5 /* Build configuration list for PBXNativeTarget "SalaryCounterWatch Watch App" */;
 			buildPhases = (
-				B1287A142C580B2600D0B0C6 /* Sources */,
-				B1287A152C580B2600D0B0C6 /* Frameworks */,
-				B1287A162C580B2600D0B0C6 /* Resources */,
+				B154425A2CA60973009F86D5 /* Sources */,
+				B154425B2CA60973009F86D5 /* Frameworks */,
+				B154425C2CA60973009F86D5 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = SalaryCounterWidgetExtension;
-			productName = SalaryCounterWidgetExtension;
-			productReference = B1287A182C580B2600D0B0C6 /* SalaryCounterWidgetExtension.appex */;
-			productType = "com.apple.product-type.app-extension";
+			name = "SalaryCounterWatch Watch App";
+			productName = "SalaryCounterWatch Watch App";
+			productReference = B154425E2CA60973009F86D5 /* SalaryCounterWatch Watch App.app */;
+			productType = "com.apple.product-type.application";
 		};
 		B1CF22B32C514DD200782F9A /* MotivCount */ = {
 			isa = PBXNativeTarget;
@@ -289,11 +341,12 @@
 				B1CF22B22C514DD200782F9A /* Resources */,
 				B1287A2E2C580B2900D0B0C6 /* Embed Foundation Extensions */,
 				B1273D922C6B74D90032AC6B /* Embed ExtensionKit Extensions */,
+				B19FD1C22CA44885001DAC44 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				B1287A292C580B2900D0B0C6 /* PBXTargetDependency */,
+				B154426A2CA60975009F86D5 /* PBXTargetDependency */,
 			);
 			name = MotivCount;
 			productName = SalaryCounter;
@@ -307,11 +360,11 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1430;
+				LastSwiftUpdateCheck = 1540;
 				LastUpgradeCheck = 1540;
 				TargetAttributes = {
-					B1287A172C580B2600D0B0C6 = {
-						CreatedOnToolsVersion = 14.3.1;
+					B154425D2CA60973009F86D5 = {
+						CreatedOnToolsVersion = 15.4;
 					};
 					B1CF22B32C514DD200782F9A = {
 						CreatedOnToolsVersion = 14.3.1;
@@ -332,18 +385,18 @@
 			projectRoot = "";
 			targets = (
 				B1CF22B32C514DD200782F9A /* MotivCount */,
-				B1287A172C580B2600D0B0C6 /* SalaryCounterWidgetExtension */,
+				B154425D2CA60973009F86D5 /* SalaryCounterWatch Watch App */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		B1287A162C580B2600D0B0C6 /* Resources */ = {
+		B154425C2CA60973009F86D5 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B1287A262C580B2900D0B0C6 /* Assets.xcassets in Resources */,
-				B1327ABB2C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit in Resources */,
+				B15442682CA60975009F86D5 /* Preview Assets.xcassets in Resources */,
+				B15442652CA60975009F86D5 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -351,7 +404,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B1CF22BC2C514DD500782F9A /* Assets.xcassets in Resources */,
+				B19A43E42CA4812000070F7A /* Assets.xcassets in Resources */,
 				B1327ABA2C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -359,37 +412,30 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		B1287A142C580B2600D0B0C6 /* Sources */ = {
+		B154425A2CA60973009F86D5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B1E74D442C95A8A20044407A /* Extensions.swift in Sources */,
-				B1287A202C580B2600D0B0C6 /* SalaryCounterWidgetBundle.swift in Sources */,
-				B1287A242C580B2600D0B0C6 /* SalaryCounterWidget.swift in Sources */,
-				DC8609312C729F370040C215 /* EditView.swift in Sources */,
-				B19B79042C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */,
-				B1E74D412C95A79F0044407A /* WidgetBackground.swift in Sources */,
-				B107C9E52C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift in Sources */,
-				B19B79012C7B4F09007EDAC5 /* EarningsCalculator.swift in Sources */,
-				B1E74D3B2C9338450044407A /* ProgressBar2View.swift in Sources */,
-				B107C9E82C62BB3C000A2F7E /* AppIntentProvider.swift in Sources */,
-				B1E74D482C96025F0044407A /* WidgetViewFamily.swift in Sources */,
-				B1287A2F2C580B7B00D0B0C6 /* ContentView.swift in Sources */,
-				B19B79072C7BBCA2007EDAC5 /* ProgressCalculator.swift in Sources */,
-				B1E74D372C9219A00044407A /* ProgressBarView.swift in Sources */,
-				B1FAFF0E2C8B485700BAE1D1 /* PayallView.swift in Sources */,
-				DC8609762C75214C0040C215 /* Guide2View.swift in Sources */,
-				DC24E8D02C63ECD9004CE700 /* WidgetFaceIntent.swift in Sources */,
-				DC8609372C735F0E0040C215 /* WelcomeView.swift in Sources */,
-				B1327AB12C98AB5D007B5865 /* StaticProvider.swift in Sources */,
-				B16779F22C60E53400002F98 /* CircularProgressView.swift in Sources */,
-				B1EF0FEF2C6F6DD1000971C2 /* GuideView.swift in Sources */,
-				B1327AB42C9B6744007B5865 /* SimleDot.swift in Sources */,
-				DC8609342C729F7E0040C215 /* SettingsView.swift in Sources */,
-				B1FAFF0D2C8B485100BAE1D1 /* StoreManager.swift in Sources */,
-				B1287A222C580B2600D0B0C6 /* SalaryCounterWidgetLiveActivity.swift in Sources */,
-				B1E74D4B2C9603100044407A /* LockScreenWidgetView.swift in Sources */,
-				DC24E8D42C65B445004CE700 /* GalleryView.swift in Sources */,
+				B15442732CA609F3009F86D5 /* SalaryCounterApp.swift in Sources */,
+				B15442742CA60AAB009F86D5 /* SalaryCounterWidgetView.swift in Sources */,
+				B1F557162CA8143900791DA8 /* WatchViewModel.swift in Sources */,
+				B15442632CA60973009F86D5 /* ContentView.swift in Sources */,
+				B15442702CA609E2009F86D5 /* Extensions.swift in Sources */,
+				B154427F2CA60AC2009F86D5 /* ProgressBar2View.swift in Sources */,
+				B15442802CA60AC2009F86D5 /* CircularProgressView.swift in Sources */,
+				B15442812CA60AC2009F86D5 /* ProgressBarView.swift in Sources */,
+				B15442712CA609E7009F86D5 /* ProgressCalculator.swift in Sources */,
+				B15442752CA60AB0009F86D5 /* WidgetViewFamily.swift in Sources */,
+				B15442722CA609E9009F86D5 /* EarningsCalculator.swift in Sources */,
+				B15442762CA60AB5009F86D5 /* SalaryCounterWidgetEntry.swift in Sources */,
+				B15442772CA60AB5009F86D5 /* SalaryCounterWidget.swift in Sources */,
+				B15442782CA60AB5009F86D5 /* WidgetBackground.swift in Sources */,
+				B15442792CA60AB5009F86D5 /* SimleDot.swift in Sources */,
+				B154427A2CA60AB5009F86D5 /* WidgetFaceIntent.swift in Sources */,
+				B154427B2CA60AB5009F86D5 /* LockScreenWidgetView.swift in Sources */,
+				B154427C2CA60AB5009F86D5 /* StaticProvider.swift in Sources */,
+				B154427D2CA60AB5009F86D5 /* AppIntentProvider.swift in Sources */,
+				B154427E2CA60AB5009F86D5 /* SalaryCounterWidgetBundle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -400,12 +446,12 @@
 				B1E74D3A2C9338450044407A /* ProgressBar2View.swift in Sources */,
 				B1327AB02C98AB5D007B5865 /* StaticProvider.swift in Sources */,
 				DC24E8CF2C63ECD9004CE700 /* WidgetFaceIntent.swift in Sources */,
+				B1F557142CA741B900791DA8 /* iOSViewModel.swift in Sources */,
 				B1D8B4B42C637A9700281594 /* SalaryCounterWidgetEntry.swift in Sources */,
 				B19B79062C7BBCA2007EDAC5 /* ProgressCalculator.swift in Sources */,
 				B1FAFF0C2C8B451900BAE1D1 /* StoreManager.swift in Sources */,
 				B1327AB32C9B6744007B5865 /* SimleDot.swift in Sources */,
 				B1D8B4B52C637A9A00281594 /* AppIntentProvider.swift in Sources */,
-				DC24E8D12C64DDDD004CE700 /* SalaryCounterWidget.swift in Sources */,
 				B1E74D362C9219A00044407A /* ProgressBarView.swift in Sources */,
 				B19B79032C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */,
 				B1E74D432C95A8A20044407A /* Extensions.swift in Sources */,
@@ -416,6 +462,7 @@
 				B19B79002C7B4F09007EDAC5 /* EarningsCalculator.swift in Sources */,
 				B16779F12C60E53400002F98 /* CircularProgressView.swift in Sources */,
 				DC8609302C729F370040C215 /* EditView.swift in Sources */,
+				B1ED5CC62CA497C7007C288C /* SalaryCounterWidget.swift in Sources */,
 				DC8609362C735A330040C215 /* WelcomeView.swift in Sources */,
 				B1FAFF0A2C8B42F500BAE1D1 /* PayallView.swift in Sources */,
 				DC24E8D32C65B445004CE700 /* GalleryView.swift in Sources */,
@@ -429,67 +476,81 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		B1287A292C580B2900D0B0C6 /* PBXTargetDependency */ = {
+		B154426A2CA60975009F86D5 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = B1287A172C580B2600D0B0C6 /* SalaryCounterWidgetExtension */;
-			targetProxy = B1287A282C580B2900D0B0C6 /* PBXContainerItemProxy */;
+			target = B154425D2CA60973009F86D5 /* SalaryCounterWatch Watch App */;
+			targetProxy = B15442692CA60975009F86D5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		B1287A2C2C580B2900D0B0C6 /* Debug */ = {
+		B154426D2CA60975009F86D5 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
-				CODE_SIGN_ENTITLEMENTS = SalaryCounterWidgetExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"SalaryCounterWatch Watch App/Preview Content\"";
 				DEVELOPMENT_TEAM = 5YFWQKPJPK;
+				ENABLE_PREVIEWS = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = SalaryCounterWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = SalaryCounterWidget;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_CFBundleDisplayName = SalaryCounterWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.jeongpei.motivcount;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jeongpei.motivcount.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeongpei.motivcount.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.5;
 			};
 			name = Debug;
 		};
-		B1287A2D2C580B2900D0B0C6 /* Release */ = {
+		B154426E2CA60975009F86D5 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
-				CODE_SIGN_ENTITLEMENTS = SalaryCounterWidgetExtension.entitlements;
+				CODE_SIGN_ENTITLEMENTS = "SalaryCounterWatch Watch App/SalaryCounterWatch Watch AppRelease.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"SalaryCounterWatch Watch App/Preview Content\"";
 				DEVELOPMENT_TEAM = 5YFWQKPJPK;
+				ENABLE_PREVIEWS = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = SalaryCounterWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = SalaryCounterWidget;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_CFBundleDisplayName = SalaryCounterWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.jeongpei.motivcount;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
 				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jeongpei.motivcount.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jeongpei.motivcount.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.5;
 			};
 			name = Release;
 		};
@@ -637,9 +698,10 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.jeongpei.motivcount;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SUPPORTED_PLATFORMS = "xrsimulator xros watchsimulator watchos macosx iphonesimulator iphoneos driverkit appletvsimulator appletvos";
-				SUPPORTS_MACCATALYST = YES;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator driverkit iphoneos iphonesimulator watchos watchsimulator xros xrsimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -672,11 +734,13 @@
 				);
 				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jeongpei.motivcount;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=watchos*]" = com.jeongpei.motivcount.watchkitapp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SUPPORTED_PLATFORMS = "xrsimulator xros watchsimulator watchos macosx iphonesimulator iphoneos driverkit appletvsimulator appletvos";
-				SUPPORTS_MACCATALYST = YES;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator driverkit iphoneos iphonesimulator watchos watchsimulator xros xrsimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -686,11 +750,11 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		B1287A2B2C580B2900D0B0C6 /* Build configuration list for PBXNativeTarget "SalaryCounterWidgetExtension" */ = {
+		B154426C2CA60975009F86D5 /* Build configuration list for PBXNativeTarget "SalaryCounterWatch Watch App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				B1287A2C2C580B2900D0B0C6 /* Debug */,
-				B1287A2D2C580B2900D0B0C6 /* Release */,
+				B154426D2CA60975009F86D5 /* Debug */,
+				B154426E2CA60975009F86D5 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -4,7 +4,7 @@
 //
 //  Created by Jeong on 2024-08-16.
 //
-
+#if os(iOS)
 import SwiftUI
 
 struct GuideView: View {
@@ -79,3 +79,4 @@ struct GuideView: View {
 #Preview {
     GuideView(showGuideinSetting: .constant(false)).preferredColorScheme(.dark)
 }
+#endif

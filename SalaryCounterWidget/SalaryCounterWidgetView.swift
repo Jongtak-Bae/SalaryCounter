@@ -504,6 +504,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
 
 // MARK: - Preview
 // ios 17 new widget preivew
+#if os(iOS)
 #Preview("Widget", as: .systemSmall) {
     SalaryCounterWidget()
 } timeline: {
@@ -514,3 +515,5 @@ struct SalaryCounterWidgetView: View,Identifiable {
     SalaryCounterWidgetEntry(date: Date(), isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Gold Coin"))
     SalaryCounterWidgetEntry(date: Date(), isOff: false, startTime: Date(), endTime: Date(), currentEarned: 120.00, progress: 0.5, showCongratulations: false, widgetFace: WidgetFace(id: "Fangyiqun"))
 }
+
+#endif

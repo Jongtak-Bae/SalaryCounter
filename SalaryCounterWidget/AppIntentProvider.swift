@@ -1,7 +1,20 @@
+
 import WidgetKit
 import SwiftUI
 
 struct AppIntentProvider: AppIntentTimelineProvider {
+    //for watchOS
+    func recommendations() -> [AppIntentRecommendation<WidgetFaceIntent>] {
+        // Example: Recommend a specific widget configuration
+                let intent = WidgetFaceIntent()
+                intent.WidgetFace = WidgetFace(id: "")
+
+                // Provide a recommendation with relevance scores
+                return [
+                    AppIntentRecommendation(intent: intent, description: "Track today's earnings progress")
+                ]
+    }
+    
     
     func placeholder(in context: Context) -> SalaryCounterWidgetEntry {
         SalaryCounterWidgetEntry(
@@ -125,3 +138,4 @@ struct AppIntentProvider: AppIntentTimelineProvider {
     }
     
 }
+

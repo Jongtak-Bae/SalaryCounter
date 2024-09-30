@@ -1,5 +1,6 @@
 import WidgetKit
 import SwiftUI
+#if os(iOS)
  // MARK: - Main Widget
     struct SalaryCounterWidget: Widget {
         
@@ -30,6 +31,7 @@ import SwiftUI
         }
         
     }
+#endif
 
 // MARK: - Lock Screen Widget
     struct LockScreenWidget: Widget {
