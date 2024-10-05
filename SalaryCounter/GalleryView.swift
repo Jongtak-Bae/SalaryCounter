@@ -11,7 +11,7 @@ import WidgetKit
 struct GalleryView: View {
     @ObservedObject var storeManager: StoreManager
     @Environment(\.presentationMode) var presentationMode
-    
+    @AppStorage("hasPremiumAccess", store: UserDefaults(suiteName: "group.salarycounter")) var hasPremiumAccess: Bool = false
     @Binding var currentEarned: Double
     @Binding var selectedWidgetViewList: [String]
     @Binding var progress: Double
@@ -20,10 +20,16 @@ struct GalleryView: View {
     
     @State var showAlert = false
     @State private var showStorePayWall: Bool  = false
-    
+    //all widget view names
     let widgetViewListGallery = [
-        "Progress Ring", "Money Money", "Progress Dot", "Progress Bar", "Gold Coin", "Dollars"
+        "Progress Ring",
+        "Money Money",
+        "Progress Dot",
+        "Progress Bar",
+        "Gold Coin",
+        "Dollars"
     ]
+    
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 158))]//define the width of the grid view
 // MARK: - Body view
     var body: some View {
@@ -66,21 +72,25 @@ struct GalleryView: View {
                                     addToSelectedWidgetList(itemIndex:index, widgetViewName:widgetViewName)
                                 }
                                 
-                                if storeManager.hasPremiumAccess || index < 3{
-                                    Text(widgetViewName)
+                                if hasPremiumAccess || index < 3{
+                                    Text(NSLocalizedString(widgetViewName, comment: ""))
                                 } else {
                                     Text(Image(systemName: "lock.fill"))
                                         .foregroundColor(Color("Secondary"))
                                     +
-                                    Text(widgetViewName)
+                                    Text(NSLocalizedString(widgetViewName, comment: ""))
                                 }
                             }
                         }
                         
                         VStack{
                             ZStack{
+                                
                                 Text("more coming \nsoon :)")
                                     .foregroundColor(Color("Secondary"))
+                                    .frame(width: 158, height: 158)
+                                    .padding()
+                                    
                                 RoundedRectangle(cornerRadius: /*@START_MENU_TOKEN@*/25.0/*@END_MENU_TOKEN@*/)
                                     .stroke()
                                     .frame(width: 158, height: 158)
@@ -119,7 +129,7 @@ struct GalleryView: View {
                 }
         }
         .sheet(isPresented: $showStorePayWall) {
-            PaywallView(storeManager: storeManager, showStorePayWall: $showStorePayWall)
+            PaywallView(storeManager: StoreManager(), showStorePayWall: $showStorePayWall)
             
         }
         
@@ -141,7 +151,7 @@ struct GalleryView: View {
                 selectedWidgetViewList.append(widgetViewName)
                 updateSelectedWidgetListInUserDefaults()
                 presentationMode.wrappedValue.dismiss()
-            } else if storeManager.hasPremiumAccess {
+            } else if hasPremiumAccess {
                 selectedWidgetViewList.append(widgetViewName)
                 updateSelectedWidgetListInUserDefaults()
                 presentationMode.wrappedValue.dismiss()
@@ -153,7 +163,7 @@ struct GalleryView: View {
         }
     }
     private func checkPremiumAccess() {
-        if storeManager.hasPremiumAccess {
+        if hasPremiumAccess {
             //print("already purchased")
             showStorePayWall = false
         } else {
@@ -161,3 +171,14 @@ struct GalleryView: View {
         }
     }
 }
+#Preview {
+    GalleryView(
+        storeManager: StoreManager(), currentEarned: .constant(0.0),
+                selectedWidgetViewList: .constant(["Progress Bar"]),
+                progress: .constant(0.5),
+                startTime: .constant(Date()),
+                endTime: .constant(Date()),
+                showAlert: false
+                )
+}
+

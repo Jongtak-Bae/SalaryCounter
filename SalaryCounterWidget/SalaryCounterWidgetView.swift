@@ -339,36 +339,6 @@ struct SalaryCounterWidgetView: View,Identifiable {
         
         
     }
-    
-    //MARK: fangyiqun View
-    @ViewBuilder
-    private func fangyiqunView() -> some View {
-     
-          
-           
-                VStack(spacing: 4) {
-                   
-                   Text("祝我的宝贝群群")
-                        .foregroundStyle(.white)
-                    Text("30")
-                        .font(.largeTitle)
-                        .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
-                        .foregroundStyle(.white)
-                    + Text("岁")
-                        .foregroundStyle(.white)
-                    Text("生日快乐🎉")
-                        .foregroundStyle(.white)
-                    
-                }
-                .padding()
-                .unredacted()
-          
-           
-     
-        
-        
-    }
-    
 
     // MARK: - Default View
     @ViewBuilder
@@ -465,13 +435,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
         return hourString
     }
    
-    private func getLocalCurrencySymbol() -> String? {
-        let locale = Locale.current
-        let localCurrencySymbol = locale.currencySymbol
-    
-        return localCurrencySymbol
-        
-    }
+ 
     
     private var currentEarnedInt: String {
         let currentEarned = entry.currentEarned

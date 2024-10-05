@@ -13,7 +13,7 @@ struct SalaryCounterWidgetBundle: WidgetBundle {
     var body: some Widget {
         SalaryCounterWidget()
         LockScreenWidget()
-        SalaryCounterWidgetLiveActivity()
+        //SalaryCounterWidgetLiveActivity()
        
     }
 }

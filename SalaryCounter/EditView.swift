@@ -31,14 +31,7 @@ struct EditView: View {
         case wage, workHoursPerDay
     }
     
-    enum SalaryType: String, CaseIterable, Identifiable {
-        case weekly = "Weekly"
-        case biWeekly = "Bi-weekly"
-        case monthly = "Monthly"
-        case yearly = "Yearly"
-        
-        var id: String { self.rawValue }
-    }
+    
     
    
     
@@ -112,7 +105,7 @@ struct EditView: View {
     private var salaryTypePicker: some View {
         Picker("Salary Type", selection: $selectedSalaryType) {
             ForEach(SalaryType.allCases) { type in
-                Text(type.rawValue).tag(type)
+                Text(type.localizedName).tag(type)
             }
         }
         .pickerStyle(.menu)
@@ -374,7 +367,7 @@ struct ChipView: View {
         // Determine if the day is selected
         let isSelected = selectedWorkdays.contains(day)
         
-        Text(day.rawValue)
+        Text(day.localizedName)
             .padding(10)
             .frame(width: 60)
             .background(isSelected ? Color("Primary") : Color.gray.opacity(0.2))

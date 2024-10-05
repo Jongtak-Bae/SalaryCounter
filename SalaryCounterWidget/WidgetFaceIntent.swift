@@ -8,23 +8,23 @@ struct WidgetFace: AppEntity {
     static var typeDisplayRepresentation: TypeDisplayRepresentation = ""
     
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(id)")
+        DisplayRepresentation(title: "\(NSLocalizedString(id, comment: ""))")// this is the string displayed on the list when edit widget
     }
     
     static var defaultQuery = WidgetTypeQuery()
     
     static var allFaces: [WidgetFace] {
-        //print("Fetching allFaces...")
-        let types = loadUserDefaults().map {
+        
+        let faces = loadUserDefaults().map {
             WidgetFace(id: $0)
         }
-        //print("allFaces: \(types)")
-        return types
+        
+        return faces
     }
     
     static func loadUserDefaults() -> [String] {
         //print("Loading UserDefaults...")
-        let items = fetchUserDefaults().items ?? ["Choose"]
+        let items = fetchUserDefaults().items ?? [NSLocalizedString("Choose", comment: "")]
         //print("Loaded items from UserDefaults: \(items)")
         return items
     }
@@ -69,7 +69,7 @@ struct WidgetTypeQuery: EntityQuery {
     }
     
     func defaultResult() async -> WidgetFace? {
-        WidgetFace(id: "Choose")
+        WidgetFace(id: NSLocalizedString("Choose", comment: ""))
     }
 }
 

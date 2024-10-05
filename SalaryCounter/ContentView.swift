@@ -128,7 +128,7 @@ struct HomeView: View {
                                     }
                                 }
                                 
-                                Text(widgetViewName)
+                                Text(NSLocalizedString(widgetViewName, comment: ""))
                             }
                             .onTapGesture {
                                 showEdit = true
@@ -194,7 +194,7 @@ struct HomeView: View {
             )
         }
         .sheet(isPresented: $showGallery) {
-            GalleryView(storeManager: storeManager, currentEarned: $currentEarned, selectedWidgetViewList: $selectedWidgetViewList, progress: $progress, startTime: $startTime, endTime: $endTime)
+            GalleryView(storeManager: StoreManager(), currentEarned: $currentEarned, selectedWidgetViewList: $selectedWidgetViewList, progress: $progress, startTime: $startTime, endTime: $endTime)
         }
         .sheet(isPresented: $showGuide) {
             GuideView(showGuideinSetting: $showGuideinSetting)
