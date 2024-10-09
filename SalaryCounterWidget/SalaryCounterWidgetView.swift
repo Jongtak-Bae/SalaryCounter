@@ -55,6 +55,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                 }
             }else {
                 ZStack{
+                    
                     Text("Day off")
                         .foregroundColor(.white.opacity(0.6))
                         .font(.title2)
@@ -67,6 +68,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                         .offset(y: 24)
                         
                 }
+               
                 .padding()
                 
             }
@@ -471,10 +473,10 @@ struct SalaryCounterWidgetView: View,Identifiable {
 #Preview("Widget", as: .systemSmall) {
     SalaryCounterWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Progress Ring"))
-    SalaryCounterWidgetEntry(date: Date(), isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.8, showCongratulations: false, widgetFace: WidgetFace(id: "Progress Dot"))
-    SalaryCounterWidgetEntry(date: Date(), isOff: false, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.3, showCongratulations: false, widgetFace: WidgetFace(id: "Money Money"))
-    SalaryCounterWidgetEntry(date: Date(), isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.4, showCongratulations: false, widgetFace: WidgetFace(id: "Progress Bar"))
-    SalaryCounterWidgetEntry(date: Date(), isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Gold Coin"))
-    SalaryCounterWidgetEntry(date: Date(), isOff: false, startTime: Date(), endTime: Date(), currentEarned: 120.00, progress: 0.5, showCongratulations: false, widgetFace: WidgetFace(id: "Fangyiqun"))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Progress Ring"))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.8, showCongratulations: false, widgetFace: WidgetFace(id: "Progress Dot"))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.3, showCongratulations: false, widgetFace: WidgetFace(id: "Money Money"))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.4, showCongratulations: false, widgetFace: WidgetFace(id: "Progress Bar"))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Gold Coin"))
+   
 }

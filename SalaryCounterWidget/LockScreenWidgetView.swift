@@ -13,10 +13,9 @@ struct AccessoryCircularView: View {
     var entry: SalaryCounterWidgetEntry
     
     var body: some View {
-        let defaults = UserDefaults(suiteName: "group.salarycounter")
-        let isPremium = defaults?.bool(forKey: "hasPremiumAccess") ?? false
+     
         
-        if isPremium {
+        if entry.isPremium {
             if !entry.isOff {
                 VStack{
                     Gauge(value: entry.progress) {
@@ -42,10 +41,9 @@ struct AccessoryRectangularWidget: View {
     var entry: SalaryCounterWidgetEntry
 
     var body: some View{
-        let defaults = UserDefaults(suiteName: "group.salarycounter")
-        let isPremium = defaults?.bool(forKey: "hasPremiumAccess") ?? false
+       
         
-        if isPremium {
+        if entry.isPremium {
             if !entry.isOff {
                 VStack(alignment: .leading, spacing: 4){
                     Text("Earned")
@@ -77,13 +75,13 @@ struct AccessoryRectangularWidget: View {
 struct AccessoryInlineWidget: View {
     var entry: SalaryCounterWidgetEntry
     var body: some View {
-        let defaults = UserDefaults(suiteName: "group.salarycounter")
-        let isPremium = defaults?.bool(forKey: "hasPremiumAccess") ?? false
+       
         
-        if isPremium {
+        if entry.isPremium {
             if !entry.isOff {
-                Text((String(format: "Earned $%.2f", entry.currentEarned)))
-                    .unredacted()
+                Text("Earned") + Text(getLocalCurrencySymbol() ?? "$") +
+                Text((String(format: "%.2f", entry.currentEarned)))
+                   
             } else {
                 Text("No work day :)")
             }
@@ -98,14 +96,14 @@ struct AccessoryInlineWidget: View {
 #Preview("Widget", as: .accessoryInline) {
     LockScreenWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""))
    
 }
 
 #Preview("Widget", as: .accessoryRectangular) {
     LockScreenWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""))
    
 }
 

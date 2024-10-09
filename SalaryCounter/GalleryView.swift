@@ -47,6 +47,7 @@ struct GalleryView: View {
                             VStack {
                                 SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
                                     date: Date(),
+                                    isPremium:hasPremiumAccess,
                                     isOff: false,
                                     startTime: startTime,
                                     endTime: endTime,
@@ -59,6 +60,7 @@ struct GalleryView: View {
                                 .frame(width: 158, height: 158)
                                 .background(WidgetBackground.init(entry: SalaryCounterWidgetEntry(
                                     date: Date(),
+                                    isPremium:hasPremiumAccess,
                                     isOff: false,
                                     startTime: startTime,
                                     endTime: endTime,

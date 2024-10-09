@@ -7,7 +7,7 @@ struct StaticProvider: TimelineProvider {
     func placeholder(in context: Context) -> SalaryCounterWidgetEntry {
         // Return a placeholder entry
         SalaryCounterWidgetEntry(
-            date: Date(),
+            date: Date(), isPremium: false,
             isOff: false,
             startTime: Date(),
             endTime: Date(),
@@ -21,7 +21,7 @@ struct StaticProvider: TimelineProvider {
     func getSnapshot(in context: Context, completion: @escaping (SalaryCounterWidgetEntry) -> Void) {
         // Return a snapshot entry
         let entry = SalaryCounterWidgetEntry(
-            date: Date(),
+            date: Date(), isPremium: false,
             isOff: false,
             startTime: Date(),
             endTime: Date(),
@@ -46,6 +46,7 @@ struct StaticProvider: TimelineProvider {
         let startTime = defaults?.object(forKey: "startTime") as? Date ?? Date()
         let endTime = defaults?.object(forKey: "endTime") as? Date ?? Date()
         let hourlyWage: Double = defaults?.object(forKey: "hourlyWage") as? Double ?? 0.0
+        let isPremium = defaults?.bool(forKey: "hasPremiumAccess") as? Bool ?? false
         // Get selectedWorkdays from UserDefaults
         var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
         if let savedWorkdays = defaults?.array(forKey: "selectedWorkdays") as? [String] {
@@ -62,7 +63,7 @@ struct StaticProvider: TimelineProvider {
         let isOff = !isTodayAWorkday(selectedWorkdays: selectedWorkdays)
         
         return SalaryCounterWidgetEntry(
-            date: Date(),
+            date: Date(), isPremium: isPremium,
             isOff: isOff,
             startTime: startTime,
             endTime: endTime,
@@ -83,7 +84,7 @@ struct StaticProvider: TimelineProvider {
             let entryDate = Calendar.current.date(byAdding: .minute, value: minuteOffset, to: currentDate)!
             let entry = generateEntry(context: context)
             entries.append(SalaryCounterWidgetEntry(
-                date: entryDate,
+                date: entryDate, isPremium: entry.isPremium,
                 isOff: entry.isOff,
                 startTime: entry.startTime,
                 endTime: entry.endTime,

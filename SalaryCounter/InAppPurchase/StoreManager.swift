@@ -4,7 +4,7 @@ import WidgetKit
 
 class StoreManager: ObservableObject {
     @Published var products: [Product] = []  // Holds available products
-    @Published var hasPremiumAccess: Bool = UserDefaults.standard.bool(forKey: "hasPremiumAccess")
+    @Published var hasPremiumAccess: Bool = false
     @Published var purchaseError: String?
     @Published var isLoading: Bool = false   // Indicates loading state
 

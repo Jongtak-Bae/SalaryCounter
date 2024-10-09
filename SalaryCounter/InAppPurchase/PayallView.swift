@@ -163,13 +163,21 @@ struct PaywallView: View {
                     Button(action: {
                         storeManager.purchaseProduct(product)
                     }) {
-                        Text("$\(product.price) One time purchase")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color("Primary"))
-                            .foregroundColor(Color("White"))
-                            .cornerRadius(10)
+                        HStack {
+                            Text(getLocalCurrencySymbol() ?? "$")
+                                .font(.headline) +
+                            Text("\(product.price)")
+                                .font(.headline)
+                                
+                            Text("One time purchase")
+                                .font(.headline)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color("Primary"))
+                        .foregroundColor(Color("White"))
+                        .cornerRadius(10)
+                        
                     }
                     .padding(.horizontal)
                 } else {
@@ -195,7 +203,7 @@ struct PaywallView: View {
 // MARK: - Preview
 #Preview {
     let storeManager = StoreManager()
-        storeManager.hasPremiumAccess = true // Simulate successful purchase
+        storeManager.hasPremiumAccess = false// Simulate successful purchase
     return PaywallView(storeManager: storeManager, showStorePayWall: .constant(true))
     
 }

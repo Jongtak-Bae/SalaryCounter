@@ -39,7 +39,7 @@ struct HomeView: View {
     @AppStorage("currentEarned") private var currentEarned: Double = 0.0
     @AppStorage("lastResetDate") private var lastResetDate: Date?// Track when the last reset happened
     @AppStorage("isTodayOff") private var isTodayOff: Bool = false
-    
+    @AppStorage("hasPremiumAccess", store: UserDefaults(suiteName: "group.salarycounter")) var hasPremiumAccess: Bool = false
     // essional properites in widget including startTIme, endTime, showCongrations, progress
     @State private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
          
@@ -101,6 +101,7 @@ struct HomeView: View {
                                 
                                 SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
                                     date: Date(),
+                                    isPremium: hasPremiumAccess,
                                     isOff: isTodayOff,
                                     startTime: startTime,
                                     endTime: endTime,
@@ -111,6 +112,7 @@ struct HomeView: View {
                                 .frame(width: 158, height: 158)
                                 .background(WidgetBackground(entry: SalaryCounterWidgetEntry(
                                     date: Date(),
+                                    isPremium: hasPremiumAccess,
                                     isOff: false,
                                     startTime: startTime,
                                     endTime: endTime,

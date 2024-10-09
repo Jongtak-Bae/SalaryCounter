@@ -5,7 +5,7 @@ struct AppIntentProvider: AppIntentTimelineProvider {
     
     func placeholder(in context: Context) -> SalaryCounterWidgetEntry {
         SalaryCounterWidgetEntry(
-            date: Date(),
+            date: Date(), isPremium: false,
             isOff: false,
             startTime: Date(),
             endTime: Date(),
@@ -21,7 +21,7 @@ struct AppIntentProvider: AppIntentTimelineProvider {
         let hourlyWage: Double = 25.0
         let earnings = EarningsCalculator.calculateCurrentEarned(startTime: startTime, endTime: endTime, hourlyWage: hourlyWage)
         let entry = SalaryCounterWidgetEntry(
-            date: Date(),
+            date: Date(), isPremium: false,
             isOff: false,
             startTime: startTime,
             endTime: endTime,
@@ -45,7 +45,7 @@ struct AppIntentProvider: AppIntentTimelineProvider {
         let startTime = defaults?.object(forKey: "startTime") as? Date ?? Date()
         let endTime = defaults?.object(forKey: "endTime") as? Date ?? Date()
         let hourlyWage: Double = defaults?.object(forKey: "hourlyWage") as? Double ?? 0.0
-        //get slectedWorkdays from userdefaults
+        let isPremium = defaults?.bool(forKey: "hasPremiumAccess") as? Bool ?? false        //get slectedWorkdays from userdefaults
         var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
         if let savedWorkdays = defaults?.array(forKey: "selectedWorkdays") as? [String] {
             // Convert [String] back to Set<DayOfWeek>
@@ -63,7 +63,7 @@ struct AppIntentProvider: AppIntentTimelineProvider {
         
         
         return SalaryCounterWidgetEntry(
-            date: Date(),
+            date: Date(), isPremium: isPremium,
             isOff: isOff,
             startTime: startTime,
             endTime: endTime,
@@ -84,7 +84,7 @@ struct AppIntentProvider: AppIntentTimelineProvider {
             let entryDate = Calendar.current.date(byAdding: .minute, value: minuteOffset, to: currentDate)!
             let entry = await generateEntry(for: configuration, context: context)
             entries.append(SalaryCounterWidgetEntry(
-                date: entryDate,
+                date: entryDate, isPremium: entry.isPremium,
                 isOff: entry.isOff,
                 startTime: entry.startTime,
                 endTime: entry.endTime,

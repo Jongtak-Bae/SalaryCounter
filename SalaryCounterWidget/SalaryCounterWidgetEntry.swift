@@ -3,6 +3,7 @@ import SwiftUI
 
 struct SalaryCounterWidgetEntry: TimelineEntry {
     let date: Date
+    let isPremium: Bool
     let isOff: Bool
     let startTime: Date
     let endTime: Date
