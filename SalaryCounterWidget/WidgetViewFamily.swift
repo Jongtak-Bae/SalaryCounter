@@ -8,12 +8,10 @@ import SwiftUI
 import WidgetKit
 
 struct WidgetViewFamily: View {
-    
     var entry: SalaryCounterWidgetEntry
-    
     // Access to the current widget family
     @Environment(\.widgetFamily) var widgetFamily
-    
+  
     var body: some View {
         
         
@@ -31,7 +29,7 @@ struct WidgetViewFamily: View {
                 SalaryCounterWidgetView(entry: entry)
             }
         }
-        .containerBackground(.fill.tertiary, for: .widget)
+        
         
     }
 }

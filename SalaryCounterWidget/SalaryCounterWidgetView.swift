@@ -34,6 +34,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                 defaultView()
             }
         }
+        
        
     }
 
@@ -74,6 +75,8 @@ struct SalaryCounterWidgetView: View,Identifiable {
             }
            
         }
+        
+       
     }
 
     // MARK: - Money Money View

@@ -623,6 +623,9 @@
         }
       }
     },
+    "Reset to Default" : {
+
+    },
     "Restore Purchase" : {
       "localizations" : {
         "zh-Hans" : {
@@ -780,6 +783,9 @@
           }
         }
       }
+    },
+    "This style doesn't support changing background" : {
+
     },
     "Thu" : {
       "extractionState" : "manual",

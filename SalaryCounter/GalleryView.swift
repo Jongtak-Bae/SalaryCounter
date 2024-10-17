@@ -58,17 +58,9 @@ struct GalleryView: View {
                                 )
                                 .sensoryFeedback(.increase, trigger: selectedWidgetViewList)
                                 .frame(width: 158, height: 158)
-                                .background(WidgetBackground.init(entry: SalaryCounterWidgetEntry(
-                                    date: Date(),
-                                    isPremium:hasPremiumAccess,
-                                    isOff: false,
-                                    startTime: startTime,
-                                    endTime: endTime,
-                                    currentEarned: currentEarned,
-                                    progress: progress,
-                                    showCongratulations: false,
-                                    widgetFace: WidgetFace(id: widgetViewName))
-                                ))
+                                .background(
+                                    LinearGradient(colors: WidgetBackground.defaultColorsForWidgetFace(widgetViewName), startPoint: .topLeading, endPoint: .bottomTrailing)
+                                )// use default bg no matter what user choose
                                 .cornerRadius(21)
                                 .onTapGesture {
                                     addToSelectedWidgetList(itemIndex:index, widgetViewName:widgetViewName)
@@ -108,10 +100,11 @@ struct GalleryView: View {
                     }
                 }.padding()
                 Spacer()
-            }.alert(isPresented: $showAlert, content: {
+            }
+            .alert(isPresented: $showAlert, content: {
                 Alert(title: Text("You already added in this widget"))
             })
-            .background(Color.black.opacity(0.05))
+            
             .onAppear(){
                 //WidgetCenter.shared.reloadAllTimelines()
             }

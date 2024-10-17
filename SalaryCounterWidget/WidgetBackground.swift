@@ -1,17 +1,37 @@
-//
-//  WidgetBackground.swift
-//  SalaryCounter
-//
-//  Created by Jeong on 2024-09-14.
-//
-
 import SwiftUI
-//Store each widget View UI background
+
 struct WidgetBackground: ShapeStyle, View {
-    let entry: SalaryCounterWidgetEntry
+    let widgetName: String
     
+    // Retrieve user-selected colors from UserDefaults (or use the default ones)
     var colors: [Color] {
-        switch entry.widgetFace.id{
+        if let colorData = UserDefaults(suiteName: "group.salarycounter")?.object(forKey: "backgroundColor_\(widgetName)") as? [CGFloat], colorData.count >= 3 {
+            // Assuming colorData is a single color, adjust this logic if using multiple colors
+            //print("Custom colors found for \(entry.widgetFace.id): \(colorData)") // Debugging: show custom colors
+            return [Color(UIColor(red: colorData[0], green: colorData[1], blue: colorData[2], alpha: 1))]
+        } else {
+            let defaultColors = WidgetBackground.defaultColorsForWidgetFace(widgetName)
+            //print("No custom colors found. Using default colors for \(entry.widgetFace.id): \(defaultColors)") // Debugging: show default colors
+            return defaultColors
+        }
+    }
+
+    
+    // Determine gradient type based on widget face
+    var gradientType: String {
+        switch widgetName {
+        case "Gold Coin":
+            return "Radial" // Use radial gradient for these types
+        case "Money Money", "Progress Dot", "Progress Ring", "Progress Bar":
+            return "Linear" // Use linear gradient for these types
+        default:
+            return "Linear" // Default to linear gradient
+        }
+    }
+    
+    // Function to provide default colors for each widget face
+    static func defaultColorsForWidgetFace(_ id: String) -> [Color] {
+        switch id {
         case "Progress Ring":
             return [Color(hex: 0x46C527), Color(hex: 0x34A318)]
         case "Money Money":
@@ -25,34 +45,41 @@ struct WidgetBackground: ShapeStyle, View {
         case "Dollars":
             return [Color(hex: 0x7F7DFF), Color(hex: 0x7F7DFF)]
         default:
-            //return[Color.pink, Color.pink]
             return [Color.clear, Color.clear] // Safe fallback if no match
         }
     }
     
-    var gradientType: String {
-        switch entry.widgetFace.id {
-        case "Gold Coin":
-            return "Radial" // Use radial gradient for these types
-        case "Money Money", "Progress Dot", "Progress Ring", "Progress Bar":
-            return "Linear" // Use linear gradient for these types
-        default:
-            return "Linear" // Default to linear gradient
-        }
-    }
-    
+    // Resolve the appropriate background style based on the gradient type
     func resolve(in environment: EnvironmentValues) -> AnyShapeStyle {
         if gradientType == "Radial" {
+            //print("Using radial gradient for \(entry.widgetFace.id)") // Debugging
             return AnyShapeStyle(
                 RadialGradient(
                     gradient: Gradient(colors: colors),
-                    center:  UnitPoint(x: 0.7, y: 0.3),
+                    center: UnitPoint(x: 0.7, y: 0.3),
                     startRadius: 5,
-                    endRadius: 100)
+                    endRadius: 100
+                )
                
             )
         } else {
-            return AnyShapeStyle(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
+           // print("Using linear gradient for \(entry.widgetFace.id)") // Debugging
+            return AnyShapeStyle(
+                LinearGradient(
+                    colors: colors,
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
         }
+    }
+    
+    var body: some View {
+        Rectangle()
+            .fill(resolve(in: .init()))
+            .cornerRadius(12)
+            .onAppear {
+               // print("Widget background appeared for \(entry.widgetFace.id)") // Debugging
+            }
     }
 }

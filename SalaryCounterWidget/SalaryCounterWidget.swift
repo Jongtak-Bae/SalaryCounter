@@ -14,8 +14,9 @@ import SwiftUI
                 
             ) { entry in
                 WidgetViewFamily(entry: entry)
+                    
                 .containerBackground(for: .widget) {
-                    WidgetBackground(entry: entry)
+                    WidgetBackground(widgetName: entry.widgetFace.id)
                 }
                 
             }

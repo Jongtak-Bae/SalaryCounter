@@ -20,21 +20,9 @@ struct ContentView: View {
 // MARK: - HomeView
 struct HomeView: View {
     // MARK: - Properies
-    @AppStorage("wage") private var wage: Double = 4000 {
-        didSet {
-            updateHourlyWage()
-        }
-    }
-    @AppStorage("workHoursPerDay") private var workHoursPerDay: Double = 8{
-        didSet {
-            updateHourlyWage()
-        }
-    }
-    @AppStorage("workDaysPerWeek") private var workDaysPerWeek: Double = 5{
-        didSet {
-            updateHourlyWage()
-        }
-    }
+    @AppStorage("wage") private var wage: Double = 4000 { didSet { updateHourlyWage()}}
+    @AppStorage("workHoursPerDay") private var workHoursPerDay: Double = 8 { didSet { updateHourlyWage()}}
+    @AppStorage("workDaysPerWeek") private var workDaysPerWeek: Double = 5{ didSet {updateHourlyWage()}}
     @AppStorage("hourlyWage") private var hourlyWage: Double = 25.0 // store hourlywage in appstorage otherwise it gets reset after force quit
     @AppStorage("currentEarned") private var currentEarned: Double = 0.0
     @AppStorage("lastResetDate") private var lastResetDate: Date?// Track when the last reset happened
@@ -42,7 +30,7 @@ struct HomeView: View {
     @AppStorage("hasPremiumAccess", store: UserDefaults(suiteName: "group.salarycounter")) var hasPremiumAccess: Bool = false
     // essional properites in widget including startTIme, endTime, showCongrations, progress
     @State private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
-         
+    
     @State private var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600)
     
     @State private var showCongratulations: Bool = false {
@@ -61,7 +49,9 @@ struct HomeView: View {
     @State private var showGuide: Bool = false
     @State private var showGallery: Bool = false
     @State private var showGuideinSetting: Bool = false
+    @State private var showCustomWidgetView: Bool = false
     @State private var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
+    
     // storeManager handles all in-app-purchase feature
     @StateObject var storeManager = StoreManager()
     
@@ -69,15 +59,21 @@ struct HomeView: View {
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     // the width of each item in the grid
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 150))]
-       
+    //variables for handling widget background colours
+    @State private var currentWidgetViewName: String = ""
+    @State private var widgetColors: [String: [Color]] = ["Progress Ring": [.green, .blue], "Money Money": [.purple, .yellow], "Progress Dot" : [.orange, .pink]] // Dictionary to hold colors for each widget
+    @State private var selectedColor: Color = .black
+    
     // MARK: - Body
     var body: some View {
         NavigationStack {
+           
             ScrollView {
-                
+              
                 Spacer()
                 if selectedWidgetViewList.count == 1 { // show a puls icon when no widget is selected by user
                     HStack {
+                        
                         ZStack {
                             Image(systemName: "plus.circle.fill")
                                 .foregroundColor(Color("Secondary"))
@@ -95,10 +91,11 @@ struct HomeView: View {
                         Spacer()
                     }
                 } else {
+                   
                     LazyVGrid(columns: adaptiveColumn, spacing: 36) {
                         ForEach(selectedWidgetViewList.dropFirst(), id: \.self) { widgetViewName in
                             VStack {
-                                
+                               
                                 SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
                                     date: Date(),
                                     isPremium: hasPremiumAccess,
@@ -110,16 +107,18 @@ struct HomeView: View {
                                     showCongratulations: showCongratulations,
                                     widgetFace: WidgetFace(id: widgetViewName)))
                                 .frame(width: 158, height: 158)
-                                .background(WidgetBackground(entry: SalaryCounterWidgetEntry(
-                                    date: Date(),
-                                    isPremium: hasPremiumAccess,
-                                    isOff: false,
-                                    startTime: startTime,
-                                    endTime: endTime,
-                                    currentEarned: currentEarned,
-                                    progress: progress,
-                                    showCongratulations: showCongratulations,
-                                    widgetFace: WidgetFace(id: widgetViewName))))
+                                // MARK: TODO - change the default dynamicly
+                                
+                                    .background(
+                                        LinearGradient(colors:  widgetColors[widgetViewName] ?? [.black], startPoint: .topLeading, endPoint: .bottomTrailing)
+                                       
+                                    
+                                    
+                                    ) // Set background dynamically from the dictionary
+                             
+                                    
+                              
+                               
                                 .cornerRadius(21)
                                 .contextMenu {
                                     Button {
@@ -133,16 +132,38 @@ struct HomeView: View {
                                 Text(NSLocalizedString(widgetViewName, comment: ""))
                             }
                             .onTapGesture {
-                                showEdit = true
+                                currentWidgetViewName = widgetViewName
+                               
+                                showCustomWidgetView = true
+                                updateSelectedColor(currentWidgetName: currentWidgetViewName)
+                                
+                               
                                 
                             }
+                            .onAppear {
+                                widgetColors[widgetViewName] = getWidgetBackgroundinUserDefaults(widgetName: widgetViewName)
+        //                        let widgetNamesToLoad = selectedWidgetViewList.dropFirst() // Skip the first widget name
+        //                        for widgetName in widgetNamesToLoad {
+        //                            // Call getWidgetBackgroundGradient for each widget name
+        //                            let gradient = getWidgetBackgroundGradient(widgetName: String(widgetName))
+        //                            // Do something with the gradient (e.g., store it in a @State or use it directly in the UI)
+        //                            print("Loaded gradient for \(widgetName): \(gradient)")
+        //                        }
+                            }
                         }
+
+                       
                     }
+                  
+
+
+
+                  
                 }
                 Spacer()
             }
             .contentMargins(.top, 24, for: .scrollContent)
-            .navigationTitle("")            
+            .navigationTitle("")
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button(action: {
@@ -190,7 +211,7 @@ struct HomeView: View {
                 workDaysPerWeek: $workDaysPerWeek,
                 startTime: $startTime,
                 endTime: $endTime,
-                hourlyWage: $hourlyWage, 
+                hourlyWage: $hourlyWage,
                 selectedWorkdays: $selectedWorkdays,
                 isTodayOff: $isTodayOff
             )
@@ -200,6 +221,16 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showGuide) {
             GuideView(showGuideinSetting: $showGuideinSetting)
+        }
+        .sheet(isPresented: $showCustomWidgetView) {
+            
+            // Pass the binding to the selected widget's color
+            CustomWidgetView(widgetName: $currentWidgetViewName, selectedColor: $selectedColor)
+                .onDisappear(){
+                    getCurrentWidgetBackground(currentWidgetName: currentWidgetViewName)
+                }
+            
+            
         }
         .sheet(isPresented: $showSettings) {
             SettingsView(storeManager: storeManager, showGuideinSetting: $showGuideinSetting)
@@ -220,7 +251,10 @@ struct HomeView: View {
             progress = calculateProgress()
             updateEarnings()
             getSelectedWidgetListInUserDefaults(selectedWidgetViewList: selectedWidgetViewList)
+            getCurrentWidgetBackground(currentWidgetName: currentWidgetViewName)
             WidgetCenter.shared.reloadAllTimelines()
+            
+            
             
         }
         
@@ -300,6 +334,7 @@ struct HomeView: View {
         var tempList = selectedWidgetViewList
         tempList.removeAll(where: { $0 == currentWidgetViewName })
         selectedWidgetViewList = tempList
+        // MARK: TODO - reset the bg to default
     }
     
     private func updateSelectedWidgetListInUserDefaults() {
@@ -328,10 +363,54 @@ struct HomeView: View {
         defaults?.set(endTime, forKey: "endTime")
     }
     
+//    private func getWidgetBackgroundGradient(widgetName: String) -> LinearGradient {
+//        // Retrieve custom colors from UserDefaults
+//        if let colorData = UserDefaults(suiteName: "group.salarycounter")?.object(forKey: "backgroundColor_\(widgetName)") as? [[CGFloat]], colorData.count >= 2 {
+//            let color1 = Color(UIColor(red: colorData[0][0], green: colorData[0][1], blue: colorData[0][2], alpha: 1))
+//            let color2 = Color(UIColor(red: colorData[1][0], green: colorData[1][1], blue: colorData[1][2], alpha: 1))
+//            
+//            //print("Custom gradient colors found for \(widgetName)") // Debugging
+//            return LinearGradient(
+//                gradient: Gradient(colors: [color1, color2]),
+//                startPoint: .topLeading,
+//                endPoint: .bottomTrailing
+//            )
+//        } else {
+//            // Fallback to default colors using WidgetBackground's defaultColorsForWidgetFace
+//            let defaultColors = WidgetBackground.defaultColorsForWidgetFace(widgetName)
+//           // print("No custom colors found. Using default gradient for \(widgetName): \(defaultColors)") // Debugging
+//            return LinearGradient(
+//                gradient: Gradient(colors: defaultColors),
+//                startPoint: .topLeading,
+//                endPoint: .bottomTrailing
+//            )
+//        }
+//    }
+    private func getWidgetBackgroundinUserDefaults(widgetName: String) -> [Color] {
+        if let colorData = UserDefaults(suiteName: "group.salarycounter")?.object(forKey: "backgroundColor_\(widgetName)") as? [CGFloat], colorData.count >= 3 {
+            // Assuming colorData is a single color, adjust this logic if using multiple colors
+            //print("Custom colors found for \(entry.widgetFace.id): \(colorData)") // Debugging: show custom colors
+            return [Color(UIColor(red: colorData[0], green: colorData[1], blue: colorData[2], alpha: 1))]
+        } else {
+            let defaultColors = WidgetBackground.defaultColorsForWidgetFace(widgetName)
+            
+            return defaultColors
+        }
+    }
+    private func getCurrentWidgetBackground(currentWidgetName: String) {
+        widgetColors[currentWidgetName] = [selectedColor,selectedColor]
+        
+    }
+    
+    private func updateSelectedColor(currentWidgetName: String) {
+        selectedColor = widgetColors[currentWidgetName]?.first ?? .orange
+    }
+    
+   
+       
   
+
+
+    
+    
 }
-
-
-
-
-
