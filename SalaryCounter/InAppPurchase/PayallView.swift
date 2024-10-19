@@ -109,9 +109,15 @@ struct PaywallView: View {
             
             .onAppear {
                 storeManager.fetchProducts()
-                print(storeManager.hasPremiumAccess)
+                //print(storeManager.hasPremiumAccess)
                 
             }
+            .onChange(of: storeManager.hasPremiumAccess) {
+                if storeManager.hasPremiumAccess {
+                    showStorePayWall = false // Automatically dismiss the paywall
+                }
+            }
+
         }
     }
   // MARK: - Subviews
@@ -127,20 +133,6 @@ struct PaywallView: View {
                 Text("You can enjoy the full features now")
                     .font(.footnote)
                     .foregroundColor(.gray)
-                
-                // Dismiss button
-                          Button(action: {
-                              showStorePayWall = false
-                          }) {
-                              Text("Done")
-                                  .font(.headline)
-                                  .frame(maxWidth: .infinity)
-                                  .padding()
-                                  .background(Color("Primary"))
-                                  .foregroundColor(Color("White"))
-                                  .cornerRadius(10)
-                          }
-                          .padding(.top, 16)
             }
             .frame(maxWidth: .infinity)
             .padding()
@@ -203,7 +195,7 @@ struct PaywallView: View {
 // MARK: - Preview
 #Preview {
     let storeManager = StoreManager()
-        storeManager.hasPremiumAccess = false// Simulate successful purchase
+        storeManager.hasPremiumAccess = true// Simulate successful purchase
     return PaywallView(storeManager: storeManager, showStorePayWall: .constant(true))
     
 }

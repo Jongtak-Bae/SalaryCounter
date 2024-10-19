@@ -124,7 +124,7 @@ struct GalleryView: View {
                 }
         }
         .sheet(isPresented: $showStorePayWall) {
-            PaywallView(storeManager: StoreManager(), showStorePayWall: $showStorePayWall)
+            PaywallView(storeManager: storeManager, showStorePayWall: $showStorePayWall)
             
         }
         

@@ -95,7 +95,8 @@ struct SettingsView: View {
                                         .resizable()
                                         .foregroundColor(.pink)
                                     Image(systemName: "hand.thumbsup.fill")
-                                    .foregroundColor(.white)}
+                                        .foregroundColor(.white)
+                                }
                                 .frame(width: 26, height: 26)
                                 
                                 Text("Rate Us")
@@ -156,10 +157,17 @@ struct SettingsView: View {
                         //Follow me on X
                         Link(destination: URL(string: "https://x.com/JeongtaeBae")!, label: {
                             HStack() {
+                                ZStack {
+                                    Image(systemName: "square.fill")
+                                        .resizable()
+                                        .foregroundColor(.black)
                                     Image("icons-twitterx")
                                         .resizable()
-                                        .foregroundColor(.purple)
-                                        .frame(width: 26, height: 26)
+                                        .foregroundColor(.white)
+                                        .frame(width: 16, height: 16)
+                                }
+                                .frame(width: 26, height: 26)
+                                   
                                 
                                 Text("Follow me on X")
                                     .foregroundColor(Color("Primary"))

@@ -46,6 +46,10 @@ struct CustomWidgetView: View {
                 .padding(.top, 48)
                 .padding(.bottom, 48)
                 Divider()
+                
+                Text("Background Color")
+                    .padding()
+                    .foregroundStyle(Color("Secondary"))
                 // List of color options presented as circles
                 if widgetName != "Gold Coin" {
                     LazyVGrid(columns: columns, spacing: 24) {
@@ -150,5 +154,5 @@ struct CustomWidgetView: View {
 }
 
 #Preview {
-    CustomWidgetView(widgetName: .constant("Gold Coin"), selectedColor: .constant(.green))
+    CustomWidgetView(widgetName: .constant("Progress Bar"), selectedColor: .constant(.green))
 }

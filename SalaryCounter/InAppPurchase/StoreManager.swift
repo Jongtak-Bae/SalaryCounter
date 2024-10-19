@@ -9,12 +9,17 @@ class StoreManager: ObservableObject {
     @Published var isLoading: Bool = false   // Indicates loading state
 
     init() {
+        // Load stored premium access status
+        let defaults = UserDefaults(suiteName: "group.salarycounter")
+        self.hasPremiumAccess = defaults?.bool(forKey: "hasPremiumAccess") ?? false
+
         // Fetch products on init
         fetchProducts()
 
         // Start listening for transaction updates
         listenForTransactionUpdates()
     }
+
 
     // Fetch available products
     func fetchProducts() {
