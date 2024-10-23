@@ -23,6 +23,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack{
                 List {
+                   
                     VStack{
                         Image("appiconimage")
                             .resizable()
@@ -35,6 +36,7 @@ struct SettingsView: View {
                     .listRowBackground(Color.clear)  // Remove the default background
                     
                     Section{
+                        
                         NavigationLink{
                             PaywallView(storeManager: storeManager, showStorePayWall: .constant(false), isInSettings: true)
                         } label: {
@@ -45,6 +47,21 @@ struct SettingsView: View {
                                     .foregroundStyle(.white, .orange)
                                 
                                 Text("MotivCount+")
+                                    .foregroundColor(Color("Primary"))
+                                
+                            }
+                        }
+                        
+                        NavigationLink{
+                            PromoCodeView()
+                        } label: {
+                            HStack() {
+                                Image(systemName: "app.gift.fill")
+                                    .resizable()
+                                    .frame(width: 26, height: 26)
+                                    .foregroundStyle(.red)
+                                
+                                Text("Promo Code")
                                     .foregroundColor(Color("Primary"))
                                 
                             }

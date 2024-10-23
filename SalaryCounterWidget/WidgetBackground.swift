@@ -33,11 +33,11 @@ struct WidgetBackground: ShapeStyle, View {
     static func defaultColorsForWidgetFace(_ id: String) -> [Color] {
         switch id {
         case "Progress Ring":
-            return [Color(hex: 0x46C527), Color(hex: 0x34A318)]
+            return [Color(hex: 0x2FB90E), Color(hex: 0x2FB90E)]
         case "Money Money":
-            return [Color(hex: 0x8A56DE), Color(hex: 0x6F3FBE)]
+            return [Color(hex: 0x8A56DE), Color(hex: 0x8A56DE)]
         case "Progress Dot":
-            return [Color(hex: 0xE87645), Color(hex: 0xD85821)]
+            return [Color(hex: 0xE87645), Color(hex: 0xE87645)]
         case "Progress Bar":
             return [Color.black, Color.black]
         case "Gold Coin":

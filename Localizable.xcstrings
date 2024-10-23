@@ -91,6 +91,16 @@
         }
       }
     },
+    "Background Color" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背景色"
+          }
+        }
+      }
+    },
     "Bi-weekly" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -223,6 +233,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "享受你的假期吧：）"
+          }
+        }
+      }
+    },
+    "Enter promo code" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入兑换码"
           }
         }
       }
@@ -387,7 +407,14 @@
       }
     },
     "Lock Screen Widget" : {
-
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁屏小组件"
+          }
+        }
+      }
     },
     "Min" : {
 
@@ -583,6 +610,16 @@
         }
       }
     },
+    "Promo Code" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兑换码"
+          }
+        }
+      }
+    },
     "Purchase successful!" : {
       "localizations" : {
         "zh-Hans" : {
@@ -613,6 +650,16 @@
         }
       }
     },
+    "Redeem" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兑换"
+          }
+        }
+      }
+    },
     "Remove Widget" : {
       "localizations" : {
         "zh-Hans" : {
@@ -624,7 +671,14 @@
       }
     },
     "Reset to Default" : {
-
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复默认"
+          }
+        }
+      }
     },
     "Restore Purchase" : {
       "localizations" : {
@@ -785,7 +839,14 @@
       }
     },
     "This style doesn't support changing background" : {
-
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本样式不支持更改背景色"
+          }
+        }
+      }
     },
     "Thu" : {
       "extractionState" : "manual",

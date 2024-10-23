@@ -5,6 +5,7 @@ struct PaywallView: View {
     @ObservedObject var storeManager: StoreManager
     @Environment(\.presentationMode) var presentationMode
     @Binding var showStorePayWall: Bool
+    @AppStorage("hasPremiumAccess", store: UserDefaults(suiteName: "group.salarycounter")) var hasPremiumAccess: Bool = false
     var isInSettings: Bool = false
     var body: some View {
         NavigationView {
@@ -62,7 +63,7 @@ struct PaywallView: View {
                 
                 // Transaction feedback
               
-                    if storeManager.hasPremiumAccess {
+                    if hasPremiumAccess {
                         SuccessBannerView(showStorePayWall: $showStorePayWall)
                     }else {
                         // Default case to show buttons before any transaction occurs

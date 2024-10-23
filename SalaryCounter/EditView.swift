@@ -58,6 +58,7 @@ struct EditView: View {
             .onTapGesture {
                 hideKeyboard()
             }
+            
         }
         .onAppear {
             loadSavedSettings()
@@ -89,8 +90,11 @@ struct EditView: View {
                 .toolbar {
                     ToolbarItemGroup(placement: .keyboard) {
                         Spacer()
-                        Button("Done") {
+                        Button {
                             hideKeyboard()
+                        } label: {
+                            Text("Done")
+                                .foregroundStyle(Color("Primary"))
                         }
                     }
                 }
@@ -391,41 +395,7 @@ struct ChipView: View {
 }
 
 
-// MARK: - Custom Text Field
-struct CustomTextField: View {
-    @Binding var text: String
-    var placeholder: String
-    var icon: String? // Optional: Use an icon or symbol
-    var borderColor: Color = Color.gray.opacity(0.5)
-    var cornerRadius: CGFloat = 12.0
-    var keyboardType: UIKeyboardType = .default
-    var textSize: CGFloat = 18.0 // New: Text size for input
-    var height: CGFloat = 32.0 // New: Height of the TextField
-    
-    var body: some View {
-        HStack {
-            // Optional icon in front of the text field
-            if let icon = icon {
-                Image(systemName: icon)
-                    .foregroundColor(.gray)
-            }
-            
-            // TextField with customizable text size and height
-            TextField(placeholder, text: $text)
-                .keyboardType(keyboardType)
-                .font(.system(size: textSize)) // Set text size
-                .padding(.vertical, (height - textSize) / 2) // Adjust vertical padding to match height
-                .padding(.horizontal)
-                .cornerRadius(cornerRadius)
-                .frame(height: height) // Set custom height
-        }
-        .padding(8)
-        .overlay(
-            RoundedRectangle(cornerRadius: cornerRadius)
-                .stroke(borderColor, lineWidth: 1)
-        )
-    }
-}
+
 
 
 // MARK: - Preview

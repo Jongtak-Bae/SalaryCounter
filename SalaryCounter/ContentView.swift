@@ -131,9 +131,9 @@ struct HomeView: View {
                                 
                                 Text(NSLocalizedString(widgetViewName, comment: ""))
                             }
+                            .sensoryFeedback(.increase, trigger: showCustomWidgetView)
                             .onTapGesture {
                                 currentWidgetViewName = widgetViewName
-                               
                                 showCustomWidgetView = true
                                 updateSelectedColor(currentWidgetName: currentWidgetViewName)
                                 

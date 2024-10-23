@@ -11,7 +11,7 @@ struct CustomWidgetView: View {
     @Environment(\.presentationMode) var presentationMode
     @Binding var widgetName: String
     // Available colors
-    let colors: [Color] = [.green, .red, .blue, .yellow, .purple, .orange]
+    let colors: [Color] = [Color(hex: 0x15A2AD), Color(hex: 0x7F7DFF), Color(hex: 0x8A56DE), Color(hex: 0x46C527), Color(hex: 0xE87645), Color.black]
     // State variable to track the selected color
     @Binding var selectedColor: Color
     
@@ -54,24 +54,31 @@ struct CustomWidgetView: View {
                 if widgetName != "Gold Coin" {
                     LazyVGrid(columns: columns, spacing: 24) {
                         ForEach(colors, id: \.self) { color in
-                            Circle()
-                                .fill(color)
-                                .frame(width: 50, height: 50)
-                                .padding(5)
-                                .overlay(
-                                    Circle()
-                                        .stroke(Color("Primary"), lineWidth: areColorsEqual(selectedColor, color) ? 4 : 0) // Border for selected circle
-                                )
-                                .onTapGesture {
-                                    // Update the selected color when a circle is tapped
-                                    selectedColor = color
-                                    saveSelectedColor(color: color, for: widgetName)
-                                    
+                            ZStack {
+                                Circle()
+                                    .fill(color)
+                                    .frame(width: 50, height: 50)
+                                    .padding(5)
+                                    .overlay(
+                                        Circle()
+                                            .stroke(Color("Primary"), lineWidth: areColorsEqual(selectedColor, color) ? 4 : 0) // Border for selected circle
+                                    )
+                                
+                                // Checkmark overlay if this color is selected
+                                if areColorsEqual(selectedColor, color) {
+                                    Image(systemName: "checkmark")
+                                        .foregroundColor(.white) // You can customize this color
+                                        .font(.system(size: 20, weight: .bold)) // Adjust size and weight
                                 }
+                            }
+                            .onTapGesture {
+                                // Update the selected color when a circle is tapped
+                                selectedColor = color
+                                saveSelectedColor(color: color, for: widgetName)
+                            }
                         }
-                        
-                        
                     }
+
                     .padding()
                     Spacer()
                     //default colour option
