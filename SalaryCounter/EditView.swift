@@ -13,6 +13,7 @@ struct EditView: View {
     @Binding var hourlyWage: Double
     @Binding var selectedWorkdays: Set<DayOfWeek>
     @Binding var isTodayOff: Bool
+    
     @State private var wageText: String = ""
     @State private var workHoursPerDayText: String = ""
     @State private var originalWageText: String = ""
@@ -20,28 +21,24 @@ struct EditView: View {
     @State private var selectedSalaryType: SalaryType = .monthly
     
     @FocusState private var focusedField: Field?
+    
+    enum Field: Hashable {
+        case wage, workHoursPerDay
+    }
+    
     private let adaptiveColumn = [
         GridItem(.adaptive(minimum: 60))
     ]
     private var localCurrencySymbol: String? {
         getLocalCurrencySymbol()
     }
-    
-    enum Field: Hashable {
-        case wage, workHoursPerDay
-    }
-    
-    
-    
-   
-    
+
     // MARK: - Body
     var body: some View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 20) {
                     Spacer()
-                    
                     salaryInputSection
                     workdaySelectionSection
                     //workHoursInputSection
@@ -66,7 +63,7 @@ struct EditView: View {
         }
     }
     
-    // MARK: - View Components
+    // MARK: - Views
     private var salaryInputSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Enter your salary")
@@ -248,9 +245,7 @@ struct EditView: View {
         }
     }
     
-    
-
-    
+   
     private func saveSettings() {
         hideKeyboard()
         calculateWorkHours(startTime: startTime, endTime: endTime)
@@ -393,9 +388,6 @@ struct ChipView: View {
        
     }
 }
-
-
-
 
 
 // MARK: - Preview

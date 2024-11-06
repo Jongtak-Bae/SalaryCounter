@@ -45,57 +45,10 @@ struct CustomWidgetView: View {
                 .cornerRadius(21)
                 .padding(.top, 48)
                 .padding(.bottom, 48)
+                
                 Divider()
                 
-                Text("Background Color")
-                    .padding()
-                    .foregroundStyle(Color("Secondary"))
-                // List of color options presented as circles
-                if widgetName != "Gold Coin" {
-                    LazyVGrid(columns: columns, spacing: 24) {
-                        ForEach(colors, id: \.self) { color in
-                            ZStack {
-                                Circle()
-                                    .fill(color)
-                                    .frame(width: 50, height: 50)
-                                    .padding(5)
-                                    .overlay(
-                                        Circle()
-                                            .stroke(Color("Primary"), lineWidth: areColorsEqual(selectedColor, color) ? 4 : 0) // Border for selected circle
-                                    )
-                                
-                                // Checkmark overlay if this color is selected
-                                if areColorsEqual(selectedColor, color) {
-                                    Image(systemName: "checkmark")
-                                        .foregroundColor(.white) // You can customize this color
-                                        .font(.system(size: 20, weight: .bold)) // Adjust size and weight
-                                }
-                            }
-                            .onTapGesture {
-                                // Update the selected color when a circle is tapped
-                                selectedColor = color
-                                saveSelectedColor(color: color, for: widgetName)
-                            }
-                        }
-                    }
-
-                    .padding()
-                    Spacer()
-                    //default colour option
-                    Button(action: {
-                        resetBgToDefault()
-                        
-                    }, label: {
-                        Text("Reset to Default")
-                            .foregroundStyle(.blue)
-                        
-                    })
-                } else {
-                    Text("This style doesn't support changing background")
-                        .foregroundStyle(Color("Secondary"))
-                        .padding()
-                    Spacer()
-                }
+                colorOptions
                 
             }
             .toolbar {
@@ -115,11 +68,68 @@ struct CustomWidgetView: View {
             if let savedColor = loadSelectedColor(for: widgetName) {
                 selectedColor = savedColor
             }
-            
-            
-            
         }
+        
     }
+    // MARK: - SubView
+    
+    
+    private var colorOptions: some View {
+        Group {
+            Text("Background Color")
+                .padding()
+                .foregroundStyle(Color("Secondary"))
+            // List of color options presented as circles
+            if widgetName != "Gold Coin" && widgetName != "Vintage" {
+                LazyVGrid(columns: columns, spacing: 24) {
+                    ForEach(colors, id: \.self) { color in
+                        ZStack {
+                            Circle()
+                                .fill(color)
+                                .frame(width: 50, height: 50)
+                                .padding(5)
+                                .overlay(
+                                    Circle()
+                                        .stroke(Color("Primary"), lineWidth: areColorsEqual(selectedColor, color) ? 4 : 0) // Border for selected circle
+                                )
+                            
+                            // Checkmark overlay if this color is selected
+                            if areColorsEqual(selectedColor, color) {
+                                Image(systemName: "checkmark")
+                                    .foregroundColor(.white) // You can customize this color
+                                    .font(.system(size: 20, weight: .bold)) // Adjust size and weight
+                            }
+                        }
+                        .onTapGesture {
+                            // Update the selected color when a circle is tapped
+                            selectedColor = color
+                            saveSelectedColor(color: color, for: widgetName)
+                        }
+                    }
+                }
+                
+                .padding()
+                Spacer()
+                //default colour option
+                Button(action: {
+                    resetBgToDefault()
+                    
+                }, label: {
+                    Text("Reset to Default")
+                        .foregroundStyle(.blue)
+                    
+                })
+            } else {
+                Text("This style doesn't support changing background")
+                    .foregroundStyle(Color("Secondary"))
+                    .padding()
+                Spacer()
+            }
+        }
+        
+        
+    }
+    
     // MARK: - Functions
     // Save the selected color for a specific widget type
     func saveSelectedColor(color: Color, for widgetName: String) {
@@ -140,7 +150,7 @@ struct CustomWidgetView: View {
     }
     
     
-   // Compare if two colors are the same
+    // Compare if two colors are the same
     func areColorsEqual(_ color1: Color, _ color2: Color) -> Bool {
         guard let components1 = UIColor(color1).cgColor.components,
               let components2 = UIColor(color2).cgColor.components else {

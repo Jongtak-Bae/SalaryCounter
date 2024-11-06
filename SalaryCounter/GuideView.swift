@@ -75,7 +75,7 @@ struct GuideView: View {
         }
     }
 
-
+// MARK: - Preview
 #Preview {
     GuideView(showGuideinSetting: .constant(false)).preferredColorScheme(.dark)
 }

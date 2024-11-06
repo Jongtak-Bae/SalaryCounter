@@ -30,6 +30,9 @@ struct SalaryCounterWidgetView: View,Identifiable {
                 goldCoinView()
             case "Dollars":
                 dollarsView()
+            case "Vintage":
+                vintageView()
+        
             default:
                 defaultView()
             }
@@ -293,7 +296,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
         }
     }
     
-    //MARK: Dollars View
+    //MARK: -  Dollars View
     @ViewBuilder
     private func dollarsView() -> some View {
         if !entry.isOff {
@@ -343,6 +346,123 @@ struct SalaryCounterWidgetView: View,Identifiable {
         }
         
         
+    }
+    
+    // MARK: - Vintage View
+    @ViewBuilder
+    private func vintageView() -> some View {
+        GeometryReader { geometry in
+            ZStack{
+                ZStack {
+                    Rectangle()
+                        .fill(
+                            LinearGradient(colors: [ Color(hex: 0x918D78),Color(hex:0xCFC8AC)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                        )
+                        .overlay(
+                               RoundedRectangle(cornerRadius: 6)
+                                .stroke(.white.opacity(0.3), lineWidth: 1)
+                           )
+                        
+                        .frame(width: 138, height: 123)
+                        .cornerRadius(6)
+                  Image("widget-face-vintage-screen")
+                    ZStack{
+                        Rectangle()
+                            .fill(Color.black.opacity(0.7))
+                            .frame(width: 42, height: 4)
+                            .cornerRadius(1)
+                        Rectangle()
+                            .fill(Color.black.opacity(0.2))
+                            .frame(width: 46, height: 6)
+                            .cornerRadius(1)
+                    }
+                    .offset(x: 35, y: 74)
+                    if !entry.isOff {
+                        if !entry.showCongratulations {
+                            VStack(alignment: .leading){
+                                Text("You have \nearned")
+                                    .font(.custom("Home Video Bold", size: 11))
+                                    .foregroundStyle(Color.black.opacity(0.6))
+                                    .padding(.bottom, 4)
+                                Text(localCurrencySymbol ?? "$")
+                                    .font(.custom("Home Video", size: 26))
+                                    .foregroundStyle(.black.opacity(0.6))
+                                + Text(String(format: "%.2f", entry.currentEarned))
+                                    .font(.custom("Home Video", size: 26))
+                                    .foregroundStyle(.black.opacity(0.6))
+                                
+                                Rectangle()
+                                    .fill(Color.black.opacity(0.6))
+                                    .frame(width: 15, height: 3)
+                                    .padding(.top)
+                                    
+                                   
+                                
+                               
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                            .padding(.top)
+                            .padding(.leading, 12)
+                        }else {
+                            VStack(alignment: .leading){
+                                Text("Total earned")
+                                    .font(.custom("Home Video Bold", size: 11))
+                                    .foregroundStyle(Color.black.opacity(0.6))
+                                    .padding(.bottom, 4)
+                                Text(localCurrencySymbol ?? "$")
+                                    .font(.custom("Home Video", size: 26))
+                                    .foregroundStyle(.black.opacity(0.6))
+                                + Text(String(format: "%.2f", entry.currentEarned))
+                                    .font(.custom("Home Video", size: 26))
+                                    .foregroundStyle(.black.opacity(0.6))
+                                
+                               Text(":)")
+                                    .font(.custom("Home Video", size: 26))
+                                    .foregroundStyle(.black.opacity(0.6))
+                                    .padding(.top)
+                                
+                                    
+                                   
+                                
+                               
+                            }
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                            .padding(.top)
+                            .padding(.leading, 12)
+                            
+                        }
+                     
+                 
+                    }else {
+                        Text("Day off")
+                            .font(.custom("Home Video", size: 26))
+                            .foregroundStyle(.black.opacity(0.6))
+                    }
+                        
+                }
+                .frame(width: 138, height: 123)
+                .offset(x: 0, y: -8)
+                
+                    
+            }
+            .frame(width: geometry.size.width, height: geometry.size.height)
+            .background(
+                ZStack{
+                    LinearGradient(colors: [Color(hex: 0xD8D1B5), Color(hex: 0xB2AE8E)], startPoint: .top, endPoint: .bottom)
+                    LinearGradient(colors: [Color.white.opacity(0.2), Color.black.opacity(0.3)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                    Image("texture-noise")
+                        .resizable()
+                        .cornerRadius(12)
+                        .opacity(0.15)
+                    
+                    
+                }
+                
+                
+                
+            )
+            
+        }
     }
 
     // MARK: - Default View
@@ -476,10 +596,6 @@ struct SalaryCounterWidgetView: View,Identifiable {
 #Preview("Widget", as: .systemSmall) {
     SalaryCounterWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Progress Ring"))
-    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.8, showCongratulations: false, widgetFace: WidgetFace(id: "Progress Dot"))
-    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.3, showCongratulations: false, widgetFace: WidgetFace(id: "Money Money"))
-    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.4, showCongratulations: false, widgetFace: WidgetFace(id: "Progress Bar"))
-    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Gold Coin"))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 525.78, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Vintage"))
    
 }

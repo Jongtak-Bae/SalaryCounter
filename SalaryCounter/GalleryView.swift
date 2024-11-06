@@ -27,7 +27,8 @@ struct GalleryView: View {
         "Progress Dot",
         "Progress Bar",
         "Gold Coin",
-        "Dollars"
+        "Dollars",
+        "Vintage"
     ]
     
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 158))]//define the width of the grid view
@@ -36,101 +37,97 @@ struct GalleryView: View {
         NavigationView{
             ScrollView(.vertical){
                 VStack(alignment: .leading) {
-                    Text("Select a Widget")
-                        .padding()
-                        .font(.title3)
-                        .fontWeight(.bold)
-                                        
-                    LazyVGrid(columns: adaptiveColumn, spacing: 36){
-                        
-                        ForEach(Array(widgetViewListGallery.enumerated()), id: \.offset) { index, widgetViewName in
-                            VStack {
-                                SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
-                                    date: Date(),
-                                    isPremium:hasPremiumAccess,
-                                    isOff: false,
-                                    startTime: startTime,
-                                    endTime: endTime,
-                                    currentEarned: currentEarned,
-                                    progress: progress,
-                                    showCongratulations: false,
-                                    widgetFace: WidgetFace(id: widgetViewName))
-                                )
-                                .sensoryFeedback(.increase, trigger: selectedWidgetViewList)
-                                .frame(width: 158, height: 158)
-                                .background(
-                                    LinearGradient(colors: WidgetBackground.defaultColorsForWidgetFace(widgetViewName), startPoint: .topLeading, endPoint: .bottomTrailing)
-                                )// use default bg no matter what user choose
-                                .cornerRadius(21)
-                                .onTapGesture {
-                                    addToSelectedWidgetList(itemIndex:index, widgetViewName:widgetViewName)
-                                }
-                                
-                                if hasPremiumAccess || index < 3{
-                                    Text(NSLocalizedString(widgetViewName, comment: ""))
-                                } else {
-                                    Text(Image(systemName: "lock.fill"))
-                                        .foregroundColor(Color("Secondary"))
-                                    +
-                                    Text(NSLocalizedString(widgetViewName, comment: ""))
-                                }
-                            }
-                        }
-                        
-                        VStack{
-                            ZStack{
-                                
-                                Text("more coming \nsoon :)")
-                                    .foregroundColor(Color("Secondary"))
-                                    .frame(width: 158, height: 158)
-                                    .padding()
-                                    
-                                RoundedRectangle(cornerRadius: /*@START_MENU_TOKEN@*/25.0/*@END_MENU_TOKEN@*/)
-                                    .stroke()
-                                    .frame(width: 158, height: 158)
-                                    .foregroundColor(Color("Secondary"))
-                            }
-                            
-                            Text(" ")
-                        }
-                        
-                        
-                        
-                        
-                    }
-                }.padding()
+                    widgetListView
+                }
+                .padding()
                 Spacer()
             }
             .alert(isPresented: $showAlert, content: {
                 Alert(title: Text("You already added in this widget"))
             })
-            
-            .onAppear(){
-                //WidgetCenter.shared.reloadAllTimelines()
-            }
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading){
-                        Button{
-                            presentationMode.wrappedValue.dismiss()
-                        } label: {
-                            Image(systemName: "xmark")
-                                .foregroundColor(Color("Primary"))
-                        }
-                            
-                 
-                    }
+                toolBarContent
                 }
         }
         .sheet(isPresented: $showStorePayWall) {
             PaywallView(storeManager: storeManager, showStorePayWall: $showStorePayWall)
+        }
+    }
+  // MARK: - Views
+    private var widgetListView: some View {
+        LazyVGrid(columns: adaptiveColumn, spacing: 36){
+            
+            ForEach(Array(widgetViewListGallery.enumerated()), id: \.offset) { index, widgetViewName in
+                VStack {
+                    SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
+                        date: Date(),
+                        isPremium:hasPremiumAccess,
+                        isOff: false,
+                        startTime: startTime,
+                        endTime: endTime,
+                        currentEarned: currentEarned,
+                        progress: progress,
+                        showCongratulations: false,
+                        widgetFace: WidgetFace(id: widgetViewName))
+                    )
+                    .sensoryFeedback(.increase, trigger: selectedWidgetViewList)
+                    .frame(width: 158, height: 158)
+                    .background(
+                        LinearGradient(colors: WidgetBackground.defaultColorsForWidgetFace(widgetViewName), startPoint: .topLeading, endPoint: .bottomTrailing)
+                    )// use default bg no matter what user choose
+                    .cornerRadius(21)
+                    .onTapGesture {
+                        addToSelectedWidgetList(itemIndex:index, widgetViewName:widgetViewName)
+                    }
+                    
+                    if hasPremiumAccess || index < 3{
+                        Text(NSLocalizedString(widgetViewName, comment: ""))
+                    } else {
+                        Text(Image(systemName: "lock.fill"))
+                            .foregroundColor(Color("Secondary"))
+                        +
+                        Text(NSLocalizedString(widgetViewName, comment: ""))
+                    }
+                }
+            }
+            
+            VStack{
+                ZStack{
+                    
+                    Text("more coming \nsoon :)")
+                        .foregroundColor(Color("Secondary"))
+                        .frame(width: 158, height: 158)
+                        .padding()
+                        
+                    RoundedRectangle(cornerRadius: /*@START_MENU_TOKEN@*/25.0/*@END_MENU_TOKEN@*/)
+                        .stroke()
+                        .frame(width: 158, height: 158)
+                        .foregroundColor(Color("Secondary"))
+                }
+                
+                Text(" ")
+            }
+            
+            
+            
             
         }
-        
-        
-        
     }
+    
+    private var toolBarContent: some ToolbarContent {
+        ToolbarItem(placement: .navigationBarLeading){
+                Button{
+                    presentationMode.wrappedValue.dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                        .foregroundColor(Color("Primary"))
+                }
+         
+            }
+    }
+    
  // MARK: - Functions
     private func updateSelectedWidgetListInUserDefaults() {
         
@@ -166,6 +163,7 @@ struct GalleryView: View {
         }
     }
 }
+// MARK: - Preview
 #Preview {
     GalleryView(
         storeManager: StoreManager(), currentEarned: .constant(0.0),

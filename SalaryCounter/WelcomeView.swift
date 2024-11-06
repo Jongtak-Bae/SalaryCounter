@@ -19,79 +19,42 @@ struct WelcomeView: View {
                 .resizable()
                 .frame(width: 48, height: 48)
                 .cornerRadius(14)
-            
             Text("Welcome to Salary Counter")
                 .font(.largeTitle)
                 .fontWeight(.bold)
                 .padding(.bottom, 40)
-            
                 .multilineTextAlignment(.center)
-                //.foregroundColor(Color("White"))
-       
-            
+          
             VStack(alignment: .leading,spacing: 20){
-                HStack(alignment: .center){
-                    Image(systemName: "dollarsign.circle.fill")
-                        .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
-                        .foregroundColor(/*@START_MENU_TOKEN@*/.blue/*@END_MENU_TOKEN@*/)
-                        .symbolRenderingMode(.hierarchical)
-                    
-                    VStack(alignment: .leading){
-                        Text("Real-Time Earnings Count")
-                            .font(.headline)
-                        Text("Watch your earnings increase in real time as you work.")
-                            .foregroundColor(Color("Secondary"))
-                    }
-                }
+                HighLightingView(
+                    icon: "dollarsign.circle.fill",
+                    iconColor: .blue,
+                    title: "Real-Time Earnings Count",
+                    description: "Watch your earnings increase in real time as you work."
+                    )
                 
-                HStack(alignment: .center){
-                    Image(systemName: "plus.square.fill.on.square.fill")
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundColor(.green)
-                        .font(.title)
-                    
-                    VStack(alignment: .leading){
-                        Text("Widget")
-                            .font(.headline)
-                        Text("Add the MotivCount widget to your Home Screen, or Standby Mode for instant motivation.")
-                            .foregroundColor(Color("Secondary"))
-                    }
-                }
-                
-                HStack(alignment: .center){
-                    Image(systemName: "rectangle.3.group.fill")
-                        .foregroundColor(.orange)
-                        .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
-                        .offset(x: -4)
-                    
-                    VStack(alignment: .leading){
-                        Text("Customizable Templates")
-                            .font(.headline)
-                        Text("Various widget faces to choose")
-                            .foregroundColor(Color("Secondary"))
-                    }
-                    .offset(x: -9)
-                }
-                
-                HStack(alignment: .center){
-                    Image(systemName: "lock")
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundColor(.green)
-                        .font(.title)
-                    
-                    VStack(alignment: .leading){
-                        Text("Privacy First")
-                            .font(.headline)
-                        Text("Your data stays private. MotivCount doesn’t track or store any personal information.")
-                            .foregroundColor(Color("Secondary"))
-                    }
-                }
-               
-                
+                HighLightingView(
+                    icon: "plus.square.fill.on.square.fill",
+                    iconColor: .green,
+                    title: "Widget",
+                    description: "Add the MotivCount widget to your Home Screen, or Standby Mode for instant motivation."
+                    )
     
+                HighLightingView(
+                    icon:  "rectangle.fill.on.rectangle.angled.fill",
+                    iconColor: .orange,
+                    title: "Customizable Templates",
+                    description: "Various widget faces to choose."
+                    )
+    
+                HighLightingView(
+                    icon:  "lock",
+                    iconColor: .green,
+                    title: "Privacy First",
+                    description: "Your data stays private. MotivCount doesn’t track or store any personal information."
+                    )
             }
             .padding(36)
-            
             
             Spacer()
             
@@ -114,12 +77,38 @@ struct WelcomeView: View {
        
         
     }
+    
+    
 }
 
-#Preview {
+//MARK: - HighLightingView
+struct HighLightingView: View {
+    var icon: String
+    var iconColor: Color
+    var title: String
+    var description: String
     
+    
+    var body: some View {
+        HStack(alignment: .center){
+            Image(systemName: icon)
+                .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
+                .foregroundColor(iconColor)
+                .symbolRenderingMode(.hierarchical)
+            
+            VStack(alignment: .leading){
+                Text(title)
+                    .font(.headline)
+                Text(description)
+                    .foregroundColor(Color("Secondary"))
+            }
+        }
+    }
+}
+// MARK: - Preview
+#Preview {
     Group{
-        WelcomeView(showWelcome:.constant(true) ).preferredColorScheme(.dark)
+        WelcomeView(showWelcome:.constant(true) ).preferredColorScheme(.light)
   
     }
    

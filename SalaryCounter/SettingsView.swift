@@ -23,7 +23,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack{
                 List {
-                   
+                   //logo + version
                     VStack{
                         Image("appiconimage")
                             .resizable()
@@ -35,39 +35,23 @@ struct SettingsView: View {
                     .frame(maxWidth: .infinity, alignment: .center)
                     .listRowBackground(Color.clear)  // Remove the default background
                     
+                    //premium + promo code
                     Section{
-                        
+            
                         NavigationLink{
                             PaywallView(storeManager: storeManager, showStorePayWall: .constant(false), isInSettings: true)
                         } label: {
-                            HStack() {
-                                Image(systemName: "dollarsign.circle.fill")
-                                    .resizable()
-                                    .frame(width: 26, height: 26)
-                                    .foregroundStyle(.white, .orange)
-                                
-                                Text("MotivCount+")
-                                    .foregroundColor(Color("Primary"))
-                                
-                            }
+                            Row(icon: "dollarsign.circle.fill", iconColor: .orange, title: "MotivCount+")
                         }
                         
                         NavigationLink{
                             PromoCodeView()
                         } label: {
-                            HStack() {
-                                Image(systemName: "app.gift.fill")
-                                    .resizable()
-                                    .frame(width: 26, height: 26)
-                                    .foregroundStyle(.red)
-                                
-                                Text("Promo Code")
-                                    .foregroundColor(Color("Primary"))
-                                
-                            }
+                            Row(icon: "app.gift.fill", iconColor: .red, title: "Promo Code")
+                           
                         }
                     }
-                    
+                    // Helps
                     Section(header: Text("Helps")){
                         NavigationLink{
                             GuideView(showGuideinSetting: $showGuideinSetting)
@@ -75,16 +59,7 @@ struct SettingsView: View {
                                     showGuideinSetting = true
                                 }
                         } label: {
-                            HStack() {
-                                Image(systemName: "plus.square.fill")
-                                    .resizable()
-                                    .frame(width: 26, height: 26)
-                                    .foregroundStyle(.white, .blue)
-                                
-                                Text("Home Screen Widget")
-                                    .foregroundColor(Color("Primary"))
-                                
-                            }
+                            Row(icon: "plus.square.fill", iconColor: .blue, title: "Home Screen Widget")
                         }
                         NavigationLink{
                             Guide2View(showGuideinSetting: $showGuideinSetting)
@@ -92,125 +67,57 @@ struct SettingsView: View {
                                     showGuideinSetting = true
                                 }
                         } label: {
-                            HStack() {
-                                Image(systemName: "platter.2.filled.ipad.landscape")
-                                    .resizable()
-                                    .frame(width: 26, height: 26)
-                                    .foregroundStyle(.green)
-                                
-                                Text("StandBy Widget")
-                                    .foregroundColor(Color("Primary"))
-                            }
+                            Row(icon: "platter.2.filled.ipad.landscape", iconColor: .green, title: "StandBy Widget")
                         }
                     }
+                    //rate us
                     Section{
-                        
                         Link(destination: writeReview(), label: {
-                            HStack {
-                                ZStack {
-                                    Image(systemName: "square.fill")
-                                        .resizable()
-                                        .foregroundColor(.pink)
-                                    Image(systemName: "hand.thumbsup.fill")
-                                        .foregroundColor(.white)
-                                }
-                                .frame(width: 26, height: 26)
-                                
-                                Text("Rate Us")
-                                    .foregroundColor(Color("Primary"))
-                                
-                            }
+                            Row(icon: "hand.thumbsup.circle.fill", iconColor: .pink, title: "Rate Us")
+                        
                         })
                         
                     }
                     Section{
+                        //Privacy Policy
                         Link(destination: URL(string: "https://sites.google.com/view/motivcountprivacypolicy/home")!, label: {
-                            HStack() {
-                                Image(systemName: "hand.raised.square.fill")
-                                    .resizable()
-                                    .frame(width: 26, height: 26)
-                                    .foregroundStyle(.white, .blue)
-                                
-                                Text("Privacy Policy")
-                                    .foregroundColor(Color("Primary"))
-                            }
                             
-                        })
+                            Row(icon: "hand.raised.square.fill", iconColor: .blue, title: "Privacy Policy")
+                        } )
+                        //Terms & Condtions
                         Link(destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!, label: {
-                            HStack {
-                                ZStack {
-                                    Image(systemName: "square.fill")
-                                        .resizable()
-                                        .foregroundColor(.green)
-                                    Image(systemName: "doc.plaintext")
-                                    .foregroundColor(.white)}
-                                .frame(width: 26, height: 26)
-                                Text("Terms & Conditions")
-                                    .foregroundColor(Color("Primary"))
-                                
-                            }
+                            Row(icon: "doc.circle.fill", iconColor: .green, title: "Terms & Conditions")
+                           
                         }
                         )
                         
                     }
                     Section{
                         //Support link
-                        HStack() {
+                        HStack{
                             ZStack {
-                                Image(systemName: "square.fill")
+                                Image(systemName: "envelope.circle.fill")
                                     .resizable()
-                                    .foregroundColor(.purple)
-                                Image(systemName: "envelope")
-                                .foregroundColor(.white)}
+                                    .foregroundStyle(.purple)
+                               
+                            }
                             .frame(width: 26, height: 26)
-                            
+                    
                             Text("Support")
                                 .foregroundColor(Color("Primary"))
                             Spacer()
                             Text("motivcount.app@gmail.com")
-                                .foregroundStyle(Color("Primary"))
-                            
+                                
                         }
+                           
                         //Follow me on X
                         Link(destination: URL(string: "https://x.com/JeongtaeBae")!, label: {
-                            HStack() {
-                                ZStack {
-                                    Image(systemName: "square.fill")
-                                        .resizable()
-                                        .foregroundColor(.black)
-                                    Image("icons-twitterx")
-                                        .resizable()
-                                        .foregroundColor(.white)
-                                        .frame(width: 16, height: 16)
-                                }
-                                .frame(width: 26, height: 26)
-                                   
-                                
-                                Text("Follow me on X")
-                                    .foregroundColor(Color("Primary"))
-                                Spacer()
-                                Text("@JeongtaeBae")
-                                    .foregroundColor(Color("Secondary"))
-                                
-                            }
+                            Row(icon: "", iconColor: Color("Primary"), title: "Follow me on X", trailing: "@JeongTaeBae", customIcon: "icons-twitterx")
+                           
                         })
                         //Ins link
                         Link(destination: URL(string: "https://www.instagram.com/jeongpei/")!, label: {
-                            HStack() {
-                                    Image("icons8-instagram")
-                                        .resizable()
-                                        .foregroundStyle(.pink)
-                                        .frame(width: 32, height: 32)
-                                        .offset(x: -2)
-                                
-                                Text("Instagram")
-                                    .foregroundColor(Color("Primary"))
-                                    .offset(x: -4)
-                                Spacer()
-                                Text("@JeongPei")
-                                    .foregroundColor(Color("Secondary"))
-                                
-                            }
+                            Row(icon: "", iconColor: .pink, title:"Instagram",trailing: "@JeongPei", customIcon: "icons8-instagram")
                         })
                        
                     }
@@ -235,7 +142,8 @@ struct SettingsView: View {
         }
     }
     
-    // MARK: - Functions
+    
+    // MARK: Functions
     private func getAppVersion()->(){
         if let text = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
             versionNumber = text
@@ -252,12 +160,44 @@ struct SettingsView: View {
     }
     
 }
+
+// MARK: - Row
+struct Row: View {
+    var icon: String
+    var iconColor: Color
+    var title: String
+
+    var trailing: String?
+    var customIcon: String?
+    
+    var body: some View {
+        HStack() {
+            ZStack {
+                Image(systemName: icon)
+                    .resizable()
+                    .foregroundStyle(iconColor)
+                Image(customIcon ?? "")
+                    .resizable()
+                    .foregroundStyle(iconColor)
+            }
+            .frame(width: 26, height: 26)
+    
+            Text(title)
+                .foregroundColor(Color("Primary"))
+            Spacer()
+            Text(trailing ?? "")
+                .foregroundStyle(Color("Secondary"))
+        }
+    }
+}
+
 // MARK: - Preview
 #Preview {
     SettingsView(
         storeManager: StoreManager(), showGuideinSetting: .constant(false)
         
     )
+    .preferredColorScheme(.dark)
 }
 
 

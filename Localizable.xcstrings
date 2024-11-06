@@ -37,10 +37,10 @@
         }
       }
     },
-    "@JeongPei" : {
+    ":)" : {
 
     },
-    "@JeongtaeBae" : {
+    "@JeongPei" : {
 
     },
     "%@" : {
@@ -358,6 +358,7 @@
       }
     },
     "How to add widgets to your Home Screen" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -725,6 +726,7 @@
       }
     },
     "Select a Widget" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -914,6 +916,7 @@
       }
     },
     "Various widget faces to choose" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -929,6 +932,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "版本 %@"
+          }
+        }
+      }
+    },
+    "Vintage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "老古董"
           }
         }
       }
@@ -1015,6 +1029,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "所有功能已全部解锁"
+          }
+        }
+      }
+    },
+    "You have \nearned" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你赚了"
           }
         }
       }
