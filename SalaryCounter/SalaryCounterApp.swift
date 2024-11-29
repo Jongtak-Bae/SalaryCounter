@@ -27,6 +27,10 @@ struct SalaryCounterApp: App {
                                     // Ensure user is authenticated anonymously on app launch
                                     signInAnonymously()
                                 }
+                .onOpenURL{url in
+                    print(url)
+                    
+                }
               
                 }
         }

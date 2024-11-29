@@ -32,6 +32,8 @@ struct SalaryCounterWidgetView: View,Identifiable {
                 dollarsView()
             case "Vintage":
                 vintageView()
+            case "Game Life":
+                gameLifeView()
         
             default:
                 defaultView()
@@ -464,6 +466,160 @@ struct SalaryCounterWidgetView: View,Identifiable {
             
         }
     }
+    
+    // MARK: - Game Life View
+    @ViewBuilder
+    private func gameLifeView() -> some View {
+        GeometryReader { geometry in
+            VStack(spacing: 0){
+                ZStack{
+                    //purple bg
+                    Rectangle()
+                        .fill(
+                            LinearGradient(colors: [ Color(hex: 0x8B839D),Color(hex:0x686277)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                        )
+                        .overlay(
+                               RoundedRectangle(cornerRadius: 15)
+                                .stroke(LinearGradient(colors: [ Color.black.opacity(0.01),Color.black.opacity(0.3)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
+                           )
+                        
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .cornerRadius(15)
+                        .padding(6)
+                    //LCD screen
+                    RoundedRectangle(cornerRadius: 10)
+                      
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        
+                        .foregroundStyle(
+                            .radialGradient(colors: [ Color(hex: 0x949757),Color(hex:0x757931)], center: .center, startRadius: 50, endRadius: 100)
+                            .shadow(.inner(color: .black.opacity(0.25), radius: 0, x: 2, y: 2))
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 10)
+                                .stroke(.black.opacity(0.2))
+                        )
+                        .padding(12)
+                    //Text
+                    if !entry.isOff {
+                        if !entry.showCongratulations {
+                            VStack(alignment: .leading){
+                                Text("You have \nearned")
+                                    .font(.custom("Home Video Bold", size: 11))
+                                    .foregroundStyle(Color.black.opacity(0.6))
+                                    .padding(.bottom,4)
+                                Text(localCurrencySymbol ?? "$")
+                                    .font(.custom("Home Video", size: 26))
+                                    .foregroundStyle(.black.opacity(0.6))
+                                + Text(String(format: "%.2f", entry.currentEarned))
+                                    .font(.custom("Home Video", size: 26))
+                                    .foregroundStyle(.black.opacity(0.6))
+                                
+                               
+                            }
+                            .frame(maxWidth: .infinity, alignment: .topLeading)
+                            .padding(.leading, 24)
+                           
+                        }else {
+                            VStack(alignment: .leading){
+                                Text("Total earned")
+                                    .font(.custom("Home Video Bold", size: 11))
+                                    .foregroundStyle(Color.black.opacity(0.6))
+                                    .padding(.bottom,4)
+                                Text(localCurrencySymbol ?? "$")
+                                    .font(.custom("Home Video", size: 26))
+                                    .foregroundStyle(.black.opacity(0.6))
+                                + Text(String(format: "%.2f", entry.currentEarned))
+                                    .font(.custom("Home Video", size: 26))
+                                    .foregroundStyle(.black.opacity(0.6))
+                                
+                                Text(#"\o/"#)
+                                    .font(.custom("Home Video", size: 20))
+                                    .foregroundStyle(.black.opacity(0.6))
+                                    .padding(.top,4)
+                          
+                            }
+                            .frame(maxWidth: .infinity, alignment: .topLeading)
+                            .padding(.leading, 24)
+                          
+                            
+                        }
+                     
+                 
+                    }else {
+                        Text("Day off")
+                            .font(.custom("Home Video", size: 26))
+                            .foregroundStyle(.black.opacity(0.6))
+                    }
+                        
+                }
+                //.background(.red)
+                ZStack(alignment: .center){
+                    HStack(spacing: 10){
+                        Image("widget-face-game-plus")
+                        .resizable()
+                        .frame(width: 31, height: 31)
+                        Image("widget-face-game-button1")
+                        .resizable()
+                        .frame(width: 17, height: 15)
+                        .offset(y:10)
+                        Image("widget-face-game-button1")
+                        .resizable()
+                        .frame(width: 17, height: 15)
+                        .offset(y:10)
+                        Image("widget-face-game-button2")
+                        .resizable()
+                        .frame(width: 18, height: 18)
+                        .offset(y:6)
+                        Image("widget-face-game-button2")
+                        .resizable()
+                        .frame(width: 18, height: 18)
+                        .offset(y:-8)
+                        
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom)
+                    //.background(.blue)
+                    
+                  
+                    
+                    ZStack(alignment: .bottomTrailing){
+                        Color.red.opacity(0)
+                        Image("widget-face-game-dec")
+                            
+                    }
+                    .frame(height: 50)
+                    //.background(.green)
+                    
+                }
+               
+                //.background(.yellow)
+              
+                   
+                    
+                   
+              
+                
+                
+            }
+           
+                .frame(width: geometry.size.width, height: geometry.size.height)
+                    .background(
+                        ZStack{
+                            LinearGradient(colors: [Color(hex: 0xD7D7D7), Color(hex: 0xBCBCBC)], startPoint: .top, endPoint: .bottom)
+                            LinearGradient(colors: [Color.white.opacity(0.2), Color.black.opacity(0.3)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                         
+                            
+                            
+                        }
+                        
+                        
+                        
+                    )
+            
+        }
+        
+    }
 
     // MARK: - Default View
     @ViewBuilder
@@ -596,6 +752,6 @@ struct SalaryCounterWidgetView: View,Identifiable {
 #Preview("Widget", as: .systemSmall) {
     SalaryCounterWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 525.78, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Vintage"))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 52.78, progress: 0.5, showCongratulations: false, widgetFace: WidgetFace(id: "Game Life"))
    
 }
