@@ -34,6 +34,8 @@ struct SalaryCounterWidgetView: View,Identifiable {
                 vintageView()
             case "Game Life":
                 gameLifeView()
+            case "CLI":
+                cliView()
         
             default:
                 defaultView()
@@ -620,6 +622,75 @@ struct SalaryCounterWidgetView: View,Identifiable {
         }
         
     }
+    //MARK: - CLI View
+    @ViewBuilder
+    private func cliView() -> some View {
+        VStack(alignment: .leading){
+            
+            if !entry.isOff {
+                if !entry.showCongratulations {
+                    VStack(alignment: .leading){
+                        Text("Earned")
+                            .font(.custom("Home Video", size: 24))
+                            .foregroundStyle(Color(hex: 0xFFCB67))
+                            .padding(.bottom,4)
+                        Text(localCurrencySymbol ?? "$")
+                            .font(.custom("Home Video", size: 24))
+                            .foregroundStyle(Color(hex: 0x40B24A))
+                        + Text(String(format: "%.2f", entry.currentEarned))
+                            .font(.custom("Home Video", size: 26))
+                            .foregroundStyle(Color(hex: 0x40B24A))
+                        Text(">_")
+                            .font(.custom("Home Video", size: 24))
+                            .foregroundStyle(.white)
+                            .padding(.top,4)
+                        
+                       
+                    }
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                    .padding(.leading, 24)
+                   
+                }else {
+                    VStack(alignment: .leading){
+                        Text("Total\nearned")
+                            .font(.custom("Home Video", size: 24))
+                            .foregroundStyle(Color(hex: 0xFFCB67))
+                            .padding(.bottom,4)
+                        Text(localCurrencySymbol ?? "$")
+                            .font(.custom("Home Video", size: 24))
+                            .foregroundStyle(Color(hex: 0x40B24A))
+                        + Text(String(format: "%.2f", entry.currentEarned))
+                            .font(.custom("Home Video", size: 26))
+                            .foregroundStyle(Color(hex: 0x40B24A))
+                        
+                        Text(">_")
+                            .font(.custom("Home Video", size: 24))
+                            .foregroundStyle(.white)
+                            .padding(.top,4)
+                  
+                    }
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                    .padding(.leading, 24)
+                  
+                    
+                }
+             
+         
+            }else {
+                VStack(alignment: .leading){
+                    Text("No Work")
+                        .font(.custom("Home Video", size: 24))
+                        .foregroundStyle(.white.opacity(0.6))
+                        .padding(.bottom)
+                   
+                    Text(":)")
+                        .font(.custom("Home Video", size: 24))
+                        .foregroundStyle(.white.opacity(0.6))
+                }
+               
+            }
+        }
+    }
 
     // MARK: - Default View
     @ViewBuilder
@@ -752,6 +823,6 @@ struct SalaryCounterWidgetView: View,Identifiable {
 #Preview("Widget", as: .systemSmall) {
     SalaryCounterWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 52.78, progress: 0.5, showCongratulations: false, widgetFace: WidgetFace(id: "Game Life"))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 522.78, progress: 0.5, showCongratulations: false, widgetFace: WidgetFace(id: "CLI"))
    
 }

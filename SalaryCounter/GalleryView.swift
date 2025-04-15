@@ -29,7 +29,8 @@ struct GalleryView: View {
         "Gold Coin",
         "Dollars",
         "Vintage",
-        "Game Life"
+        "Game Life",
+        "CLI"
     ]
     
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 158))]//define the width of the grid view

@@ -24,12 +24,21 @@ struct AccessoryCircularView: View {
                     .gaugeStyle(.accessoryCircularCapacity)
                 }
                 .unredacted()
+                .containerBackground(for: .widget) {
+                    Color.clear // Use clear color or customize as needed
+                }
             } else {
                 Text("No work day :)")
+                    .containerBackground(for: .widget) {
+                        Color.clear // Use clear color or customize as needed
+                    }
             }
            
         } else {
             Text("Get MotivCount+ to use this feature")
+                .containerBackground(for: .widget) {
+                    Color.clear // Use clear color or customize as needed
+                }
         }
        
     }
@@ -59,13 +68,22 @@ struct AccessoryRectangularWidget: View {
                     
                 }
                 .unredacted()
+                .containerBackground(for: .widget) {
+                    Color.clear // Use clear color or customize as needed
+                }
             } else {
                 Text("No work day :)")
                     .font(.headline)
+                    .containerBackground(for: .widget) {
+                        Color.clear // Use clear color or customize as needed
+                    }
             }
            
         }else {
             Text("Get MotivCount+ to use this feature")
+                .containerBackground(for: .widget) {
+                    Color.clear // Use clear color or customize as needed
+                }
         }
         
     }
@@ -93,14 +111,21 @@ struct AccessoryInlineWidget: View {
     }
 }
 
-#Preview("Widget", as: .accessoryInline) {
+#Preview("Inline", as: .accessoryInline) {
     LockScreenWidget()
 } timeline: {
     SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""))
    
 }
 
-#Preview("Widget", as: .accessoryRectangular) {
+#Preview("Circular", as: .accessoryCircular) {
+    LockScreenWidget()
+} timeline: {
+    SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""))
+   
+}
+
+#Preview("Rectangular", as: .accessoryRectangular) {
     LockScreenWidget()
 } timeline: {
     SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""))

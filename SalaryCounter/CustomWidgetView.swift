@@ -80,7 +80,7 @@ struct CustomWidgetView: View {
                 .padding()
                 .foregroundStyle(Color("Secondary"))
             // List of color options presented as circles
-            if widgetName != "Gold Coin" && widgetName != "Vintage" {
+            if widgetName != "Gold Coin" && widgetName != "Vintage" && widgetName != "Game Life" && widgetName != "CLI" {
                 LazyVGrid(columns: columns, spacing: 24) {
                     ForEach(colors, id: \.self) { color in
                         ZStack {

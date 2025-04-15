@@ -52,6 +52,9 @@
     "+" : {
 
     },
+    ">_" : {
+
+    },
     "|" : {
 
     },
@@ -125,6 +128,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择"
+          }
+        }
+      }
+    },
+    "CLI" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "命令行"
           }
         }
       }
@@ -488,6 +502,9 @@
           }
         }
       }
+    },
+    "No Work" : {
+
     },
     "No work day" : {
       "localizations" : {
@@ -890,6 +907,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今天你赚了"
+          }
+        }
+      }
+    },
+    "Total\nearned" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一共赚"
           }
         }
       }

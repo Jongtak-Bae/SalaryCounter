@@ -44,6 +44,8 @@ struct WidgetBackground: ShapeStyle, View {
             return [Color(hex: 0xB800AC), Color.white]
         case "Dollars":
             return [Color(hex: 0x7F7DFF), Color(hex: 0x7F7DFF)]
+        case "CLI":
+            return [Color(hex:0x1B1B1D),Color(hex:0x1B1B1D)]
         default:
             return [Color.clear, Color.clear] // Safe fallback if no match
         }
