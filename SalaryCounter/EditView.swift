@@ -3,23 +3,26 @@ import WidgetKit
 
 struct EditView: View {
     // MARK: - Properties
-    @Environment(\.presentationMode) var presentationMode
-    
     @Binding var wage: Double
-    @Binding var workHoursPerDay: Double
-    @Binding var workDaysPerWeek: Double
+    @Binding var selectedSalaryType: SalaryType
+    @Binding var selectedWorkdays: Set<DayOfWeek>
     @Binding var startTime: Date
     @Binding var endTime: Date
-    @Binding var hourlyWage: Double
-    @Binding var selectedWorkdays: Set<DayOfWeek>
-    @Binding var isTodayOff: Bool
     
+    @ObservedObject var earningModel: EarningModel
+    
+//    @Binding var workHoursPerDay: Double
+//    @Binding var workDaysPerWeek: Double
+//    @Binding var hourlyWage: Double
+//    @Binding var isTodayOff: Bool
+    
+    
+    // Local variables
+    @Environment(\.presentationMode) var presentationMode
     @State private var wageText: String = ""
     @State private var workHoursPerDayText: String = ""
     @State private var originalWageText: String = ""
     @State private var originalWorkHoursPerDayText: String = ""
-    @State private var selectedSalaryType: SalaryType = .monthly
-    
     @FocusState private var focusedField: Field?
     
     enum Field: Hashable {
@@ -127,7 +130,7 @@ struct EditView: View {
             
             LazyVGrid(columns: adaptiveColumn, spacing: 16) {
                 ForEach(DayOfWeek.allCases) { day in
-                    ChipView(day: day, selectedWorkdays: $selectedWorkdays, workDaysPerWeek: $workDaysPerWeek)
+                    ChipView(day: day, selectedWorkdays: $selectedWorkdays)
                 }
             }
         }
@@ -136,36 +139,7 @@ struct EditView: View {
         
     }
     
-    private var workHoursInputSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Hours worked each day")
-                .font(.headline)
-            CustomTextField(
-                text: $workHoursPerDayText,
-                placeholder: "Hours worked each day",
-                keyboardType: .numberPad
-            )
-            .focused($focusedField, equals: .workHoursPerDay)
-            .onChange(of: workHoursPerDayText) { oldValue, newValue in
-                updateWorkHoursPerDay(newValue)
-            }
-            .onChange(of: focusedField) { oldField, newField in
-                updateWorkHoursTextOnFocusChange(oldField: focusedField, newField: newField)
-            }
-            // Add a toolbar with a Done button above the keyboard
-            .toolbar {
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") {
-                        hideKeyboard()
-                    }
-                }
-            }
-        }
-        .padding(.horizontal)
-        .padding(.bottom, 20)
-    }
-    
+
     private var timePickerSection: some View {
         VStack {
             DatePicker("Your work start time", selection: $startTime, displayedComponents: .hourAndMinute)
@@ -196,9 +170,9 @@ struct EditView: View {
     // MARK: - Functions
     private func initializeTextFields() {
         wageText = String(format: "%.2f", wage)
-        workHoursPerDayText = String(format: "%.0f", workHoursPerDay)
+        //workHoursPerDayText = String(format: "%.0f", workHoursPerDay)
         originalWageText = wageText
-        originalWorkHoursPerDayText = workHoursPerDayText
+        //originalWorkHoursPerDayText = workHoursPerDayText
     }
     
     private func updateWage(_ value: String) {
@@ -207,11 +181,7 @@ struct EditView: View {
         }
     }
     
-    private func updateWorkHoursPerDay(_ value: String) {
-        if let value = Double(workHoursPerDayText) {
-            workHoursPerDay = value
-        }
-    }
+
     
     private func updateWageTextOnFocusChange(oldField: Field?, newField: Field?) {
         if newField == .wage {
@@ -229,57 +199,24 @@ struct EditView: View {
         }
     }
     
-    private func updateWorkHoursTextOnFocusChange(oldField: Field?, newField: Field?) {
-        if newField == .workHoursPerDay {
-            if workHoursPerDayText == originalWorkHoursPerDayText {
-                workHoursPerDayText = ""
-            }
-        } else {
-            if workHoursPerDayText.isEmpty {
-                workHoursPerDayText = originalWorkHoursPerDayText
-            } else if let value = Double(workHoursPerDayText) {
-                workHoursPerDay = value
-            } else {
-                workHoursPerDayText = originalWorkHoursPerDayText
-            }
-        }
-    }
-    
+
    
     private func saveSettings() {
+        earningModel.setInputs(
+                       wage: wage,
+                       selectedSalaryType: selectedSalaryType,
+                       selectedWorkdays: selectedWorkdays,
+                       startTime: startTime,
+                       endTime: endTime
+                   )
+      
         hideKeyboard()
-        calculateWorkHours(startTime: startTime, endTime: endTime)
-        hourlyWage = calculateHourlyWage()
+       
         updateUserDefaults()
-        isTodayOff = !isTodayAWorkday(selectedWorkdays: selectedWorkdays)
         WidgetCenter.shared.reloadAllTimelines()
         presentationMode.wrappedValue.dismiss()
     }
     
-    
-    // Function to check if today is a workday
-    private func isTodayAWorkday(selectedWorkdays: Set<DayOfWeek>) -> Bool {
-        let today = getTodayDayOfWeek()
-        return selectedWorkdays.contains(today)
-    }
-    
-    // Function to get today's day of the week as DayOfWeek enum
-    private func getTodayDayOfWeek() -> DayOfWeek {
-        let calendar = Calendar.current
-        let weekdayIndex = calendar.component(.weekday, from: Date())
-        
-        // Convert weekday index to DayOfWeek enum (Sunday is 1 in Calendar)
-        switch weekdayIndex {
-        case 1: return .sunday
-        case 2: return .monday
-        case 3: return .tuesday
-        case 4: return .wednesday
-        case 5: return .thursday
-        case 6: return .friday
-        case 7: return .saturday
-        default: return .monday // Default case
-        }
-    }
     
     private func loadSavedSettings() {
         let sharedDefaults = UserDefaults(suiteName: "group.salarycounter")
@@ -293,13 +230,13 @@ struct EditView: View {
         // Load saved workdays
         if let savedWorkdays = sharedDefaults?.array(forKey: "selectedWorkdays") as? [String] {
             selectedWorkdays = Set(savedWorkdays.compactMap { DayOfWeek(rawValue: $0) })
-            workDaysPerWeek = Double(selectedWorkdays.count)
+           // workDaysPerWeek = Double(selectedWorkdays.count)
         }
     }
     
     private func updateUserDefaults() {
         let sharedDefaults = UserDefaults(suiteName: "group.salarycounter")
-        sharedDefaults?.set(hourlyWage, forKey: "hourlyWage")
+        sharedDefaults?.set(wage, forKey: "wage")
         sharedDefaults?.set(startTime, forKey: "startTime")
         sharedDefaults?.set(endTime, forKey: "endTime")
         sharedDefaults?.set(selectedSalaryType.rawValue, forKey: "salaryType")
@@ -318,41 +255,7 @@ struct EditView: View {
         return locale.currencySymbol
     }
     
-    private func calculateHourlyWage() -> Double {
-        let workDaysPerMonth = workDaysPerWeek * 4
-        
-        switch selectedSalaryType {
-        case .weekly:
-            hourlyWage = (wage * 4) / (workHoursPerDay * workDaysPerMonth)
-        case .biWeekly:
-            hourlyWage = (wage * 2) / (workHoursPerDay * workDaysPerMonth)
-        case .monthly:
-            hourlyWage = wage / (workHoursPerDay * workDaysPerMonth)
-        case .yearly:
-            hourlyWage = (wage / 12) / (workHoursPerDay * workDaysPerMonth)
-        }
-        
-        return hourlyWage
-    }
-    // Function to calculate the work hours
-    private func calculateWorkHours(startTime: Date, endTime: Date) {
-        if startTime < endTime {
-            let calendar = Calendar.current
 
-            // Calculate the difference in time between startTime and endTime
-            let components = calendar.dateComponents([.hour, .minute], from: startTime, to: endTime)
-
-            // Get the hours and minutes
-            let hours = components.hour ?? 0
-            let minutes = components.minute ?? 0
-
-            // Convert the time to hours as Double
-            workHoursPerDay = Double(hours) + Double(minutes) / 60.0
-        }else {
-            workHoursPerDay = 0.0
-        }
-                
-        }
  
 }
 
@@ -360,7 +263,7 @@ struct EditView: View {
 struct ChipView: View {
     let day: DayOfWeek
     @Binding var selectedWorkdays: Set<DayOfWeek>
-    @Binding var workDaysPerWeek: Double
+    //@Binding var workDaysPerWeek: Double
     
     var body: some View {
         // Determine if the day is selected
@@ -384,7 +287,7 @@ struct ChipView: View {
         } else {
             selectedWorkdays.insert(day)
         }
-        workDaysPerWeek = Double(selectedWorkdays.count)
+        //workDaysPerWeek = Double(selectedWorkdays.count)
        
     }
 }

@@ -17,22 +17,21 @@ struct ContentView: View {
 }
 // MARK: - Properties
 struct HomeView: View {
-    @AppStorage("wage") private var wage: Double = 4000 { didSet { updateHourlyWage()}}
-    @AppStorage("workHoursPerDay") private var workHoursPerDay: Double = 8 { didSet { updateHourlyWage()}}
-    @AppStorage("workDaysPerWeek") private var workDaysPerWeek: Double = 5{ didSet {updateHourlyWage()}}
-    @AppStorage("hourlyWage") private var hourlyWage: Double = 25.0 // store hourlywage in appstorage otherwise it gets reset after force quit
-    @AppStorage("currentEarned") private var currentEarned: Double = 0.0
-    @AppStorage("lastResetDate") private var lastResetDate: Date?// Track when the last reset happened
-    @AppStorage("isTodayOff") private var isTodayOff: Bool = false
-    @AppStorage("hasPremiumAccess", store: UserDefaults(suiteName: "group.salarycounter")) var hasPremiumAccess: Bool = false
-    // essional properites in widget including startTIme, endTime, showCongrations, progress
+    //Users Input Data
+    @State private var wage: Double = 4000
+    @State private var selectedSalaryType: SalaryType = .monthly
     @State private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
     @State private var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600)
-    //update widget if showcongratulation is changed
-    @State private var showCongratulations: Bool = false { didSet { WidgetCenter.shared.reloadAllTimelines() } }
-    @State private var progress: Double = 0.0
-    @State private var selectedWidgetViewList: [String] = []
     @State private var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
+    
+    
+    @AppStorage("hasPremiumAccess", store: UserDefaults(suiteName: "group.salarycounter")) var hasPremiumAccess: Bool = false
+
+    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()//timer that fires every sec
+    
+    @State private var selectedWidgetViewList: [String] = []
+  
+    
     //toggle subpage on and off
     @State private var showSettings: Bool = false
     @State private var showEdit: Bool = false
@@ -41,12 +40,28 @@ struct HomeView: View {
     @State private var showGuideinSetting: Bool = false
     @State private var showCustomWidgetView: Bool = false
     @StateObject var storeManager = StoreManager()// storeManager handles all in-app-purchase feature
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()//timer that fires every sec
+    
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 150))]// the width of each item in the grid
     //variables for handling widget background colours
     @State private var currentWidgetViewName: String = ""
     @State private var widgetColors: [String: [Color]] = ["Progress Ring": [.green, .blue], "Money Money": [.purple, .yellow], "Progress Dot" : [.orange, .pink]] // Dictionary to hold colors for each widget
     @State private var selectedColor: Color = .black
+    
+    @State private var isShowingCustomizer = false
+    let allStyles: [WidgetStyle] = [
+        WidgetStyle(_id: "style1", name: "Classic", supportsBackground: true, supportsFont: true, supportsProgressShape: true),
+        WidgetStyle(_id: "style2", name: "Minimal", supportsBackground: false, supportsFont: true, supportsProgressShape: false),
+        WidgetStyle(_id: "style3", name: "Ringed", supportsBackground: true, supportsFont: false, supportsProgressShape: true),
+    ]
+    //@StateObject private var viewModel: WidgetCustomizerViewModel
+    
+
+    @StateObject private var earningModel = EarningModel()
+
+    
+    
+   
+     
     
     // MARK: - Body
     var body: some View {
@@ -54,8 +69,10 @@ struct HomeView: View {
             ScrollView {
                 Spacer()
                 widgetListView
+            Text("\(selectedWidgetViewList)")
                 Spacer()
             }
+            
             .navigationTitle("")
             .toolbar { toolbarContent }
             .padding(.bottom)
@@ -64,10 +81,20 @@ struct HomeView: View {
             .sheet(isPresented: $showGuide) { guideView }
             .sheet(isPresented: $showCustomWidgetView) { customWidgetView }
             .sheet(isPresented: $showSettings) { settingsView }
-            .onReceive(timer) { _ in updateEarnings() }
-            .onAppear { initializeOnAppear() }
+            .onReceive(timer) { _ in earningModel.updateEarnings() }
+            .onAppear {
+                
+               
+                initializeOnAppear()
+                
+            }
+            //            .sheet(isPresented: $isShowingCustomizer) {
+            //                WidgetCustomizerView(viewModel: viewModel, allStyles: allStyles, currentCenterID: $viewModel.selectedStyleID)
+            //            }
         }
-    }
+
+        }
+    
     
     // MARK: - Views
     private var widgetListView: some View {
@@ -106,12 +133,12 @@ struct HomeView: View {
             SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
                 date: Date(),
                 isPremium: hasPremiumAccess,
-                isOff: isTodayOff,
+                isOff: earningModel.isOff,
                 startTime: startTime,
                 endTime: endTime,
-                currentEarned: currentEarned,
-                progress: progress,
-                showCongratulations: showCongratulations,
+                currentEarned: earningModel.currentEarned,
+                progress: earningModel.progress,
+                showCongratulations: earningModel.showCongratulations,
                 widgetFace: WidgetFace(id: widgetViewName)))
             .frame(width: 158, height: 158)
             .background(LinearGradient(colors: widgetColors[widgetViewName] ?? [.black], startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -161,22 +188,19 @@ struct HomeView: View {
     private var editView: some View {
         EditView(
             wage: $wage,
-            workHoursPerDay: $workHoursPerDay,
-            workDaysPerWeek: $workDaysPerWeek,
+            selectedSalaryType: $selectedSalaryType,
+            selectedWorkdays: $selectedWorkdays,
             startTime: $startTime,
             endTime: $endTime,
-            hourlyWage: $hourlyWage,
-            selectedWorkdays: $selectedWorkdays,
-            isTodayOff: $isTodayOff
+            earningModel: earningModel
         )
     }
     
     private var galleryView: some View {
         GalleryView(
             storeManager: storeManager,
-            currentEarned: $currentEarned,
+            earningModel: earningModel,
             selectedWidgetViewList: $selectedWidgetViewList,
-            progress: $progress,
             startTime: $startTime,
             endTime: $endTime)
     }
@@ -203,13 +227,13 @@ struct HomeView: View {
     
     // MARK: - Functions
     private func initializeOnAppear() {
-        if lastResetDate == nil {
-            lastResetDate = Date()
-        }
-        getStartAndEndTimeinUserDefaults()
-        checkForMidnightReset()
-        progress = calculateProgress()
-        updateEarnings()
+//        if lastResetDate == nil {
+//            lastResetDate = Date()
+//        }
+       // getStartAndEndTimeinUserDefaults()
+        //checkForMidnightReset()
+        //progress = calculateProgress()
+        //updateEarnings()
         getSelectedWidgetListInUserDefaults(selectedWidgetViewList: selectedWidgetViewList)
         getCurrentWidgetBackground(currentWidgetName: currentWidgetViewName)
         WidgetCenter.shared.reloadAllTimelines()
@@ -219,74 +243,7 @@ struct HomeView: View {
         showCustomWidgetView = true
         updateSelectedColor(currentWidgetName: widgetViewName)
     }
-    private func updateEarnings() {
-        let earnings = EarningsCalculator.calculateCurrentEarned(
-            startTime: startTime,
-            endTime: endTime,
-            hourlyWage: hourlyWage
-        )
-        currentEarned = earnings.earned
-        showCongratulations = earnings.showCongratulations
-    }
-    
-    private func updateHourlyWage() {
-        WidgetCenter.shared.reloadAllTimelines()
-    }
-    
-    private func ShowCongratulation () -> Bool {
-        let showCongratulation =  EarningsCalculator.calculateCurrentEarned(startTime: startTime, endTime: endTime, hourlyWage: hourlyWage)
-        return showCongratulation.showCongratulations
-    }
-    
-    private func calculateProgress () -> Double {
-        let progress = ProgressCalculator.calculateProgress(startTime: startTime, endTime: endTime)
-        return progress
-    }
-    
-    
-    private func checkForMidnightReset() {
-        
-        let now = Date()
-        let calendar = Calendar.current
-        if !calendar.isDate(now, inSameDayAs: lastResetDate ?? Date()) {
-            resetEarnings()
-        }
-    }
-    
-    private func resetEarnings() {
-        
-        updateStartAndEndTimesForToday()
-        // Reset the earnings and related state
-        currentEarned = 0.0
-        showCongratulations = false
-        progress = 0.0
-        lastResetDate = Date()
-        
-        WidgetCenter.shared.reloadAllTimelines()//this ask widget provider to refresh the timeline to ensure data is updated
-    }
-    
-    // Update startTime and endTime to today
-    private func updateStartAndEndTimesForToday() {
-        // Extract the hour and minute components from the current start and end times
-        let startHour = Calendar.current.component(.hour, from: startTime)
-        let startMinute = Calendar.current.component(.minute, from: startTime)
-        let endHour = Calendar.current.component(.hour, from: endTime)
-        let endMinute = Calendar.current.component(.minute, from: endTime)
-        
-        // Create new Date objects for today's date with the extracted hour and minute values
-        let now = Date()
-        let calendar = Calendar.current
-        let todayComponents = calendar.dateComponents([.year, .month, .day], from: now)
-        //change the startTime and endtime to be today's time after passing midnight
-        if let todayDate = calendar.date(from: todayComponents) {
-            startTime = calendar.date(bySettingHour: startHour, minute: startMinute, second: 0, of: todayDate) ?? startTime
-            endTime = calendar.date(bySettingHour: endHour, minute: endMinute, second: 0, of: todayDate) ?? endTime
-        }
-        
-        // Save to UserDefaults
-        saveStartAndEndTimeToUsersDefaults()
-    }
-    
+ 
     private func removeWidgetFromSelected(currentWidgetViewName: String) {
         var tempList = selectedWidgetViewList
         tempList.removeAll(where: { $0 == currentWidgetViewName })
@@ -307,18 +264,7 @@ struct HomeView: View {
         
     }
     
-    private func getStartAndEndTimeinUserDefaults(){
-        let defaults = UserDefaults(suiteName: "group.salarycounter")
-        startTime = defaults?.object(forKey: "startTime") as? Date ?? Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
-        endTime = defaults?.object(forKey: "endTime") as? Date ?? Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600)
-        saveStartAndEndTimeToUsersDefaults()// on the frist lanuch, userdefault doesn't have startTime and endTime
-    }
-    
-    private func saveStartAndEndTimeToUsersDefaults() {
-        let defaults = UserDefaults(suiteName: "group.salarycounter")
-        defaults?.set(startTime, forKey: "startTime")
-        defaults?.set(endTime, forKey: "endTime")
-    }
+   
     private func getWidgetBackgroundinUserDefaults(widgetName: String) -> [Color] {
         if let colorData = UserDefaults(suiteName: "group.salarycounter")?.object(forKey: "backgroundColor_\(widgetName)") as? [CGFloat], colorData.count >= 3 {
             // Assuming colorData is a single color, adjust this logic if using multiple colors
@@ -338,4 +284,16 @@ struct HomeView: View {
         selectedColor = widgetColors[currentWidgetName]?.first ?? .orange
     }
     
+//    private func getUserInputsFromUserDefaults(){
+//        let defaults = UserDefaults(suiteName: "group.salarycounter")
+//        wage = defaults?.object(forKey: "wage") as? Double ?? 4000
+//        startTime = defaults?.object(forKey: "startTime") as? Date ?? Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
+//        endTime = defaults?.object(forKey: "endTime") as? Date ?? Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600)
+//        selectedSalaryType = defaults?.object(forKey: "selectedSalaryType") as? SalaryType ?? .monthly
+//        selectedWorkdays = defaults?.object(forKey: "selectedWorkdays") as? Set<DayOfWeek> ?? [.monday, .tuesday, .wednesday, .thursday, .friday]
+//        
+//        
+//    }
+    
 }
+

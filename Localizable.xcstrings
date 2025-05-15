@@ -49,6 +49,9 @@
     "%@" : {
 
     },
+    "%lf" : {
+
+    },
     "+" : {
 
     },
@@ -284,6 +287,9 @@
         }
       }
     },
+    "Font" : {
+
+    },
     "Fri" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -365,6 +371,7 @@
       }
     },
     "Hours worked each day" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -578,6 +585,9 @@
         }
       }
     },
+    "Preview" : {
+
+    },
     "Privacy First" : {
       "localizations" : {
         "zh-Hans" : {
@@ -630,6 +640,9 @@
           }
         }
       }
+    },
+    "Progress Shape" : {
+
     },
     "Promo Code" : {
       "localizations" : {

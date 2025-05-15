@@ -10,12 +10,13 @@ import WidgetKit
 
 struct GalleryView: View {
     @ObservedObject var storeManager: StoreManager
+    @ObservedObject var earningModel: EarningModel
     @Environment(\.presentationMode) var presentationMode
     @AppStorage("hasPremiumAccess", store: UserDefaults(suiteName: "group.salarycounter")) var hasPremiumAccess: Bool = false
-    @Binding var currentEarned: Double
+    //@Binding var currentEarned: Double
     @Binding var selectedWidgetViewList: [String]
-    @Binding var progress: Double
-    @Binding var startTime: Date
+    //@Binding var progress: Double
+   @Binding var startTime: Date
     @Binding var endTime: Date
     
     @State var showAlert = false
@@ -69,8 +70,8 @@ struct GalleryView: View {
                         isOff: false,
                         startTime: startTime,
                         endTime: endTime,
-                        currentEarned: currentEarned,
-                        progress: progress,
+                        currentEarned: earningModel.currentEarned,
+                        progress: earningModel.progress,
                         showCongratulations: false,
                         widgetFace: WidgetFace(id: widgetViewName))
                     )
@@ -165,15 +166,5 @@ struct GalleryView: View {
         }
     }
 }
-// MARK: - Preview
-#Preview {
-    GalleryView(
-        storeManager: StoreManager(), currentEarned: .constant(0.0),
-                selectedWidgetViewList: .constant(["Progress Bar"]),
-                progress: .constant(0.5),
-                startTime: .constant(Date()),
-                endTime: .constant(Date()),
-                showAlert: false
-                )
-}
+
 
