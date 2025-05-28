@@ -27,13 +27,14 @@
 		B1327AB42C9B6744007B5865 /* SimleDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1327AB22C9B6744007B5865 /* SimleDot.swift */; };
 		B1327ABA2C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1327AB92C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit */; };
 		B1327ABB2C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1327AB92C9DF2A7007B5865 /* MotivCountPlusConfiguration.storekit */; };
+		B1339EFF2DD678C0006A1EE9 /* EarningModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B17465CE2DBBDAD900DDE68C /* EarningModel.swift */; };
+		B1339F002DD68177006A1EE9 /* SalaryCounterWidgetLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1287A212C580B2600D0B0C6 /* SalaryCounterWidgetLiveActivity.swift */; };
 		B1496DA62CC9CD0C008DEE53 /* Home Video.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B1496DA42CC9CD0C008DEE53 /* Home Video.ttf */; };
 		B1496DA72CC9CD0C008DEE53 /* Home Video.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B1496DA42CC9CD0C008DEE53 /* Home Video.ttf */; };
 		B1496DA82CC9CD0C008DEE53 /* Home Video Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B1496DA52CC9CD0C008DEE53 /* Home Video Bold.ttf */; };
 		B1496DA92CC9CD0C008DEE53 /* Home Video Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B1496DA52CC9CD0C008DEE53 /* Home Video Bold.ttf */; };
 		B16779F12C60E53400002F98 /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16779F02C60E53400002F98 /* CircularProgressView.swift */; };
 		B16779F22C60E53400002F98 /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16779F02C60E53400002F98 /* CircularProgressView.swift */; };
-		B17465CF2DBBDB0000DDE68C /* EarningModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B17465CE2DBBDAD900DDE68C /* EarningModel.swift */; };
 		B17465D02DBBDB0000DDE68C /* EarningModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B17465CE2DBBDAD900DDE68C /* EarningModel.swift */; };
 		B18BE7932CB93076003D97A1 /* CustomWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18BE7922CB93076003D97A1 /* CustomWidgetView.swift */; };
 		B18BE7942CB95A72003D97A1 /* CustomWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B18BE7922CB93076003D97A1 /* CustomWidgetView.swift */; };
@@ -53,6 +54,8 @@
 		B18BE7B42CC7E472003D97A1 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = B18BE7B32CC7E472003D97A1 /* FirebaseCore */; };
 		B19B79032C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B79022C7B7473007EDAC5 /* SalaryCounterWidgetView.swift */; };
 		B19B79042C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19B79022C7B7473007EDAC5 /* SalaryCounterWidgetView.swift */; };
+		B19CFF4E2DE5014100F8FA5E /* SwingAnimation in Frameworks */ = {isa = PBXBuildFile; productRef = B19CFF4D2DE5014100F8FA5E /* SwingAnimation */; };
+		B19CFF502DE5014F00F8FA5E /* SwingAnimation in Frameworks */ = {isa = PBXBuildFile; productRef = B19CFF4F2DE5014F00F8FA5E /* SwingAnimation */; };
 		B1C9FDDB2DAEFEB10061A108 /* WidgetCustomizerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C9FDDA2DAEFEA50061A108 /* WidgetCustomizerViewModel.swift */; };
 		B1C9FDDC2DAEFEB10061A108 /* WidgetCustomizerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C9FDDA2DAEFEA50061A108 /* WidgetCustomizerViewModel.swift */; };
 		B1C9FDDF2DAEFF3B0061A108 /* WidgetPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C9FDDE2DAEFF390061A108 /* WidgetPreviewView.swift */; };
@@ -60,6 +63,10 @@
 		B1CF22B82C514DD200782F9A /* SalaryCounterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1CF22B72C514DD200782F9A /* SalaryCounterApp.swift */; };
 		B1CF22BA2C514DD200782F9A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1CF22B92C514DD200782F9A /* ContentView.swift */; };
 		B1CF22BC2C514DD500782F9A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1CF22BB2C514DD500782F9A /* Assets.xcassets */; };
+		B1D7E00F2DD7D13F0010EB51 /* ProgressBar3View.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D7E00E2DD7D1300010EB51 /* ProgressBar3View.swift */; };
+		B1D7E0102DD7D13F0010EB51 /* ProgressBar3View.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D7E00E2DD7D1300010EB51 /* ProgressBar3View.swift */; };
+		B1D7E0122DDE5D4E0010EB51 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D7E0112DDE5D3C0010EB51 /* LiveActivityManager.swift */; };
+		B1D7E0132DDE5D4E0010EB51 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D7E0112DDE5D3C0010EB51 /* LiveActivityManager.swift */; };
 		B1D8B4B42C637A9700281594 /* SalaryCounterWidgetEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B107C9E32C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift */; };
 		B1D8B4B52C637A9A00281594 /* AppIntentProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B107C9E62C62BB3C000A2F7E /* AppIntentProvider.swift */; };
 		B1E74D362C9219A00044407A /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E74D352C9219A00044407A /* ProgressBarView.swift */; };
@@ -168,6 +175,8 @@
 		B1CF22B72C514DD200782F9A /* SalaryCounterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalaryCounterApp.swift; sourceTree = "<group>"; };
 		B1CF22B92C514DD200782F9A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		B1CF22BB2C514DD500782F9A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B1D7E00E2DD7D1300010EB51 /* ProgressBar3View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar3View.swift; sourceTree = "<group>"; };
+		B1D7E0112DDE5D3C0010EB51 /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		B1E74D352C9219A00044407A /* ProgressBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBarView.swift; sourceTree = "<group>"; };
 		B1E74D392C9338450044407A /* ProgressBar2View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar2View.swift; sourceTree = "<group>"; };
 		B1E74D3F2C95A79F0044407A /* WidgetBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBackground.swift; sourceTree = "<group>"; };
@@ -194,6 +203,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B1287A1D2C580B2600D0B0C6 /* SwiftUI.framework in Frameworks */,
+				B19CFF4E2DE5014100F8FA5E /* SwingAnimation in Frameworks */,
 				B18BE7B22CC7E472003D97A1 /* FirebaseAuth in Frameworks */,
 				B1287A1B2C580B2600D0B0C6 /* WidgetKit.framework in Frameworks */,
 				B18BE7B02CC7E472003D97A1 /* FirebaseAnalytics in Frameworks */,
@@ -208,6 +218,7 @@
 			files = (
 				B18BE7A32CC7CE98003D97A1 /* FirebaseAnalytics in Frameworks */,
 				B18BE7A52CC7CE98003D97A1 /* FirebaseAuth in Frameworks */,
+				B19CFF502DE5014F00F8FA5E /* SwingAnimation in Frameworks */,
 				B18BE7A72CC7CE99003D97A1 /* FirebaseCore in Frameworks */,
 				B18BE7A92CC7CE99003D97A1 /* FirebaseFirestore in Frameworks */,
 				B1FAFF082C8B425A00BAE1D1 /* StoreKit.framework in Frameworks */,
@@ -263,6 +274,7 @@
 			isa = PBXGroup;
 			children = (
 				B17465CE2DBBDAD900DDE68C /* EarningModel.swift */,
+				B1D7E0112DDE5D3C0010EB51 /* LiveActivityManager.swift */,
 				B1C9FDDE2DAEFF390061A108 /* WidgetPreviewView.swift */,
 				B1C9FDDA2DAEFEA50061A108 /* WidgetCustomizerViewModel.swift */,
 				B10498DE2DB6DB63001B5BE1 /* WidgetCustomizerView.swift */,
@@ -324,6 +336,7 @@
 				B16779F02C60E53400002F98 /* CircularProgressView.swift */,
 				B1E74D352C9219A00044407A /* ProgressBarView.swift */,
 				B1E74D392C9338450044407A /* ProgressBar2View.swift */,
+				B1D7E00E2DD7D1300010EB51 /* ProgressBar3View.swift */,
 			);
 			path = ProgressBar;
 			sourceTree = "<group>";
@@ -359,6 +372,7 @@
 				B18BE7AF2CC7E472003D97A1 /* FirebaseAnalytics */,
 				B18BE7B12CC7E472003D97A1 /* FirebaseAuth */,
 				B18BE7B32CC7E472003D97A1 /* FirebaseCore */,
+				B19CFF4D2DE5014100F8FA5E /* SwingAnimation */,
 			);
 			productName = SalaryCounterWidgetExtension;
 			productReference = B1287A182C580B2600D0B0C6 /* SalaryCounterWidgetExtension.appex */;
@@ -385,6 +399,7 @@
 				B18BE7A42CC7CE98003D97A1 /* FirebaseAuth */,
 				B18BE7A62CC7CE98003D97A1 /* FirebaseCore */,
 				B18BE7A82CC7CE99003D97A1 /* FirebaseFirestore */,
+				B19CFF4F2DE5014F00F8FA5E /* SwingAnimation */,
 			);
 			productName = SalaryCounter;
 			productReference = B1CF22B42C514DD200782F9A /* MotivCount.app */;
@@ -420,6 +435,7 @@
 			mainGroup = B1CF22AB2C514DD200782F9A;
 			packageReferences = (
 				B18BE7A12CC7CE98003D97A1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				B19CFF4C2DE4FD2400F8FA5E /* XCRemoteSwiftPackageReference "SwingAnimation" */,
 			);
 			productRefGroup = B1CF22B52C514DD200782F9A /* Products */;
 			projectDirPath = "";
@@ -474,6 +490,7 @@
 				DC8609312C729F370040C215 /* EditView.swift in Sources */,
 				B19B79042C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */,
 				B1E74D412C95A79F0044407A /* WidgetBackground.swift in Sources */,
+				B1D7E00F2DD7D13F0010EB51 /* ProgressBar3View.swift in Sources */,
 				B107C9E52C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift in Sources */,
 				B1E74D3B2C9338450044407A /* ProgressBar2View.swift in Sources */,
 				B107C9E82C62BB3C000A2F7E /* AppIntentProvider.swift in Sources */,
@@ -491,7 +508,7 @@
 				B1327AB12C98AB5D007B5865 /* StaticProvider.swift in Sources */,
 				B16779F22C60E53400002F98 /* CircularProgressView.swift in Sources */,
 				B1EF0FEF2C6F6DD1000971C2 /* GuideView.swift in Sources */,
-				B17465CF2DBBDB0000DDE68C /* EarningModel.swift in Sources */,
+				B1339EFF2DD678C0006A1EE9 /* EarningModel.swift in Sources */,
 				B1327AB42C9B6744007B5865 /* SimleDot.swift in Sources */,
 				DC8609342C729F7E0040C215 /* SettingsView.swift in Sources */,
 				B1EB344B2CC986F200F7FCDF /* BulgedRectangle.swift in Sources */,
@@ -499,6 +516,7 @@
 				B1C9FDDB2DAEFEB10061A108 /* WidgetCustomizerViewModel.swift in Sources */,
 				B1287A222C580B2600D0B0C6 /* SalaryCounterWidgetLiveActivity.swift in Sources */,
 				B1E74D4B2C9603100044407A /* LockScreenWidgetView.swift in Sources */,
+				B1D7E0122DDE5D4E0010EB51 /* LiveActivityManager.swift in Sources */,
 				DC24E8D42C65B445004CE700 /* GalleryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -514,6 +532,7 @@
 				B1327AB02C98AB5D007B5865 /* StaticProvider.swift in Sources */,
 				B1EB344A2CC986F200F7FCDF /* BulgedRectangle.swift in Sources */,
 				DC24E8CF2C63ECD9004CE700 /* WidgetFaceIntent.swift in Sources */,
+				B1D7E0102DD7D13F0010EB51 /* ProgressBar3View.swift in Sources */,
 				B18BE7AB2CC7E2CE003D97A1 /* PromoCodeService.swift in Sources */,
 				B1D8B4B42C637A9700281594 /* SalaryCounterWidgetEntry.swift in Sources */,
 				B1C9FDE02DAEFF3B0061A108 /* WidgetPreviewView.swift in Sources */,
@@ -536,8 +555,10 @@
 				B1FAFF0A2C8B42F500BAE1D1 /* PayallView.swift in Sources */,
 				DC24E8D32C65B445004CE700 /* GalleryView.swift in Sources */,
 				B1CF22B82C514DD200782F9A /* SalaryCounterApp.swift in Sources */,
+				B1339F002DD68177006A1EE9 /* SalaryCounterWidgetLiveActivity.swift in Sources */,
 				B1EF0FEE2C6F6DD1000971C2 /* GuideView.swift in Sources */,
 				B1E74D4A2C9603100044407A /* LockScreenWidgetView.swift in Sources */,
+				B1D7E0132DDE5D4E0010EB51 /* LiveActivityManager.swift in Sources */,
 				DC8609332C729F7E0040C215 /* SettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -743,6 +764,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MotivCount-Info.plist";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -783,6 +805,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MotivCount-Info.plist";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -846,6 +869,14 @@
 				minimumVersion = 11.4.0;
 			};
 		};
+		B19CFF4C2DE4FD2400F8FA5E /* XCRemoteSwiftPackageReference "SwingAnimation" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/TopWidgets/SwingAnimation.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -888,6 +919,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B18BE7A12CC7CE98003D97A1 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCore;
+		};
+		B19CFF4D2DE5014100F8FA5E /* SwingAnimation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B19CFF4C2DE4FD2400F8FA5E /* XCRemoteSwiftPackageReference "SwingAnimation" */;
+			productName = SwingAnimation;
+		};
+		B19CFF4F2DE5014F00F8FA5E /* SwingAnimation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B19CFF4C2DE4FD2400F8FA5E /* XCRemoteSwiftPackageReference "SwingAnimation" */;
+			productName = SwingAnimation;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

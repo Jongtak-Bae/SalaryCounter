@@ -99,9 +99,9 @@ struct ProgressCalculator {
 
 // shared function to calcalate earnings
 struct EarningsCalculator {
-    static func calculateCurrentEarned(startTime: Date, endTime: Date, hourlyWage: Double) -> (earned: Double, showCongratulations: Bool) {
+    static func calculateCurrentEarned(startTime: Date, endTime: Date, hourlyWage: Double, now: Date? = Date()) -> (earned: Double, showCongratulations: Bool) {
         
-        let now = Date()
+        let now = now ?? Date()
         
         var earned = 0.0
         var showCongratulations = now > endTime
@@ -185,4 +185,12 @@ struct CustomTextField: View {
                 .stroke(borderColor, lineWidth: 1)
         )
     }
+}
+ func convertHourToString(time: Date)-> String{
+    let time = time
+    let formatter = DateFormatter()
+    formatter.dateFormat = "h a" // 'h' for hour in 12-hour format, 'a' for AM/PM
+    let hourString = formatter.string(from: time)
+    
+    return hourString
 }

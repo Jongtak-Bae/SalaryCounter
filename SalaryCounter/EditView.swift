@@ -24,6 +24,7 @@ struct EditView: View {
     @State private var originalWageText: String = ""
     @State private var originalWorkHoursPerDayText: String = ""
     @FocusState private var focusedField: Field?
+    @State private var liveActivity: Bool = false
     
     enum Field: Hashable {
         case wage, workHoursPerDay
@@ -46,6 +47,14 @@ struct EditView: View {
                     workdaySelectionSection
                     //workHoursInputSection
                     timePickerSection
+//                    Divider()
+//                    Toggle("Live Activity", isOn: $earningModel.liveActivityEnabled)
+//                        .padding()
+//                        .onChange(of: earningModel.liveActivityEnabled){
+//                            print("liveActivityEnabled \(earningModel.liveActivityEnabled)")
+//                        }
+                     
+                  
                 }
                 .padding(.top)
             }
@@ -227,6 +236,17 @@ struct EditView: View {
             selectedSalaryType = salaryType
         }
         
+        if let savedwage = sharedDefaults?.object(forKey: "wage") as? Double {
+            wage = savedwage
+        }
+        
+        if let savedStartTime = sharedDefaults?.object(forKey: "startTime") as? Date {
+            startTime = savedStartTime
+        }
+        if let savedEndTime = sharedDefaults?.object(forKey: "endTime") as? Date {
+            endTime = savedEndTime
+        }
+        
         // Load saved workdays
         if let savedWorkdays = sharedDefaults?.array(forKey: "selectedWorkdays") as? [String] {
             selectedWorkdays = Set(savedWorkdays.compactMap { DayOfWeek(rawValue: $0) })
@@ -254,6 +274,11 @@ struct EditView: View {
         let locale = Locale.current
         return locale.currencySymbol
     }
+    
+    private func autoStartLiveActivity() {
+        
+    }
+    
     
 
  
@@ -294,16 +319,4 @@ struct ChipView: View {
 
 
 // MARK: - Preview
-//struct SettingsView_Previews: PreviewProvider {
-//    static var previews: some View {
-//        EditView(
-//            wage: .constant(4000),
-//            workHoursPerDay: .constant(8),
-//            workDaysPerWeek: .constant(5),
-//            startTime: .constant(Date()),
-//            endTime: .constant(Date()),
-//            hourlyWage: .constant(25),
-//        )
-//        .preferredColorScheme(.dark)
-//    }
-//}
+

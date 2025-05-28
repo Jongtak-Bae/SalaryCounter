@@ -1,24 +1,65 @@
 import SwiftUI
 import WidgetKit
+import ActivityKit
 
 class EarningModel: ObservableObject {
     // MARK: - Published Properties
+    @Published var liveActivityEnabled: Bool = false {
+        didSet {
+            if liveActivityEnabled {
+                scheduleLiveActivityMonitoring()
+                evaluateLiveActivityState() // <- Immediate check
+            } else {
+                activityTimer?.invalidate()
+                LiveActivityManager.shared.end(
+                    currentEarned: currentEarned,
+                    progress: progress,
+                    startTime: startTime,
+                    endTime: endTime,
+                    hourlyWage: hourlyWage
+                )
+                didStartLiveActivityToday = false
+            }
+        }
+    }
+    private var lastFlagResetDate: Date? {
+        get {
+            UserDefaults.standard.object(forKey: "lastFlagResetDate") as? Date
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: "lastFlagResetDate")
+        }
+    }
+
+
+    private var activityTimer: Timer?
     @AppStorage("lastResetDate") private var lastResetDate: Date?// Track when the last reset happened
-    @Published var currentEarned: Double = 0.0
+    @Published var currentEarned: Double = 0.0 {
+        didSet{
+            LiveActivityManager.shared.update(currentEarned: currentEarned, progress: progress, startTime: startTime, endTime: endTime, hourlyWage: hourlyWage)
+        }
+    }
+    
+    private var activity: Activity<SalaryCounterWidgetAttributes>?
+    
     @Published var progress: Double = 0.0
     @Published var isOff: Bool = false
-    @Published var showCongratulations: Bool = false
+    @Published var showCongratulations: Bool = false {
+        didSet{
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
     // Original data from user
-    private var wage: Double = 4000 
+    private var wage: Double = 4000
     private var selectedSalaryType: SalaryType = .monthly
     private var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
-    private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
-    private var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600)
+   var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
+     var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600)
      
     // Temporal Data for calculation
     private var workDaysPerWeek: Double = 0.0
     private var workHoursPerDay: Double = 0.0
-    private var hourlyWage: Double = 0.0  {
+    var hourlyWage: Double = 0.0  {
         didSet {
             UserDefaults(suiteName: "group.salarycounter")?.set(hourlyWage, forKey: "hourlyWage")
             WidgetCenter.shared.reloadAllTimelines()
@@ -35,9 +76,120 @@ class EarningModel: ObservableObject {
        
     }
    // MARK: - functions
+    private func scheduleLiveActivityMonitoring() {
+        activityTimer?.invalidate()
+        activityTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            guard let self = self else { return }
+            self.resetDailyLiveActivityFlagIfNeeded()
+            self.evaluateLiveActivityState()
+        }
+
+        RunLoop.main.add(activityTimer!, forMode: .common) // Ensures it runs while scrolling/UI updates
+        
+        // Call immediately in case we're already in active hours
+        evaluateLiveActivityState()
+    }
+
+
+    private var didStartLiveActivityToday: Bool = false
+
+   
     
     
+    func evaluateLiveActivityState() {
+        let now = Date()
+
+        guard isTodayAWorkday(selectedWorkdays: selectedWorkdays) else { return }
+
+        if now >= startTime && now < endTime {
+            if !didStartLiveActivityToday {
+                LiveActivityManager.shared.start(
+                    currentEarned: currentEarned,
+                    progress: progress,
+                    startTime: startTime,
+                    endTime: endTime,
+                    hourlyWage: hourlyWage
+                )
+                didStartLiveActivityToday = true
+            }
+        } else if now >= endTime && didStartLiveActivityToday {
+            LiveActivityManager.shared.end(
+                currentEarned: currentEarned,
+                progress: progress,
+                startTime: startTime,
+                endTime: endTime,
+                hourlyWage: hourlyWage
+            )
+            didStartLiveActivityToday = false
+        }
+    }
     
+     func resetDailyLiveActivityFlagIfNeeded() {
+        let now = Date()
+        let calendar = Calendar.current
+
+        if let lastReset = lastFlagResetDate {
+            if !calendar.isDate(now, inSameDayAs: lastReset) {
+                didStartLiveActivityToday = false
+                lastFlagResetDate = now
+                print("🔄 Reset daily Live Activity flag")
+            }
+        } else {
+            // First-time setup
+            didStartLiveActivityToday = false
+            lastFlagResetDate = now
+            print("🆕 Initialized Live Activity reset tracking")
+        }
+    }
+
+
+
+//        // Live Actitivity handling
+//    func startLiveActivity() {
+//            guard activity == nil else { return } // Prevent duplicate
+//
+//      
+//
+//            do {
+//                let attributes = SalaryCounterWidgetAttributes()
+//                let contentState = SalaryCounterWidgetAttributes.ContentState(currentEarned: currentEarned, progress: progress, startTime: startTime, endTime: endTime)
+//                let content = ActivityContent(state: contentState, staleDate: nil)
+//                activity = try Activity<SalaryCounterWidgetAttributes>.request(
+//                    attributes: attributes,
+//                    content: content,
+//                    pushType: nil
+//                )
+//                print("✅ Live Activity started")
+//            } catch {
+//                print("❌ Failed to start Live Activity: \(error)")
+//            }
+//        }
+//    
+//    func updateLiveActivity() {
+//           Task {
+//               if let activity = Activity<SalaryCounterWidgetAttributes>.activities.first {
+//                   let contentState = SalaryCounterWidgetAttributes.ContentState(currentEarned: currentEarned, progress: progress, startTime: startTime, endTime: endTime)
+//                   let content = ActivityContent(state: contentState, staleDate: nil)
+//                   await activity.update(content)
+//                   //print("🔄 Live Activity updated")
+//               } else {
+//                  // print("⚠️ No Live Activity found to update")
+//               }
+//           }
+//       }
+//
+//    func endLiveActivity() {
+//        Task {
+//            if let activity = activity {
+//                let contentState = SalaryCounterWidgetAttributes.ContentState(currentEarned: currentEarned, progress: progress, startTime: startTime, endTime: endTime)
+//                let content = ActivityContent(state: contentState, staleDate: nil)
+//                await activity.end(content, dismissalPolicy: .immediate)
+//                self.activity = nil
+//                print("🛑 Live Activity ended")
+//            }
+//        }
+//    }
+        //**** Functions for calculation ****//
     private  func calculateWorkDaysPerWeek(selectedWorkdays: Set<DayOfWeek>) -> Double {
          workDaysPerWeek = Double(selectedWorkdays.count)
         return workDaysPerWeek
@@ -197,6 +349,7 @@ class EarningModel: ObservableObject {
         self.startTime = startTime
         self.endTime = endTime
         updateEarnings()
+        LiveActivityManager.shared.update(currentEarned: currentEarned, progress: progress, startTime: startTime, endTime: endTime, hourlyWage: hourlyWage) // 🔴 Add this to refresh the live activity
     }
     
     

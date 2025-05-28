@@ -3,6 +3,8 @@ import SwiftUI
 struct ProgressBar2: View {
     var width: CGFloat
     var progress: CGFloat // Value between 0 and 1
+   
+    
     
     var body: some View {
         ZStack(alignment: .leading) {

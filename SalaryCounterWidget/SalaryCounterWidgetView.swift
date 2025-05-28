@@ -7,6 +7,7 @@
 
 import SwiftUI
 import WidgetKit
+//import SwingAnimation
 
 struct SalaryCounterWidgetView: View,Identifiable {
     
@@ -57,6 +58,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                     Text("You have earned")
                         .font(.subheadline)
                         .foregroundColor(.white.opacity(0.8))
+//                        .swingAnimation(duration: 4, direction: .horizontal, distance: 280)
                        
                     earnedTextView(font: .system(size: 36))
                     progressRing()
@@ -778,14 +780,6 @@ struct SalaryCounterWidgetView: View,Identifiable {
 
     
     // MARK: - Functions
-    private func convertHourToString(time: Date)-> String{
-        let time = time
-        let formatter = DateFormatter()
-        formatter.dateFormat = "h a" // 'h' for hour in 12-hour format, 'a' for AM/PM
-        let hourString = formatter.string(from: time)
-        
-        return hourString
-    }
    
  
     

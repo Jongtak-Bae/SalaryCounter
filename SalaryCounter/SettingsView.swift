@@ -51,6 +51,8 @@ struct SettingsView: View {
                            
                         }
                     }
+                    
+                    
                     // Helps
                     Section(header: Text("Helps")){
                         NavigationLink{

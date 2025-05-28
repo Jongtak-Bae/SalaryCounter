@@ -46,6 +46,9 @@
     "\\o/" : {
 
     },
+    "%.2f" : {
+
+    },
     "%@" : {
 
     },
@@ -68,6 +71,9 @@
 
     },
     "😴" : {
+
+    },
+    "$%.2f" : {
 
     },
     "Access to all features" : {
@@ -120,9 +126,6 @@
           }
         }
       }
-    },
-    "Bottom" : {
-
     },
     "Choose" : {
       "extractionState" : "manual",
@@ -347,9 +350,6 @@
     "guide2-5" : {
 
     },
-    "Hello" : {
-
-    },
     "Helps" : {
       "localizations" : {
         "zh-Hans" : {
@@ -395,12 +395,6 @@
     "Instagram" : {
 
     },
-    "L" : {
-
-    },
-    "Leading" : {
-
-    },
     "Loading product info..." : {
       "localizations" : {
         "zh-Hans" : {
@@ -440,9 +434,6 @@
           }
         }
       }
-    },
-    "Min" : {
-
     },
     "Mon" : {
       "extractionState" : "manual",
@@ -820,9 +811,6 @@
         }
       }
     },
-    "T" : {
-
-    },
     "Tap and hold to edit" : {
       "localizations" : {
         "zh-Hans" : {
@@ -943,9 +931,6 @@
           }
         }
       }
-    },
-    "Trailing" : {
-
     },
     "Tue" : {
       "extractionState" : "manual",

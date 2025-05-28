@@ -1,5 +1,5 @@
 {
-  "originHash" : "c63c63846d9c539229e96de38d6af51417e28c0ee9a0bc48bd0f0f19d923c329",
+  "originHash" : "1380b6cef293c3e41a6e4762575adb70d5b7b3d35c24813c644f7bfb756f0540",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -17,6 +17,15 @@
       "state" : {
         "revision" : "61b85103a1aeed8218f17c794687781505fbbef5",
         "version" : "11.2.0"
+      }
+    },
+    {
+      "identity" : "clockhandrotationkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/octree/ClockHandRotationKit",
+      "state" : {
+        "revision" : "a0bfb020f58f5065b7a4dc53ff10be1c6bb187db",
+        "version" : "1.0.1"
       }
     },
     {
@@ -116,6 +125,15 @@
       "state" : {
         "revision" : "ebc7251dd5b37f627c93698e4374084d98409633",
         "version" : "1.28.2"
+      }
+    },
+    {
+      "identity" : "swinganimation",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/TopWidgets/SwingAnimation.git",
+      "state" : {
+        "revision" : "feb1fced29715d59f6aeb8bdbf5159b479fd24de",
+        "version" : "1.0.0"
       }
     }
   ],

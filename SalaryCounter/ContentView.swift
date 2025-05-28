@@ -1,6 +1,7 @@
 import SwiftUI
 import WidgetKit
 import StoreKit
+
 struct ContentView: View {
     // Store a flag that triggers if the welcome screen should show in `UserDefaults`.
     @AppStorage("showWelcome") var showWelcome: Bool = true
@@ -67,9 +68,14 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                Spacer()
+//                Button{
+//                    LiveActivityManager.shared.start(currentEarned: earningModel.currentEarned, progress: earningModel.progress, startTime: startTime, endTime: endTime, hourlyWage: earningModel.hourlyWage)
+//                }label: {
+//                    Text("start Live Activity")
+//                }
+
                 widgetListView
-            Text("\(selectedWidgetViewList)")
+               
                 Spacer()
             }
             
@@ -84,7 +90,9 @@ struct HomeView: View {
             .onReceive(timer) { _ in earningModel.updateEarnings() }
             .onAppear {
                 
-               
+                earningModel.resetDailyLiveActivityFlagIfNeeded()
+                earningModel.evaluateLiveActivityState()
+
                 initializeOnAppear()
                 
             }
