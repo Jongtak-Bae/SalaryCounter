@@ -9,11 +9,11 @@ class EarningModel: ObservableObject {
     @Published var isOff: Bool = false
     @Published var showCongratulations: Bool = false
     // Original data from user
-    private var wage: Double = 4000 
-    private var selectedSalaryType: SalaryType = .monthly
-    private var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
-    private var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
-    private var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600)
+    @Published var wage: Double = 4000
+    @Published var selectedSalaryType: SalaryType = .monthly
+    @Published var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
+    @Published var startTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(9 * 3600)
+    @Published var endTime: Date = Calendar.current.startOfDay(for: Date()).addingTimeInterval(17 * 3600)
      
     // Temporal Data for calculation
     private var workDaysPerWeek: Double = 0.0

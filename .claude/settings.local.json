@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__figma-mcp__get_screenshot",
+      "Bash(xcodebuild:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

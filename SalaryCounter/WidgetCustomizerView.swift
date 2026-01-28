@@ -205,8 +205,18 @@ struct ColorSwatchPicker: View {
             }
         }
     }
-    
+
 
 }
 
+// MARK: - Preview
+#Preview {
+    let allStyles = WidgetStyle.sampleStyles
+    let viewModel = WidgetCustomizerViewModel(allStyles: allStyles, defaultStyleID: "style1")
 
+    return WidgetCustomizerView(
+        viewModel: viewModel,
+        allStyles: allStyles,
+        currentCenterID: .constant("style1")
+    )
+}

@@ -78,23 +78,49 @@ struct StaticProvider: TimelineProvider {
     private func generateTimeline(context: Context) -> Timeline<SalaryCounterWidgetEntry> {
         let currentDate = Date()
         var entries: [SalaryCounterWidgetEntry] = []
-        
+
+        // Get shared data from UserDefaults
+        let defaults = UserDefaults(suiteName: "group.salarycounter")
+        let startTime = defaults?.object(forKey: "startTime") as? Date ?? Date()
+        let endTime = defaults?.object(forKey: "endTime") as? Date ?? Date()
+        let hourlyWage: Double = defaults?.object(forKey: "hourlyWage") as? Double ?? 0.0
+        let isPremium = defaults?.bool(forKey: "hasPremiumAccess") ?? false
+        var selectedWorkdays: Set<DayOfWeek> = [.monday, .tuesday, .wednesday, .thursday, .friday]
+        if let savedWorkdays = defaults?.array(forKey: "selectedWorkdays") as? [String] {
+            selectedWorkdays = Set(savedWorkdays.compactMap { DayOfWeek(rawValue: $0) })
+        }
+
         // Create 60 entries, one for each minute
         for minuteOffset in 0..<60 {
             let entryDate = Calendar.current.date(byAdding: .minute, value: minuteOffset, to: currentDate)!
-            let entry = generateEntry(context: context)
+
+            // Calculate values for THIS specific entry time
+            let earnings = EarningsCalculator.calculateCurrentEarned(
+                startTime: startTime,
+                endTime: endTime,
+                hourlyWage: hourlyWage,
+                currentTime: entryDate
+            )
+            let progress = ProgressCalculator.calculateProgress(
+                startTime: startTime,
+                endTime: endTime,
+                currentTime: entryDate
+            )
+            let isOff = !isTodayAWorkday(selectedWorkdays: selectedWorkdays)
+
             entries.append(SalaryCounterWidgetEntry(
-                date: entryDate, isPremium: entry.isPremium,
-                isOff: entry.isOff,
-                startTime: entry.startTime,
-                endTime: entry.endTime,
-                currentEarned: entry.currentEarned,
-                progress: entry.progress,
-                showCongratulations: entry.showCongratulations,
-                widgetFace: entry.widgetFace
+                date: entryDate,
+                isPremium: isPremium,
+                isOff: isOff,
+                startTime: startTime,
+                endTime: endTime,
+                currentEarned: earnings.earned,
+                progress: progress,
+                showCongratulations: earnings.showCongratulations,
+                widgetFace: WidgetFace(id: "")
             ))
         }
-        
+
         return Timeline(entries: entries, policy: .after(Calendar.current.date(byAdding: .minute, value: 1, to: currentDate)!))
     }
     

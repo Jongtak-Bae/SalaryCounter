@@ -153,5 +153,22 @@ struct WidgetPreviewView: View {
 //    private var localCurrencySymbol: String? {
 //        getLocalCurrencySymbol()
 //    }
-    
+
+}
+
+// MARK: - Preview
+#Preview {
+    let sampleStyle = WidgetStyle(
+        _id: "style1",
+        name: "Classic",
+        supportsBackground: true,
+        supportsFont: true,
+        supportsProgressShape: true
+    )
+    let allStyles = WidgetStyle.sampleStyles
+    let viewModel = WidgetCustomizerViewModel(allStyles: allStyles, defaultStyleID: "style1")
+
+    return WidgetPreviewView(style: sampleStyle, viewModel: viewModel)
+        .previewLayout(.sizeThatFits)
+        .padding()
 }

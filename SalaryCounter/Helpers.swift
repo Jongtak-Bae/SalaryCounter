@@ -75,21 +75,22 @@ extension SalaryType {
 
 //a shared function that compares now and given startTime & endTime to calculate progress between 0 to 1
 struct ProgressCalculator {
-    static  func calculateProgress(startTime: Date, endTime: Date) -> Double {
+    static  func calculateProgress(startTime: Date, endTime: Date, currentTime: Date? = nil) -> Double {
         var progress: Double
+        let now = currentTime ?? Date()
         let totalTime = endTime.timeIntervalSince(startTime)
-        let currentTime = Date().timeIntervalSince(startTime)
+        let currentTimeElapsed = now.timeIntervalSince(startTime)
   
         //check if now is a new day, if so, reset earnings
         if isDifferentDate(from: startTime) {
             progress = 0
         }
-        if currentTime < 0 {
+        if currentTimeElapsed < 0 {
             progress = 0
-        } else if currentTime > totalTime {
+        } else if currentTimeElapsed > totalTime {
             progress = 1
         } else {
-            progress = CGFloat(currentTime / totalTime)
+            progress = CGFloat(currentTimeElapsed / totalTime)
             return progress
         }
         return progress
@@ -99,9 +100,9 @@ struct ProgressCalculator {
 
 // shared function to calcalate earnings
 struct EarningsCalculator {
-    static func calculateCurrentEarned(startTime: Date, endTime: Date, hourlyWage: Double) -> (earned: Double, showCongratulations: Bool) {
-        
-        let now = Date()
+    static func calculateCurrentEarned(startTime: Date, endTime: Date, hourlyWage: Double, currentTime: Date? = nil) -> (earned: Double, showCongratulations: Bool) {
+
+        let now = currentTime ?? Date()
         
         var earned = 0.0
         var showCongratulations = now > endTime

@@ -48,11 +48,9 @@ struct GalleryView: View {
             .alert(isPresented: $showAlert, content: {
                 Alert(title: Text("You already added in this widget"))
             })
-            .navigationTitle("")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                toolBarContent
-                }
+            .navigationTitle("Gallery")
+            .navigationBarTitleDisplayMode(.large)
+         
         }
         .sheet(isPresented: $showStorePayWall) {
             PaywallView(storeManager: storeManager, showStorePayWall: $showStorePayWall)
@@ -119,17 +117,7 @@ struct GalleryView: View {
         }
     }
     
-    private var toolBarContent: some ToolbarContent {
-        ToolbarItem(placement: .navigationBarLeading){
-                Button{
-                    presentationMode.wrappedValue.dismiss()
-                } label: {
-                    Image(systemName: "xmark")
-                        .foregroundColor(Color("Primary"))
-                }
-         
-            }
-    }
+  
     
  // MARK: - Functions
     private func updateSelectedWidgetListInUserDefaults() {
