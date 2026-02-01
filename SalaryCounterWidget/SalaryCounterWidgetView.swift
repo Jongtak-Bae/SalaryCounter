@@ -158,7 +158,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
 
         switch theme {
         case .theme1:  // Blue - slightly darker than background
-            return [Color(hex: 0xA8CDE8), Color(hex: 0x6B8FAD)]
+            return [Color(hex: 0xC2DBED), Color(hex: 0x516C7E)]
         case .theme2:  // Yellow - slightly darker than background
             return [Color(hex: 0xF5E8C0), Color(hex: 0xD4B668)]
         case .theme3:  // Pink - slightly darker than background
@@ -1138,8 +1138,8 @@ struct SalaryCounterWidgetView: View,Identifiable {
                     .fill(
                         LinearGradient(
                             colors: getDigiPetCircleGradient(),
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
+                            startPoint: .topTrailing,
+                            endPoint: .bottomLeading
                         )
                     )
                     .overlay(
@@ -1163,20 +1163,36 @@ struct SalaryCounterWidgetView: View,Identifiable {
                         // Dark circle background
                         Circle()
                             .fill(Color(hex: 0x201D1D))
-                            .frame(width: geometry.size.width * 0.75, height: geometry.size.width * 0.75)
+                            .frame(width: geometry.size.width * 0.72, height: geometry.size.width * 0.72)
                         
                         // Pattern overlay (alien characters)
                         Image("widget-face-digipet-pattern")
                             .resizable()
                             .aspectRatio(contentMode: .fit)
-                            .frame(width: geometry.size.width * 0.9, height: geometry.size.height * 0.9)
+                            .frame(width: geometry.size.width * 0.95, height: geometry.size.height * 0.95)
                         //LCD screen
                         RoundedRectangle(cornerRadius: 4)
                             .frame(width: geometry.size.width * 0.5, height: geometry.size .height * 0.5)
                             .foregroundStyle(Color(hex: 0xCFCFCF)
                                 .shadow(.inner(color: .black.opacity(0.25), radius: 0, x: 4, y: 4)))
-                           
-                            
+                            .overlay(
+                                // Diagonal mask covering half the screen
+                                RoundedRectangle(cornerRadius: 4)
+                                    .fill(
+                                        LinearGradient(
+                                            stops: [
+                                                .init(color: Color.black.opacity(0.15), location: 0.0),
+                                                .init(color: Color.black.opacity(0.15), location: 0.48),
+                                                .init(color: Color.clear, location: 0.52),
+                                                .init(color: Color.clear, location: 1.0)
+                                            ],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        )
+                                    )
+                            )
+
+
                         //Content
                         VStack(spacing: 4) {
                             if !entry.isOff {
@@ -1191,12 +1207,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                             }
                         }
                         
-//                        // Pet head at bottom
-//                        Image("widget-face-digipet-pet")
-//                            .resizable()
-//                            .aspectRatio(contentMode: .fit)
-//                            .frame(width: geometry.size.width * 0.13, height: geometry.size.width * 0.13)
-//                            .padding(.bottom, 8)
+
                     }
 
               
