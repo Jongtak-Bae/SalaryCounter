@@ -1113,22 +1113,31 @@ struct SalaryCounterWidgetView: View,Identifiable {
                 // Background gradient
                 themeColors.backgroundView()
 
-                // Pattern overlay (alien characters)
-                Image("widget-face-digipet-pattern")
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: geometry.size.width, height: geometry.size.height)
+                Circle()
+                    .fill(Color.blue)
+                    .frame(width: geometry.size.width * 0.95, height: geometry.size.width * 0.95)
+               
 
-                // Center circle with pet and earning
-                VStack(spacing: 0) {
-                    Spacer()
-
+             
                     // Center display area
                     ZStack {
                         // Dark circle background
                         Circle()
-                            .fill(Color.black.opacity(0.6))
-                            .frame(width: geometry.size.width * 0.6, height: geometry.size.width * 0.6)
+                            .fill(Color(hex: 0x201D1D))
+                            .frame(width: geometry.size.width * 0.75, height: geometry.size.width * 0.75)
+                        
+                        // Pattern overlay (alien characters)
+                        Image("widget-face-digipet-pattern")
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .frame(width: geometry.size.width * 0.9, height: geometry.size.height * 0.9)
+                        
+                        RoundedRectangle(cornerRadius: 4)
+                            .frame(width: geometry.size.width * 0.5, height: geometry.size .height * 0.5)
+                            .foregroundStyle(Color(hex: 0xCFCFCF)
+                                .shadow(.inner(color: .black.opacity(0.25), radius: 0, x: 4, y: 4)))
+                           
+                            
 
                         VStack(spacing: 4) {
                             if !entry.isOff {
@@ -1141,17 +1150,19 @@ struct SalaryCounterWidgetView: View,Identifiable {
                                 digiPetOffDayView(themeColors: themeColors)
                             }
                         }
+                        
+//                        // Pet head at bottom
+//                        Image("widget-face-digipet-pet")
+//                            .resizable()
+//                            .aspectRatio(contentMode: .fit)
+//                            .frame(width: geometry.size.width * 0.13, height: geometry.size.width * 0.13)
+//                            .padding(.bottom, 8)
                     }
 
-                    Spacer()
+              
 
-                    // Pet head at bottom
-                    Image("widget-face-digipet-pet")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: geometry.size.width * 0.13, height: geometry.size.width * 0.13)
-                        .padding(.bottom, 8)
-                }
+                   
+                
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
         }
@@ -1165,7 +1176,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
             startTime: entry.startTime,
             endTime: entry.endTime,
             isOff: entry.isOff,
-            font: .custom("ark-pixel-10px-monospaced-zh_cn", size: 34, relativeTo: .largeTitle),
+            font: .custom("Ark Pixel 10px M zh_cn", size: 34, relativeTo: .largeTitle),
             fontWeight: .regular,
             foregroundColor: Color.white.opacity(0.9),
             currencySymbol: localCurrencySymbol ?? "$"
@@ -1184,10 +1195,10 @@ struct SalaryCounterWidgetView: View,Identifiable {
             // Total earned text
             HStack(spacing: 0) {
                 Text(localCurrencySymbol ?? "$")
-                    .font(.custom("ark-pixel-10px-monospaced-zh_cn", size: 16, relativeTo: .body))
+                    .font(.custom("Ark Pixel 10px M zh_cn", size: 16, relativeTo: .body))
                     .foregroundColor(Color.white.opacity(0.9))
                 Text(String(format: "%.2f", entry.currentEarned))
-                    .font(.custom("ark-pixel-10px-monospaced-zh_cn", size: 34, relativeTo: .largeTitle))
+                    .font(.custom("Ark Pixel 10px M zh_cn", size: 34, relativeTo: .largeTitle))
                     .foregroundColor(Color.white.opacity(0.9))
             }
         }
@@ -1196,7 +1207,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     @ViewBuilder
     private func digiPetOffDayView(themeColors: WidgetThemeColors) -> some View {
         Text("...")
-            .font(.custom("ark-pixel-10px-monospaced-zh_cn", size: 34, relativeTo: .largeTitle))
+            .font(.custom("Ark Pixel 10px M zh_cn", size: 34, relativeTo: .largeTitle))
             .foregroundColor(Color.white.opacity(0.9))
     }
 
@@ -1247,6 +1258,6 @@ struct SalaryCounterWidgetView: View,Identifiable {
 #Preview("Widget", as: .systemSmall) {
     SalaryCounterWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 522.78, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Game Life"), forceDefaultTheme: false)
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 522.78, progress: 0.5, showCongratulations: false, widgetFace: WidgetFace(id: "Digi Pet"), forceDefaultTheme: false)
    
 }

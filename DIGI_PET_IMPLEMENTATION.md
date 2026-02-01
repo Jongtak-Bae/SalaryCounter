@@ -19,10 +19,13 @@ Implemented a new "Digi Pet" widget face based on the Figma design with 4 theme 
 - Downloaded from: [GitHub - TakWolf/ark-pixel-font](https://github.com/TakWolf/ark-pixel-font)
 - Version: v2025.10.20
 - File: `ark-pixel-10px-monospaced-zh_cn.otf`
+- **Font Family Name**: `Ark Pixel 10px M zh_cn` (use this in code!)
 - Location: `SalaryCounter/Fonts/`
 - Registered in:
   - `MotivCount-Info.plist`
   - `SalaryCounterWidget/Info.plist`
+
+**Important**: The font file name is different from the font family name. Use `"Ark Pixel 10px M zh_cn"` in `.custom()` font declarations.
 
 ### 2. Assets ✅
 All assets already present in the project:
