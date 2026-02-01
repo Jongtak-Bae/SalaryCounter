@@ -116,7 +116,9 @@ struct SalaryCounterWidgetView: View,Identifiable {
                 gameLifeView()
             case "CLI":
                 cliView()
-        
+            case "Digi Pet":
+                digiPetView()
+
             default:
                 progressRingView()
             }
@@ -1101,7 +1103,104 @@ struct SalaryCounterWidgetView: View,Identifiable {
         
     }
 
-    
+    // MARK: - Digi Pet View
+    @ViewBuilder
+    private func digiPetView() -> some View {
+        let themeColors = getThemeColors()
+
+        GeometryReader { geometry in
+            ZStack {
+                // Background gradient
+                themeColors.backgroundView()
+
+                // Pattern overlay (alien characters)
+                Image("widget-face-digipet-pattern")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+
+                // Center circle with pet and earning
+                VStack(spacing: 0) {
+                    Spacer()
+
+                    // Center display area
+                    ZStack {
+                        // Dark circle background
+                        Circle()
+                            .fill(Color.black.opacity(0.6))
+                            .frame(width: geometry.size.width * 0.6, height: geometry.size.width * 0.6)
+
+                        VStack(spacing: 4) {
+                            if !entry.isOff {
+                                if entry.showCongratulations {
+                                    digiPetCongratulationsView(themeColors: themeColors)
+                                } else {
+                                    digiPetInProgressView(themeColors: themeColors)
+                                }
+                            } else {
+                                digiPetOffDayView(themeColors: themeColors)
+                            }
+                        }
+                    }
+
+                    Spacer()
+
+                    // Pet head at bottom
+                    Image("widget-face-digipet-pet")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: geometry.size.width * 0.13, height: geometry.size.width * 0.13)
+                        .padding(.bottom, 8)
+                }
+            }
+            .frame(width: geometry.size.width, height: geometry.size.height)
+        }
+    }
+
+    @ViewBuilder
+    private func digiPetInProgressView(themeColors: WidgetThemeColors) -> some View {
+        AnimatedCentsView(
+            dollarAmount: Int(entry.currentEarned),
+            baseCents: Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100),
+            startTime: entry.startTime,
+            endTime: entry.endTime,
+            isOff: entry.isOff,
+            font: .custom("ark-pixel-10px-monospaced-zh_cn", size: 34, relativeTo: .largeTitle),
+            fontWeight: .regular,
+            foregroundColor: Color.white.opacity(0.9),
+            currencySymbol: localCurrencySymbol ?? "$"
+        )
+    }
+
+    @ViewBuilder
+    private func digiPetCongratulationsView(themeColors: WidgetThemeColors) -> some View {
+        VStack(spacing: 2) {
+            // Heart icon
+            Image("widgt-face-digipet-pet-heart")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 16, height: 16)
+
+            // Total earned text
+            HStack(spacing: 0) {
+                Text(localCurrencySymbol ?? "$")
+                    .font(.custom("ark-pixel-10px-monospaced-zh_cn", size: 16, relativeTo: .body))
+                    .foregroundColor(Color.white.opacity(0.9))
+                Text(String(format: "%.2f", entry.currentEarned))
+                    .font(.custom("ark-pixel-10px-monospaced-zh_cn", size: 34, relativeTo: .largeTitle))
+                    .foregroundColor(Color.white.opacity(0.9))
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func digiPetOffDayView(themeColors: WidgetThemeColors) -> some View {
+        Text("...")
+            .font(.custom("ark-pixel-10px-monospaced-zh_cn", size: 34, relativeTo: .largeTitle))
+            .foregroundColor(Color.white.opacity(0.9))
+    }
+
+
     // MARK: - Functions
     private func convertHourToString(time: Date)-> String{
         let time = time

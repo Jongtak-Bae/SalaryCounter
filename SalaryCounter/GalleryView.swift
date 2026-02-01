@@ -23,33 +23,42 @@ struct GalleryView: View {
     @State private var showPreview: Bool = false
     @State private var selectedWidgetName: String = ""
     @State private var selectedWidgetIndex: Int = 0
-    //all widget view names
-    let widgetViewListGallery = [
-        "Progress Ring",
-        "Money Money",
-        "Progress Dot",
-        "Progress Bar",
-        "Gold Coin",
-        "Dollars",
-        "Vintage",
-        "Game Life",
-        "CLI"
+
+    // New release widgets
+    let newReleaseWidgets = ["Digi Pet", "CLI"]
+
+    // All widget view names (complete list)
+    let allWidgetsList = [
+        "Progress Ring",    // 0 - Free
+        "Money Money",      // 1 - Free
+        "Progress Dot",     // 2 - Free
+        "Progress Bar",     // 3 - Premium
+        "Gold Coin",        // 4 - Premium
+        "Dollars",          // 5 - Premium
+        "Vintage",          // 6 - Premium
+        "Game Life",        // 7 - Premium
+        "CLI",              // 8 - Premium
+        "Digi Pet"          // 9 - Premium (New Release)
     ]
-    
+
     private let adaptiveColumn = [GridItem(.adaptive(minimum: 158))]//define the width of the grid view
 // MARK: - Body view
     var body: some View {
         NavigationView{
             ScrollView(.vertical){
-                VStack(alignment: .leading) {
-                    widgetListView
+                VStack(alignment: .leading, spacing: 24) {
+                    // New Release Section
+                    newReleaseSection
+
+                    // All Widgets Section
+                    allWidgetsSection
                 }
                 .padding()
                 Spacer()
             }
             .navigationTitle("Gallery")
             .navigationBarTitleDisplayMode(.large)
-         
+
         }
         .sheet(isPresented: $showStorePayWall) {
             PaywallView(storeManager: storeManager, showStorePayWall: $showStorePayWall)
@@ -74,70 +83,100 @@ struct GalleryView: View {
         }
     }
   // MARK: - Views
-    private var widgetListView: some View {
-        LazyVGrid(columns: adaptiveColumn, spacing: 36){
-            
-            ForEach(Array(widgetViewListGallery.enumerated()), id: \.offset) { index, widgetViewName in
-                VStack {
-                    SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
-                        date: Date(),
-                        isPremium:hasPremiumAccess,
-                        isOff: false,
-                        startTime: startTime,
-                        endTime: endTime,
-                        currentEarned: earningModel.currentEarned,
-                        progress: earningModel.progress,
-                        showCongratulations: false,
-                        widgetFace: WidgetFace(id: widgetViewName))
-                    )
-                    .sensoryFeedback(.increase, trigger: selectedWidgetViewList)
-                    .frame(width: 158, height: 158)
-                    .background(
-                        LinearGradient(colors: WidgetBackground.defaultColorsForWidgetFace(widgetViewName), startPoint: .topLeading, endPoint: .bottomTrailing)
-                    )// use default bg no matter what user choose
-                    .cornerRadius(21)
-                    .onTapGesture {
-                        selectedWidgetName = widgetViewName
-                        selectedWidgetIndex = index
-                        showPreview = true
-                    }
-                    
-                    if hasPremiumAccess || index < 3{
-                        Text(NSLocalizedString(widgetViewName, comment: ""))
-                    } else {
-                        Text(Image(systemName: "lock.fill"))
-                            .foregroundColor(Color("Secondary"))
-                        +
-                        Text(NSLocalizedString(widgetViewName, comment: ""))
+    private var newReleaseSection: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("New Release")
+                .font(.title2)
+                .fontWeight(.bold)
+                .foregroundColor(Color("Primary"))
+
+            LazyVGrid(columns: adaptiveColumn, spacing: 36) {
+                ForEach(newReleaseWidgets, id: \.self) { widgetViewName in
+                    if let globalIndex = allWidgetsList.firstIndex(of: widgetViewName) {
+                        widgetItem(
+                            widgetViewName: widgetViewName,
+                            globalIndex: globalIndex,
+                            isPremiumRequired: !hasPremiumAccess && globalIndex >= 3
+                        )
                     }
                 }
             }
-            
-            VStack{
-                ZStack{
-                    
-                    Text("more coming \nsoon :)")
-                        .foregroundColor(Color("Secondary"))
-                        .frame(width: 158, height: 158)
-                        .padding()
-                        
-                    RoundedRectangle(cornerRadius: /*@START_MENU_TOKEN@*/25.0/*@END_MENU_TOKEN@*/)
-                        .stroke()
-                        .frame(width: 158, height: 158)
-                        .foregroundColor(Color("Secondary"))
-                }
-                
-                Text(" ")
-            }
-            
-            
-            
-            
         }
     }
-    
-  
-    
+
+    private var allWidgetsSection: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("All Widgets")
+                .font(.title2)
+                .fontWeight(.bold)
+                .foregroundColor(Color("Primary"))
+
+            LazyVGrid(columns: adaptiveColumn, spacing: 36) {
+                ForEach(Array(allWidgetsList.enumerated()), id: \.offset) { index, widgetViewName in
+                    widgetItem(
+                        widgetViewName: widgetViewName,
+                        globalIndex: index,
+                        isPremiumRequired: !hasPremiumAccess && index >= 3
+                    )
+                }
+
+                // "More coming soon" placeholder
+                VStack {
+                    ZStack {
+                        Text("more coming \nsoon :)")
+                            .foregroundColor(Color("Secondary"))
+                            .frame(width: 158, height: 158)
+                            .padding()
+
+                        RoundedRectangle(cornerRadius: 25.0)
+                            .stroke()
+                            .frame(width: 158, height: 158)
+                            .foregroundColor(Color("Secondary"))
+                    }
+
+                    Text(" ")
+                }
+            }
+        }
+    }
+
+    private func widgetItem(widgetViewName: String, globalIndex: Int, isPremiumRequired: Bool) -> some View {
+        VStack {
+            SalaryCounterWidgetView(entry: SalaryCounterWidgetEntry(
+                date: Date(),
+                isPremium: hasPremiumAccess,
+                isOff: false,
+                startTime: startTime,
+                endTime: endTime,
+                currentEarned: earningModel.currentEarned,
+                progress: earningModel.progress,
+                showCongratulations: false,
+                widgetFace: WidgetFace(id: widgetViewName),
+                forceDefaultTheme: true)
+            )
+            .sensoryFeedback(.increase, trigger: selectedWidgetViewList)
+            .frame(width: 158, height: 158)
+            .background(
+                WidgetTheme.theme1.colors(for: widgetViewName).backgroundView()
+            )
+            .cornerRadius(21)
+            .onTapGesture {
+                selectedWidgetName = widgetViewName
+                selectedWidgetIndex = globalIndex
+                showPreview = true
+            }
+
+            if isPremiumRequired {
+                Text(Image(systemName: "lock.fill"))
+                    .foregroundColor(Color("Secondary"))
+                +
+                Text(NSLocalizedString(widgetViewName, comment: ""))
+            } else {
+                Text(NSLocalizedString(widgetViewName, comment: ""))
+            }
+        }
+    }
+
  // MARK: - Functions
     private func updateSelectedWidgetListInUserDefaults() {
         
@@ -150,8 +189,9 @@ struct GalleryView: View {
         if !selectedWidgetViewList.contains(where: { $0 == widgetViewName }){ // check if user already added in the view
             selectedWidgetViewList.append(widgetViewName)
             updateSelectedWidgetListInUserDefaults()
-            WidgetCenter.shared.reloadAllTimelines()
         }
+        // Widget is added to collection but NOT set as current/active
+        // User must manually "Set as Current" from My Widget tab
     }
 }
 

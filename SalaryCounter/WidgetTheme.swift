@@ -1,0 +1,479 @@
+//
+//  WidgetTheme.swift
+//  SalaryCounter
+//
+//  Created for MotivCount theme system
+//
+
+import SwiftUI
+
+// MARK: - Gradient Type
+enum GradientType {
+    case linear(startPoint: UnitPoint, endPoint: UnitPoint)
+    case radial(center: UnitPoint, startRadius: CGFloat, endRadius: CGFloat)
+}
+
+// MARK: - Theme Model
+enum WidgetTheme: String, CaseIterable, Identifiable {
+    case theme1 = "Theme1"
+    case theme2 = "Theme2"
+    case theme3 = "Theme3"
+    case theme4 = "Theme4"
+
+    var id: String { rawValue }
+
+    var displayName: String { rawValue }
+
+    // Get default theme for a widget face
+    static func defaultTheme(for widgetFace: String) -> WidgetTheme {
+        switch widgetFace {
+        case "Progress Ring", "Money Money", "Progress Dot", "Progress Bar", "Dollars":
+            return .theme1
+        case "Game Life":
+            return .theme1
+        case "Gold Coin":
+            return .theme1
+        case "Vintage":
+            return .theme1
+        case "CLI":
+            return .theme1
+        case "Digi Pet":
+            return .theme1
+        default:
+            return .theme1
+        }
+    }
+
+    // Get available themes for a specific widget face
+    static func availableThemes(for widgetFace: String) -> [WidgetTheme] {
+        switch widgetFace {
+        case "Game Life", "Digi Pet":
+            return [.theme1, .theme2, .theme3, .theme4]
+        case "Progress Bar", "CLI":
+            return [.theme1, .theme2]  // Only 2 themes supported
+        case "Gold Coin", "Dollars":
+            return [.theme1]
+        default:
+            return [.theme1, .theme2, .theme3]
+        }
+    }
+
+    // Get theme colors for a specific widget face
+    func colors(for widgetFace: String) -> WidgetThemeColors {
+        switch widgetFace {
+        case "Progress Ring":
+            return progressRingColors()
+        case "Money Money":
+            return moneyMoneyColors()
+        case "Progress Dot":
+            return progressDotColors()
+        case "Progress Bar":
+            return progressBarColors()
+        case "Dollars":
+            return dollarsColors()
+        case "Game Life":
+            return gameLifeColors()
+        case "Gold Coin":
+            return goldCoinColors()
+        case "Vintage":
+            return vintageColors()
+        case "CLI":
+            return cliColors()
+        case "Digi Pet":
+            return digiPetColors()
+        default:
+            return WidgetThemeColors()
+        }
+    }
+
+    // MARK: - Progress Ring Theme Colors
+    private func progressRingColors() -> WidgetThemeColors {
+        switch self {
+        case .theme1:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0x22A32F), Color(hex: 0x268930)],  // green
+                gradientType: .linear(startPoint: .topLeading, endPoint: .bottomTrailing),
+                ringColor: Color(hex: 0xFCF438),   // Yellow
+                trackColor: Color.black.opacity(0.2),
+                textPrimary: Color.white, // White
+                textSecondary: Color.white.opacity(0.6)
+            )
+        case .theme2:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xE1F6E3), Color(hex: 0xB8D2BA)],  // light green
+                gradientType: .linear(startPoint: .topLeading, endPoint: .bottomTrailing),
+                ringColor: Color(hex: 0x0E8D1B),   // green
+                trackColor: Color(hex: 0x0E8D1B).opacity(0.2),
+                textPrimary: Color(hex: 0x1A1A1A),
+                textSecondary: Color(hex: 0x1A1A1A).opacity(0.6)
+            )
+        case .theme3:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0x2A2A2A), Color(hex: 0x000000)],  // Dark grey to black gradient
+                gradientType: .linear(startPoint: .topLeading, endPoint: .bottomTrailing),
+                ringColor: Color(hex: 0x22A32F),   // Green
+                trackColor: Color.white.opacity(0.2),
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.6)
+            )
+        case .theme4:
+            return WidgetThemeColors()  // Not used for this widget
+        }
+    }
+
+    // MARK: - Money Money Theme Colors
+    private func moneyMoneyColors() -> WidgetThemeColors {
+        switch self {
+        case .theme1:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0x8A56DE), Color(hex: 0x6F3FBE)],  // purple
+                gradientType: .linear(startPoint: .topLeading, endPoint: .bottomTrailing),
+                accentColor: Color(hex: 0xFFAA00), // Golden
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.6)
+            )
+        case .theme2:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xEBE5F6), Color(hex: 0xC8BADF)],  // Light purple
+                gradientType: .linear(startPoint: .topLeading, endPoint: .bottomTrailing),
+                accentColor: Color(hex: 0x5A5A5A), // Darker Grey
+                textPrimary: Color(hex: 0x7141C0),
+                textSecondary: Color(hex: 0x7141C0).opacity(0.6)
+            )
+        case .theme3:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0x2A2A2A), Color(hex: 0x000000)],  // Dark grey to black gradient
+                gradientType: .linear(startPoint: .topLeading, endPoint: .bottomTrailing),
+                accentColor: Color(hex: 0x1A1A1A), // Very Dark Grey
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.8)
+            )
+        case .theme4:
+            return WidgetThemeColors()  // Not used for this widget
+        }
+    }
+
+    // MARK: - Progress Dot Theme Colors
+    private func progressDotColors() -> WidgetThemeColors {
+        switch self {
+        case .theme1:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xE87645), Color(hex: 0xD85821)],  //orange
+                gradientType: .linear(startPoint: .topLeading, endPoint: .bottomTrailing),
+                dotColor: Color.white,
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.6)
+            )
+        case .theme2:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xFFE7DD), Color(hex: 0xF8CEBC)],
+                gradientType: .linear(startPoint: .topLeading, endPoint: .bottomTrailing),
+                dotColor: Color(hex: 0xE87645),
+                textPrimary: Color(hex: 0x1A1A1A),
+                textSecondary: Color(hex: 0x1A1A1A).opacity(0.6)
+            )
+        case .theme3:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0x2A2A2A), Color(hex: 0x000000)],
+                gradientType: .linear(startPoint: .topLeading, endPoint: .bottomTrailing),
+                dotColor: Color(hex: 0xE87645),
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.8)
+            )
+        case .theme4:
+            return WidgetThemeColors()  // Not used for this widget
+        }
+    }
+
+    // MARK: - Progress Bar Theme Colors (Only Theme1 and Theme2 supported)
+    private func progressBarColors() -> WidgetThemeColors {
+        switch self {
+        case .theme1:
+            return WidgetThemeColors(
+                background: Color(hex: 0x19191C),
+                progressColor: Color(hex: 0xC0F529),
+                progressGradient: [Color(hex: 0x708F18), Color(hex: 0xC0F529)], // Green gradient
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.6)
+            )
+        case .theme2:
+            return WidgetThemeColors(
+                background: Color(hex: 0xB1DF2F),
+                progressColor: Color(hex: 0x000000),
+                progressGradient: [Color(hex: 0x000000), Color(hex: 0x3E3E3E)], // Dark gradient
+                textPrimary: Color(hex: 0x030303),
+                textSecondary: Color(hex: 0x030303).opacity(0.6)
+            )
+        case .theme3, .theme4:
+            // Not supported - fallback to theme1
+            return WidgetThemeColors(
+                background: Color(hex: 0x19191C),
+                progressColor: Color(hex: 0xC0F529),
+                progressGradient: [Color(hex: 0xC0F529), Color(hex: 0x708F18)], // Green gradient
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.6)
+            )
+        }
+    }
+
+    // MARK: - Dollars Theme Colors
+    private func dollarsColors() -> WidgetThemeColors {
+        switch self {
+        case .theme1:
+            return WidgetThemeColors(
+                background: Color(hex: 0xF7F7DFF),
+                accentColor: Color(hex: 0xFFAA00),
+                textPrimary: Color(hex: 0xFFFFFF),
+                textSecondary: Color.white.opacity(0.6)
+            )
+        case .theme2:
+            return WidgetThemeColors(
+             
+            )
+        case .theme3:
+            return WidgetThemeColors(
+              
+            )
+        case .theme4:
+            return WidgetThemeColors()  // Not used for this widget
+        }
+    }
+
+    // MARK: - Game Life Theme Colors
+    private func gameLifeColors() -> WidgetThemeColors {
+        switch self {
+        case .theme1:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xD7D7D7), Color(hex: 0xBCBCBC)], //grey
+                accentGradient: [Color(hex: 0x8B839D), Color(hex: 0x686277)],// purple
+                imageSuffix: nil
+            )
+        case .theme2:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xEBBF37), Color(hex: 0xD8AF33)], //yellow
+                accentGradient: [Color(hex: 0x3E3E3E), Color(hex: 0x383838)], // dark grey
+                imageSuffix: "-black" // Use -black suffix images
+            )
+        case .theme3:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xEB3737), Color(hex: 0xAD2C2C)], //red
+                accentGradient: [Color(hex: 0x3E3E3E), Color(hex: 0x383838)], // dark grey
+                imageSuffix: "-black" // Use -black suffix images
+            )
+            
+        case .theme4:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0x377FEB), Color(hex: 0x275DB5)], //blue
+                accentGradient: [Color(hex: 0x3E3E3E), Color(hex: 0x383838)], // dark grey
+                imageSuffix: "-black" // Use -black suffix images
+            )
+        }
+    }
+
+    // MARK: - Gold Coin Theme Colors
+    private func goldCoinColors() -> WidgetThemeColors {
+        switch self {
+        case .theme1:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xC300B6), Color(hex: 0xE44AD9), Color(hex: 0xFFFFFF)],
+                gradientType: .radial(center: UnitPoint(x: 0.7, y: 0.1), startRadius: 5, endRadius: 150),
+                textPrimary: .white,
+                textSecondary: .white.opacity(0.8)
+            )
+        case .theme2:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xFFD700), Color(hex: 0xFFA500), Color(hex: 0xFFFFFF)],
+                gradientType: .radial(center: UnitPoint(x: 0.7, y: 0.1), startRadius: 5, endRadius: 150),
+                textPrimary: .white,
+                textSecondary: .white.opacity(0.8)
+            )
+        case .theme3:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0x1E90FF), Color(hex: 0x87CEEB), Color(hex: 0xFFFFFF)],
+                gradientType: .radial(center: UnitPoint(x: 0.7, y: 0.1), startRadius: 5, endRadius: 150),
+                textPrimary: .white,
+                textSecondary: .white.opacity(0.8)
+            )
+        case .theme4:
+            return WidgetThemeColors()  // Not used
+        }
+    }
+
+    // MARK: - Vintage Theme Colors
+    private func vintageColors() -> WidgetThemeColors {
+        switch self {
+        case .theme1:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xD8D1B5), Color(hex: 0xB2AE8E)],
+                gradientType: .linear(startPoint: .top, endPoint: .bottom),
+                textPrimary: Color.black.opacity(0.6),
+                textSecondary: Color.black.opacity(0.6)
+            )
+        case .theme2:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xC8B8A0), Color(hex: 0xA89878)],
+                gradientType: .linear(startPoint: .top, endPoint: .bottom),
+                textPrimary: Color.black.opacity(0.6),
+                textSecondary: Color.black.opacity(0.6)
+            )
+        case .theme3:
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xE8D8C5), Color(hex: 0xC8B8A5)],
+                gradientType: .linear(startPoint: .top, endPoint: .bottom),
+                textPrimary: Color.black.opacity(0.6),
+                textSecondary: Color.black.opacity(0.6)
+            )
+        case .theme4:
+            return WidgetThemeColors()  // Not used
+        }
+    }
+
+    // MARK: - CLI Theme Colors
+    private func cliColors() -> WidgetThemeColors {
+        switch self {
+        case .theme1:
+            return WidgetThemeColors(
+                background: Color(hex: 0x1B1B1D),
+                textPrimary: Color(hex: 0x40B24A),  // Green terminal text
+                textSecondary: Color(hex: 0xFFCB67)  // Yellow terminal text
+            )
+        case .theme2:
+            return WidgetThemeColors(
+                background: Color(hex: 0xFFDD9A),
+                textPrimary: Color(hex: 0x967025),
+                textSecondary: Color(hex: 0x49433F)
+            )
+        case .theme3:
+            return WidgetThemeColors()// Not used
+        case .theme4:
+            return WidgetThemeColors()  // Not used
+        }
+    }
+
+    // MARK: - Digi Pet Theme Colors
+    private func digiPetColors() -> WidgetThemeColors {
+        switch self {
+        case .theme1:  // Blue
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xBEDDF4), Color(hex: 0x799FBC)],  // Light blue to darker blue
+                gradientType: .linear(startPoint: .top, endPoint: .bottom),
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.6)
+            )
+        case .theme2:  // Yellow
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xFFF4D4), Color(hex: 0xE8C87C)],  // Light yellow to golden yellow
+                gradientType: .linear(startPoint: .top, endPoint: .bottom),
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.6)
+            )
+        case .theme3:  // Pink
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xFFD9E8), Color(hex: 0xE89BB8)],  // Light pink to darker pink
+                gradientType: .linear(startPoint: .top, endPoint: .bottom),
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.6)
+            )
+        case .theme4:  // Green
+            return WidgetThemeColors(
+                background: .clear,
+                backgroundGradient: [Color(hex: 0xD4F4DD), Color(hex: 0x8BC99F)],  // Light green to darker green
+                gradientType: .linear(startPoint: .top, endPoint: .bottom),
+                textPrimary: Color.white,
+                textSecondary: Color.white.opacity(0.6)
+            )
+        }
+    }
+}
+
+// MARK: - Theme Colors Container
+struct WidgetThemeColors {
+    var background: Color = .clear
+    var backgroundGradient: [Color]? = nil  // If set, use gradient instead of solid color
+    var gradientType: GradientType = .linear(startPoint: .topLeading, endPoint: .bottomTrailing)
+    var accentGradient: [Color]? = nil 
+    var lcdScreen: Color? = nil        // For Game Life LCD screen
+    var ringColor: Color? = nil        // For Progress Ring
+    var trackColor: Color? = nil        // For Progress Ring
+    var dotColor: Color? = nil         // For Progress Dot
+    var progressColor: Color? = nil    // For Progress Bar (solid color fallback)
+    var progressGradient: [Color]? = nil // For Progress Bar gradient
+    var accentColor: Color? = nil      // For Money Money, Dollars
+    var textPrimary: Color = .white
+    var textSecondary: Color = .white.opacity(0.8)
+
+    // Image asset names
+    var imageSuffix: String? = nil     // Suffix to append to image names (e.g., "-grey", "-black")
+}
+
+// MARK: - Helper Extensions
+extension WidgetThemeColors {
+    /// Returns the preview color for theme selection circles
+    var previewColor: Color {
+        if background != .clear {
+            return background
+        } else if let firstGradientColor = backgroundGradient?.first {
+            return firstGradientColor
+        } else {
+            return .gray // Fallback
+        }
+    }
+
+    /// Returns the themed image name by appending suffix
+    /// Example: getImageName("widget-face-game-plus") -> "widget-face-game-plus-grey"
+    func getImageName(_ baseName: String) -> String {
+        if let suffix = imageSuffix {
+            return "\(baseName)\(suffix)"
+        }
+        return baseName
+    }
+
+    /// Renders the background view based on whether gradient or solid color is used
+    @ViewBuilder
+    func backgroundView() -> some View {
+        if let gradientColors = backgroundGradient, !gradientColors.isEmpty {
+            switch gradientType {
+            case .linear(let start, let end):
+                LinearGradient(
+                    colors: gradientColors,
+                    startPoint: start,
+                    endPoint: end
+                )
+            case .radial(let center, let startRadius, let endRadius):
+                RadialGradient(
+                    gradient: Gradient(colors: gradientColors),
+                    center: center,
+                    startRadius: startRadius,
+                    endRadius: endRadius
+                )
+            }
+        } else if background != .clear {
+            background
+        } else {
+            // Fallback color if both gradient and background are empty/clear
+            Color.red
+        }
+    }
+}
