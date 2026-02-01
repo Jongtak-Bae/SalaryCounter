@@ -148,6 +148,26 @@ struct SalaryCounterWidgetView: View,Identifiable {
         return defaultTheme.colors(for: widgetName)
     }
 
+    /// Get gradient colors for Digi Pet outer circle based on theme
+    private func getDigiPetCircleGradient() -> [Color] {
+        let widgetName = entry.widgetFace.id
+
+        // Determine which theme is active
+        let themeRawValue = UserDefaults(suiteName: "group.salarycounter")?.string(forKey: "widgetTheme_\(widgetName)")
+        let theme = WidgetTheme(rawValue: themeRawValue ?? "") ?? WidgetTheme.defaultTheme(for: widgetName)
+
+        switch theme {
+        case .theme1:  // Blue - slightly darker than background
+            return [Color(hex: 0xA8CDE8), Color(hex: 0x6B8FAD)]
+        case .theme2:  // Yellow - slightly darker than background
+            return [Color(hex: 0xF5E8C0), Color(hex: 0xD4B668)]
+        case .theme3:  // Pink - slightly darker than background
+            return [Color(hex: 0xF0C5D8), Color(hex: 0xD587A4)]
+        case .theme4:  // Green - slightly darker than background
+            return [Color(hex: 0xC0E8CC), Color(hex: 0x77B58B)]
+        }
+    }
+
     // MARK: - Progress Ring View
     @ViewBuilder
     private func progressRingView() -> some View {
@@ -1113,9 +1133,28 @@ struct SalaryCounterWidgetView: View,Identifiable {
                 // Background gradient
                 themeColors.backgroundView()
 
+                // Outer circle with gradient and outline
                 Circle()
-                    .fill(Color.blue)
+                    .fill(
+                        LinearGradient(
+                            colors: getDigiPetCircleGradient(),
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .overlay(
+                        Circle()
+                            .stroke(
+                                LinearGradient(
+                                    colors: [Color.black.opacity(0.12), Color.black.opacity(0.5)],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                ),
+                                lineWidth: 0.5
+                            )
+                    )
                     .frame(width: geometry.size.width * 0.95, height: geometry.size.width * 0.95)
+                
                
 
              
@@ -1145,6 +1184,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                                     digiPetCongratulationsView(themeColors: themeColors)
                                 } else {
                                     digiPetInProgressView(themeColors: themeColors)
+                                        .frame(width: geometry.size.width * 0.5, height: geometry.size .height * 0.5)
                                 }
                             } else {
                                 digiPetOffDayView(themeColors: themeColors)
@@ -1178,13 +1218,13 @@ struct SalaryCounterWidgetView: View,Identifiable {
                     .foregroundColor(Color.black.opacity(0.6))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .padding(.leading, lcdGeometry.size.width * 0.08)
-                    .padding(.top, lcdGeometry.size.height * 0.1)
+                    .padding(.top, lcdGeometry.size.height * 0.08)
 
                 // Pet hand - top right
                 Image("widget-face-digipet-pet")
                     .resizable()
                     .aspectRatio(contentMode: .fit)
-                    .frame(width: lcdGeometry.size.width * 0.15, height: lcdGeometry.size.width * 0.13)
+                    .frame(width: lcdGeometry.size.width * 0.2, height: lcdGeometry.size.width * 0.2)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                     .padding(.trailing, lcdGeometry.size.width * 0.08)
                     .padding(.top, lcdGeometry.size.height * 0.08)
@@ -1200,8 +1240,8 @@ struct SalaryCounterWidgetView: View,Identifiable {
                     .font(.custom("Ark Pixel 10px M zh_cn", size: 20, relativeTo: .title3))
                     .foregroundColor(Color.black.opacity(0.6))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-                    .padding(.trailing, lcdGeometry.size.width * 0.1)
-                    .padding(.bottom, lcdGeometry.size.height * 0.12)
+                    .padding(.trailing, lcdGeometry.size.width * 0.05)
+                    .padding(.bottom, lcdGeometry.size.height * 0.05)
             }
         }
     }
