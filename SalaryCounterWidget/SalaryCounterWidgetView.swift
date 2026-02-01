@@ -1131,14 +1131,14 @@ struct SalaryCounterWidgetView: View,Identifiable {
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                             .frame(width: geometry.size.width * 0.9, height: geometry.size.height * 0.9)
-                        
+                        //LCD screen
                         RoundedRectangle(cornerRadius: 4)
                             .frame(width: geometry.size.width * 0.5, height: geometry.size .height * 0.5)
                             .foregroundStyle(Color(hex: 0xCFCFCF)
                                 .shadow(.inner(color: .black.opacity(0.25), radius: 0, x: 4, y: 4)))
                            
                             
-
+                        //Content
                         VStack(spacing: 4) {
                             if !entry.isOff {
                                 if entry.showCongratulations {
@@ -1170,45 +1170,87 @@ struct SalaryCounterWidgetView: View,Identifiable {
 
     @ViewBuilder
     private func digiPetInProgressView(themeColors: WidgetThemeColors) -> some View {
-        AnimatedCentsView(
-            dollarAmount: Int(entry.currentEarned),
-            baseCents: Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100),
-            startTime: entry.startTime,
-            endTime: entry.endTime,
-            isOff: entry.isOff,
-            font: .custom("Ark Pixel 10px M zh_cn", size: 34, relativeTo: .largeTitle),
-            fontWeight: .regular,
-            foregroundColor: Color.white.opacity(0.9),
-            currencySymbol: localCurrencySymbol ?? "$"
-        )
+        GeometryReader { lcdGeometry in
+            ZStack {
+                // Currency symbol - top left
+                Text(localCurrencySymbol ?? "$")
+                    .font(.custom("Ark Pixel 10px M zh_cn", size: 16, relativeTo: .body))
+                    .foregroundColor(Color.black.opacity(0.6))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .padding(.leading, lcdGeometry.size.width * 0.08)
+                    .padding(.top, lcdGeometry.size.height * 0.1)
+
+                // Pet hand - top right
+                Image("widget-face-digipet-pet")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: lcdGeometry.size.width * 0.15, height: lcdGeometry.size.width * 0.13)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    .padding(.trailing, lcdGeometry.size.width * 0.08)
+                    .padding(.top, lcdGeometry.size.height * 0.08)
+
+                // Amount - center
+                Text("\(Int(entry.currentEarned))")
+                    .font(.custom("Ark Pixel 10px M zh_cn", size: 34, relativeTo: .largeTitle))
+                    .foregroundColor(Color.black.opacity(0.6))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+
+                // Cents - bottom right
+                Text(String(format: ".%02d", Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100)))
+                    .font(.custom("Ark Pixel 10px M zh_cn", size: 20, relativeTo: .title3))
+                    .foregroundColor(Color.black.opacity(0.6))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                    .padding(.trailing, lcdGeometry.size.width * 0.1)
+                    .padding(.bottom, lcdGeometry.size.height * 0.12)
+            }
+        }
     }
 
     @ViewBuilder
     private func digiPetCongratulationsView(themeColors: WidgetThemeColors) -> some View {
-        VStack(spacing: 2) {
-            // Heart icon
-            Image("widgt-face-digipet-pet-heart")
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: 16, height: 16)
-
-            // Total earned text
-            HStack(spacing: 0) {
+        GeometryReader { lcdGeometry in
+            ZStack {
+                // Currency symbol - top left
                 Text(localCurrencySymbol ?? "$")
                     .font(.custom("Ark Pixel 10px M zh_cn", size: 16, relativeTo: .body))
-                    .foregroundColor(Color.white.opacity(0.9))
-                Text(String(format: "%.2f", entry.currentEarned))
+                    .foregroundColor(Color.black.opacity(0.6))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .padding(.leading, lcdGeometry.size.width * 0.08)
+                    .padding(.top, lcdGeometry.size.height * 0.1)
+
+                // Heart icon - top right
+                Image("widgt-face-digipet-pet-heart")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: lcdGeometry.size.width * 0.12, height: lcdGeometry.size.width * 0.12)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    .padding(.trailing, lcdGeometry.size.width * 0.08)
+                    .padding(.top, lcdGeometry.size.height * 0.08)
+
+                // Total amount - center
+                Text(String(format: "%.0f", entry.currentEarned))
                     .font(.custom("Ark Pixel 10px M zh_cn", size: 34, relativeTo: .largeTitle))
-                    .foregroundColor(Color.white.opacity(0.9))
+                    .foregroundColor(Color.black.opacity(0.6))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+
+                // Cents - bottom right
+                Text(String(format: ".%02d", Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100)))
+                    .font(.custom("Ark Pixel 10px M zh_cn", size: 20, relativeTo: .title3))
+                    .foregroundColor(Color.black.opacity(0.6))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                    .padding(.trailing, lcdGeometry.size.width * 0.1)
+                    .padding(.bottom, lcdGeometry.size.height * 0.12)
             }
         }
     }
 
     @ViewBuilder
     private func digiPetOffDayView(themeColors: WidgetThemeColors) -> some View {
+        // Just show ellipsis in center for off day
         Text("...")
             .font(.custom("Ark Pixel 10px M zh_cn", size: 34, relativeTo: .largeTitle))
-            .foregroundColor(Color.white.opacity(0.9))
+            .foregroundColor(Color.black.opacity(0.6))
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
     }
 
 
