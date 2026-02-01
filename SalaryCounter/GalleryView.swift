@@ -19,8 +19,10 @@ struct GalleryView: View {
    @Binding var startTime: Date
     @Binding var endTime: Date
     
-    @State var showAlert = false
-    @State private var showStorePayWall: Bool  = false
+    @State private var showStorePayWall: Bool = false
+    @State private var showPreview: Bool = false
+    @State private var selectedWidgetName: String = ""
+    @State private var selectedWidgetIndex: Int = 0
     //all widget view names
     let widgetViewListGallery = [
         "Progress Ring",
@@ -45,15 +47,30 @@ struct GalleryView: View {
                 .padding()
                 Spacer()
             }
-            .alert(isPresented: $showAlert, content: {
-                Alert(title: Text("You already added in this widget"))
-            })
             .navigationTitle("Gallery")
             .navigationBarTitleDisplayMode(.large)
          
         }
         .sheet(isPresented: $showStorePayWall) {
             PaywallView(storeManager: storeManager, showStorePayWall: $showStorePayWall)
+        }
+        .sheet(isPresented: $showPreview) {
+            WidgetGalleryPreviewView(
+                earningModel: earningModel,
+                widgetName: selectedWidgetName,
+                widgetIndex: selectedWidgetIndex,
+                hasPremiumAccess: hasPremiumAccess,
+                selectedWidgetViewList: $selectedWidgetViewList,
+                startTime: $startTime,
+                endTime: $endTime,
+                onAddWidget: {
+                    addToSelectedWidgetList(itemIndex: selectedWidgetIndex, widgetViewName: selectedWidgetName)
+                },
+                onShowPaywall: {
+                    showPreview = false
+                    showStorePayWall = true
+                }
+            )
         }
     }
   // MARK: - Views
@@ -80,7 +97,9 @@ struct GalleryView: View {
                     )// use default bg no matter what user choose
                     .cornerRadius(21)
                     .onTapGesture {
-                        addToSelectedWidgetList(itemIndex:index, widgetViewName:widgetViewName)
+                        selectedWidgetName = widgetViewName
+                        selectedWidgetIndex = index
+                        showPreview = true
                     }
                     
                     if hasPremiumAccess || index < 3{
@@ -128,29 +147,10 @@ struct GalleryView: View {
     }
     
     private func addToSelectedWidgetList(itemIndex: Int, widgetViewName: String){
-     
         if !selectedWidgetViewList.contains(where: { $0 == widgetViewName }){ // check if user already added in the view
-            if itemIndex < 3 {//frist three widget faces are free
-                selectedWidgetViewList.append(widgetViewName)
-                updateSelectedWidgetListInUserDefaults()
-                presentationMode.wrappedValue.dismiss()
-            } else if hasPremiumAccess {
-                selectedWidgetViewList.append(widgetViewName)
-                updateSelectedWidgetListInUserDefaults()
-                presentationMode.wrappedValue.dismiss()
-            }else {
-                checkPremiumAccess()
-            }
-        } else {
-            showAlert = true
-        }
-    }
-    private func checkPremiumAccess() {
-        if hasPremiumAccess {
-            //print("already purchased")
-            showStorePayWall = false
-        } else {
-            showStorePayWall = true // Trigger sheet presentation
+            selectedWidgetViewList.append(widgetViewName)
+            updateSelectedWidgetListInUserDefaults()
+            WidgetCenter.shared.reloadAllTimelines()
         }
     }
 }

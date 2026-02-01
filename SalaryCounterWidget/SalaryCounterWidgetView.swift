@@ -8,12 +8,92 @@
 import SwiftUI
 import WidgetKit
 
+// MARK: - Animated Cents View (Timer-based)
+struct AnimatedCentsView: View {
+    let dollarAmount: Int
+    let baseCents: Int
+    let startTime: Date
+    let endTime: Date
+    let isOff: Bool
+    let font: Font
+    let fontWeight: Font.Weight
+    let foregroundColor: Color
+    let currencySymbol: String
+
+    var body: some View {
+        let now = Date()
+        let isWorkTime = !isOff && now >= startTime && now <= endTime
+
+        HStack(spacing: 0) {
+            Text(currencySymbol)
+                .font(font)
+                .fontWeight(fontWeight)
+                .foregroundColor(foregroundColor)
+
+            Text("\(dollarAmount).")
+                .font(font)
+                .fontWeight(fontWeight)
+                .foregroundColor(foregroundColor)
+
+            if isWorkTime {
+                // Timer-based cents (00-59 from seconds)
+                TimerSecondsExtractor(
+                    font: font,
+                    fontWeight: fontWeight,
+                    foregroundColor: foregroundColor
+                )
+            } else {
+                Text(String(format: "%02d", baseCents))
+                    .font(font)
+                    .fontWeight(fontWeight)
+                    .foregroundColor(foregroundColor)
+                    .monospacedDigit()
+            }
+        }
+    }
+}
+
+// MARK: - Timer Seconds Extractor
+struct TimerSecondsExtractor: View {
+    let font: Font
+    let fontWeight: Font.Weight
+    let foregroundColor: Color
+
+    var body: some View {
+        // TimelineView is required for .contentTransition animations to work
+        TimelineView(.periodic(from: Date(), by: 1.0)) { context in
+            let seconds = Calendar.current.component(.second, from: context.date)
+            // Map 60 seconds to 100 cent values (00-99)
+            let centsValue = Int((Double(seconds) * 100.0) / 60.0)
+
+            Text(String(format: "%02d", centsValue))
+                .font(font)
+                .fontWeight(fontWeight)
+                .foregroundColor(foregroundColor)
+                .monospacedDigit()
+                .contentTransition(.numericText(value: Double(centsValue)))
+                .animation(.smooth, value: centsValue)
+        }
+    }
+}
+
+// MARK: - Salary Counter Widget View
 struct SalaryCounterWidgetView: View,Identifiable {
-    
+
     var entry: SalaryCounterWidgetEntry
     var id = UUID()
-  
-  
+
+    // MARK: - Scaled Metrics for Responsive Sizing
+    @ScaledMetric(relativeTo: .body) var dotSize: CGFloat = 12
+    @ScaledMetric(relativeTo: .body) var gameIconSize: CGFloat = 31
+    @ScaledMetric(relativeTo: .body) var gameButton1Size: CGFloat = 17
+    @ScaledMetric(relativeTo: .body) var gameButton2Size: CGFloat = 18
+    @ScaledMetric(relativeTo: .body) var progressBarWidth: CGFloat = 75
+    @ScaledMetric(relativeTo: .body) var progressBarWidthSmall: CGFloat = 60
+    @ScaledMetric(relativeTo: .caption) var decorativeBarWidth: CGFloat = 15
+    @ScaledMetric(relativeTo: .caption) var decorativeBarHeight: CGFloat = 3
+
+
     // MARK: - Body
     var body: some View {
         VStack {
@@ -38,146 +118,208 @@ struct SalaryCounterWidgetView: View,Identifiable {
                 cliView()
         
             default:
-                defaultView()
+                progressRingView()
             }
         }
-        
-       
+
+
+    }
+
+    // MARK: - Helper Functions
+    /// Retrieves theme colors for the current widget
+    private func getThemeColors() -> WidgetThemeColors {
+        let widgetName = entry.widgetFace.id
+
+        // If forceDefaultTheme is true, always use the first theme
+        if entry.forceDefaultTheme {
+            return WidgetTheme.theme1.colors(for: widgetName)
+        }
+
+        // Check if user has selected a theme
+        if let themeRawValue = UserDefaults(suiteName: "group.salarycounter")?.string(forKey: "widgetTheme_\(widgetName)"),
+           let theme = WidgetTheme(rawValue: themeRawValue) {
+            return theme.colors(for: widgetName)
+        }
+
+        // No theme selected - return default theme colors
+        let defaultTheme = WidgetTheme.defaultTheme(for: widgetName)
+        return defaultTheme.colors(for: widgetName)
     }
 
     // MARK: - Progress Ring View
     @ViewBuilder
     private func progressRingView() -> some View {
+        let themeColors = getThemeColors()
+
         VStack(spacing: 4) {
             if !entry.isOff {
                 if entry.showCongratulations {
-                    congratulationsView()
+                    progressRingCongratulationsView(themeColors: themeColors)
                 } else {
-                    Spacer()
-                    Text("You have earned")
-                        .font(.subheadline)
-                        .foregroundColor(.white.opacity(0.8))
-                       
-                    earnedTextView(font: .system(size: 36))
-                    progressRing()
+                    progressRingInProgressView(themeColors: themeColors)
                 }
-            }else {
-                ZStack{
-                    
-                    Text("Day off")
-                        .foregroundColor(.white.opacity(0.6))
-                        .font(.title2)
-                        .fontWeight(.semibold)
-                        .offset(y: -10)
-                    Circle()
-                        .stroke(Color.white.opacity(0.2), lineWidth: 5)
-                    Image(systemName: "face.smiling.inverse")
-                        .foregroundColor(.white.opacity(0.6))
-                        .offset(y: 24)
-                        
-                }
-               
-                .padding()
-                
+            } else {
+                progressRingOffDayView(themeColors: themeColors)
             }
-           
         }
-        
-       
+    }
+
+    @ViewBuilder
+    private func progressRingInProgressView(themeColors: WidgetThemeColors) -> some View {
+        Spacer()
+        Text("You have earned")
+            .font(.subheadline)
+            .foregroundColor(themeColors.textSecondary)
+
+        earnedTextView(font: .system(size: 36), textColor: themeColors.textPrimary)
+
+        progressRing(ringColor: themeColors.ringColor, trackColor: themeColors.trackColor)
+    }
+
+    @ViewBuilder
+    private func progressRingCongratulationsView(themeColors: WidgetThemeColors) -> some View {
+        congratulationsView(textColor: themeColors.textPrimary)
+    }
+
+    @ViewBuilder
+    private func progressRingOffDayView(themeColors: WidgetThemeColors) -> some View {
+        ZStack {
+            Text("Off Day")
+                .foregroundColor(themeColors.textSecondary)
+                .font(.title2)
+                .fontWeight(.semibold)
+                .offset(y: -10)
+            Circle()
+                .stroke(themeColors.textSecondary.opacity(0.3), lineWidth: 5)
+            Image(systemName: "face.smiling.inverse")
+                .foregroundColor(themeColors.textSecondary)
+                .offset(y: 24)
+        }
+        .padding()
     }
 
     // MARK: - Money Money View
     @ViewBuilder
     private func moneyMoneyView() -> some View {
-        GeometryReader {geo in
-        VStack {
-            if !entry.isOff {
-                if entry.showCongratulations {
-                    congratulationsView()
-                } else {
-                    
-                        VStack(alignment: .leading) {
-                            Text("You have earned")
-                                .foregroundColor(.white.opacity(0.5))
-                                .font(.caption)
-                            
-                            earnedTextView(font: .title)
-                                .padding(.bottom, 8)
-                            
-                            Grid(horizontalSpacing: 4, verticalSpacing: 0) {
-                                ForEach(0..<2){ row in
-                                    GridRow{
-                                        ForEach(0..<4){ col in
-                                            let index = row * 4 + col
-                                            if index < Int((entry.progress * 8).rounded()) {
-                                                Text("💵")
-                                                    .font(.title2)
-                                            }
-                                            
-                                        }
-                                    }
-                                    
-                                }
-                            }
-                        }
+        let themeColors = getThemeColors()
+
+        GeometryReader { geo in
+            VStack {
+                if !entry.isOff {
+                    if entry.showCongratulations {
+                        moneyMoneyCongratulationsView(themeColors: themeColors)
+                    } else {
+                        moneyMoneyInProgressView(themeColors: themeColors)
                     }
-            }else {
-                VStack(spacing: 16) {
-                    Text("No work day")
-                        .foregroundColor(.white.opacity(0.6))
-                        .fontWeight(.semibold)
-                    Text("😴")
-                        .font(.largeTitle)
+                } else {
+                    moneyMoneyOffDayView(themeColors: themeColors)
                 }
             }
-           
-            }
             .frame(width: geo.size.width, height: geo.size.height)
-        
+        }
+    }
+
+    @ViewBuilder
+    private func moneyMoneyInProgressView(themeColors: WidgetThemeColors) -> some View {
+        VStack(alignment: .leading) {
+            Text("You have earned")
+                .foregroundColor(themeColors.textSecondary)
+                .font(.caption)
+
+            earnedTextView(font: .title, textColor: themeColors.textPrimary)
+                .padding(.bottom, 8)
+
+            moneyMoneyEmojiGrid()
+        }
+    }
+
+    @ViewBuilder
+    private func moneyMoneyCongratulationsView(themeColors: WidgetThemeColors) -> some View {
+        congratulationsView(textColor: themeColors.textPrimary)
+    }
+
+    @ViewBuilder
+    private func moneyMoneyOffDayView(themeColors: WidgetThemeColors) -> some View {
+        offdayView(textColor: themeColors.textSecondary)
+    }
+
+    @ViewBuilder
+    private func moneyMoneyEmojiGrid() -> some View {
+        Grid(horizontalSpacing: 4, verticalSpacing: 0) {
+            ForEach(0..<2) { row in
+                GridRow {
+                    ForEach(0..<4) { col in
+                        let index = row * 4 + col
+                        Text("💵")
+                            .font(.title2)
+                            .opacity(index < Int((entry.progress * 8).rounded()) ? 1.0 : 0.2)
+                    }
+                }
+            }
         }
     }
 
     // MARK: - Progress Dot View
     @ViewBuilder
     private func progressDotView() -> some View {
+        let themeColors = getThemeColors()
+
         VStack {
             if !entry.isOff {
                 if entry.showCongratulations {
-                    congratulationsView()
+                    progressDotCongratulationsView(themeColors: themeColors)
                 } else {
-                    Spacer()
-                    Text("You have earned")
-                        .font(.subheadline)
-                        .foregroundColor(.white.opacity(0.5))
-
-                    earnedTextView(font: .largeTitle)
-
-                    Grid(horizontalSpacing: 4, verticalSpacing: 0) {
-                        ForEach(0..<2, id: \.self) { row in
-                            GridRow {
-                                ForEach(0..<9, id: \.self) { col in
-                                    let index = row * 9 + col
-                                    Circle()
-                                        .foregroundColor(index < Int(entry.progress * 18.rounded()) ? .white : .white.opacity(0.5))
-                                        .frame(width: 10, height: 20)
-                                }
-                            }
-                        }
-                    }
-                    .padding(.bottom, 16)
+                    progressDotInProgressView(themeColors: themeColors)
                 }
             } else {
-                VStack(spacing: 12){
-                    Spacer()
-                    Text("Day Off")
-                        .foregroundColor(.white.opacity(0.6))
-                        .fontWeight(.semibold)
-                    SimleDot()
-                }
-                .padding(.bottom)
-               
+                progressDotOffDayView(themeColors: themeColors)
             }
         }
+    }
+
+    @ViewBuilder
+    private func progressDotInProgressView(themeColors: WidgetThemeColors) -> some View {
+        let dotColor = themeColors.dotColor ?? .white
+
+        Spacer()
+        Text("You have earned")
+            .font(.subheadline)
+            .foregroundColor(themeColors.textSecondary)
+
+        earnedTextView(font: .largeTitle, textColor: themeColors.textPrimary)
+
+        Grid(horizontalSpacing: 6, verticalSpacing: 12) {
+            ForEach(0..<2, id: \.self) { row in
+                GridRow {
+                    ForEach(0..<6, id: \.self) { col in
+                        let index = row * 6 + col
+                        Circle()
+                            .foregroundColor(index < Int(entry.progress * 12.rounded()) ? dotColor : dotColor.opacity(0.2))
+                            .frame(width: dotSize, height: dotSize)
+                    }
+                }
+            }
+        }
+        .padding(.bottom, 20)
+    }
+
+    @ViewBuilder
+    private func progressDotCongratulationsView(themeColors: WidgetThemeColors) -> some View {
+        congratulationsView(textColor: themeColors.textPrimary)
+    }
+
+    @ViewBuilder
+    private func progressDotOffDayView(themeColors: WidgetThemeColors) -> some View {
+        let dotColor = themeColors.dotColor ?? .white
+
+        VStack(spacing: 12) {
+            Spacer()
+            Text("Off Day")
+                .foregroundColor(themeColors.textSecondary)
+                .fontWeight(.semibold)
+            SimleDot(dotColor: dotColor.opacity(0.2))
+        }
+        .padding(.bottom)
     }
 
 
@@ -187,60 +329,116 @@ struct SalaryCounterWidgetView: View,Identifiable {
     // MARK: - Progress Bar View
     @ViewBuilder
     private func progressBarView() -> some View {
+        let themeColors = getThemeColors()
+
         VStack(alignment: .leading) {
             if !entry.isOff {
                 if entry.showCongratulations {
-                    Text("Today Earned")
-                        .font(.custom("DIN Alternate Bold", size: 13))
-                        .foregroundColor(.white.opacity(0.6))
-                        
+                    progressBarCongratulationsView(themeColors: themeColors)
                 } else {
-                    Text("Earned")
-                        .font(.custom("DIN Alternate Bold", size: 13))
-                        .foregroundColor(.white.opacity(0.6))
-                }
-
-                earnedTextView(font: .custom("DIN Alternate Bold", size: 36))
-                Spacer()
-                HStack {
-                    Text(convertHourToString(time: entry.startTime))
-                        .foregroundColor(.white.opacity(0.5))
-                        .font(.caption2)
-                    Spacer()
-                    Text(convertHourToString(time: entry.endTime))
-                        .foregroundColor(.white.opacity(0.5))
-                        .font(.caption2)
-                }
-                
-                if entry.showCongratulations {
-                    ZStack(alignment: .center) {
-                        ProgressBar(progress: entry.progress)
-                        Image(systemName: "checkmark.seal.fill")
-                            .font(.title)
-                            .foregroundColor(.black)
-                    }
-                } else {
-                    ProgressBar(progress: entry.progress)
+                    progressBarInProgressView(themeColors: themeColors)
                 }
             } else {
-               
-                Text("Today is")
-                    .font(.custom("DIN Alternate Bold", size: 13))
-                    .foregroundColor(.white.opacity(0.6))
-                Text("DAY OFF")
-                    .font(.custom("DIN Alternate Bold", size: 36))
-                    .foregroundColor(.white)
-                ZStack(alignment: .center) {
-                    ProgressBar(progress: 1)
-                    Image("icon-sleep")
-                       
-                }
-                        
-                
+                progressBarOffDayView(themeColors: themeColors)
             }
-           
         }
         .padding(10)
+    }
+
+    @ViewBuilder
+    private func progressBarInProgressView(themeColors: WidgetThemeColors) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Earned")
+                .font(.system(size: 13, weight: .regular, design: .default).width(.condensed))
+                .foregroundColor(themeColors.textSecondary)
+
+            Spacer().frame(height: 4)
+
+            Text("$\(String(format: "%.2f", entry.currentEarned))")
+                .font(.system(size: 36, weight: .semibold, design: .default).width(.condensed))
+                .foregroundColor(themeColors.textPrimary)
+
+            
+
+            HStack {
+                Text(convertHourToString(time: entry.startTime))
+                    .font(.system(size: 10, weight: .regular, design: .default))
+                    .foregroundColor(themeColors.textSecondary)
+                Spacer()
+                Text(convertHourToString(time: entry.endTime))
+                    .font(.system(size: 10, weight: .regular, design: .default))
+                    .foregroundColor(themeColors.textSecondary)
+            }
+
+        
+
+            ProgressBar(
+                progress: entry.progress,
+                progressColor: themeColors.progressColor ?? Color(hex: 0xC0F529),
+                progressGradient: themeColors.progressGradient
+            )
+            .frame(height: 44)
+        }
+    }
+//progressBar Congratulations View
+    @ViewBuilder
+    private func progressBarCongratulationsView(themeColors: WidgetThemeColors) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Today Earned")
+                .font(.system(size: 14, weight: .medium, design: .default).width(.condensed))
+                .foregroundColor(themeColors.textSecondary)
+
+
+            Text("$\(String(format: "%.2f", entry.currentEarned))")
+                .font(.system(size: 38, weight: .semibold, design: .default).width(.condensed))
+                .foregroundColor(themeColors.textPrimary)
+            Text("\(convertHourToString(time: entry.startTime)) —— \(convertHourToString(time: entry.endTime))")
+                .font(.system(size: 11, weight: .regular, design: .default).width(.condensed))
+                .foregroundColor(themeColors.textSecondary)
+          
+
+            HStack {
+               
+
+                Spacer()
+
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 34))
+                    .foregroundStyle(
+                        themeColors.progressGradient != nil && themeColors.progressGradient!.count >= 2
+                            ? AnyShapeStyle(LinearGradient(
+                                colors: themeColors.progressGradient!,
+                                startPoint: .bottomTrailing,
+                                endPoint: .topLeading
+                            ))
+                            : AnyShapeStyle(themeColors.progressColor ?? Color(hex: 0xC0F529))
+                    )
+            }
+        }
+    }
+    //progressBar OffDay View
+    @ViewBuilder
+    private func progressBarOffDayView(themeColors: WidgetThemeColors) -> some View {
+        VStack(spacing: 0) {
+            Spacer()
+
+            ZStack {
+                Text("NO WORK TODAY")
+                    .font(.system(size: 24, weight: .bold, design: .default).width(.condensed))
+                    .foregroundColor(themeColors.textPrimary)
+
+              
+
+               Image(systemName: "figure.dance")
+                    .font(.system(size: 24))
+                    .offset(x:30, y:15)
+                    .foregroundColor(themeColors.textPrimary)
+            }
+            .padding()
+
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     // MARK: - Gold Coin View
@@ -252,496 +450,623 @@ struct SalaryCounterWidgetView: View,Identifiable {
                     Spacer()
                     goldCoinImageView(geometry: geometry)
                 }
-                
+
                 if !entry.isOff {
                     if entry.showCongratulations {
-                        VStack(alignment: .leading){
-                            Text("Today you earned")
-                            Text(String(format: "$%.2f", entry.currentEarned))
-                                .fontWeight(.bold)
-                                .font(.title2)
-                                
-                        }
-                        .padding()
-                        .foregroundColor(.white)
-                        
+                        goldCoinCongratulationsView()
                     } else {
-                        VStack(alignment: .leading) {
-                            earnedTextView(font: .title)
-                            ProgressBar2(width: 75, progress: entry.progress)
-                            HStack {
-                                Text(convertHourToString(time: entry.startTime))
-                                    .foregroundColor(.white.opacity(0.5))
-                                    .font(.caption2)
-                                Spacer()
-                                Text(convertHourToString(time: entry.endTime))
-                                    .foregroundColor(.white.opacity(0.5))
-                                    .font(.caption2)
-                            }
-                            .frame(width: 75)
-                        }
-                        .padding()
+                        goldCoinInProgressView()
                     }
                 } else {
-                    Text("Enjoy your day off :)")
-                        .foregroundColor(.white)
-                        .fontWeight(.medium)
-                        .padding()
-                        .padding(.top)
+                    goldCoinOffDayView()
                 }
-                }
-               
-            .background(
-                RadialGradient(gradient: Gradient(colors: [Color(hex: 0xC300B6), Color(hex: 0xE44AD9), Color(hex: 0xffffff)]), center: UnitPoint(x: 0.7, y: 0.1), startRadius: 5, endRadius: 150)
-                    .blur(radius: 10)
-                    .ignoresSafeArea()
-            )
-            .containerBackground(AnyShapeStyle(Color.clear), for: .widget)
+            }
         }
+    }
+
+    @ViewBuilder
+    private func goldCoinInProgressView() -> some View {
+        VStack(alignment: .leading) {
+            earnedTextView(font: .title, textColor: .white)
+            ProgressBar2(width: progressBarWidth, progress: entry.progress)
+            HStack {
+                Text(convertHourToString(time: entry.startTime))
+                    .foregroundColor(.white.opacity(0.5))
+                    .font(.caption2)
+                Spacer()
+                Text(convertHourToString(time: entry.endTime))
+                    .foregroundColor(.white.opacity(0.5))
+                    .font(.caption2)
+            }
+            .frame(width: progressBarWidth)
+        }
+        .padding()
+    }
+
+    @ViewBuilder
+    private func goldCoinCongratulationsView() -> some View {
+        VStack(alignment: .leading) {
+            Text("Today you earned")
+            AnimatedCentsView(
+                dollarAmount: Int(entry.currentEarned),
+                baseCents: Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100),
+                startTime: entry.startTime,
+                endTime: entry.endTime,
+                isOff: entry.isOff,
+                font: .title2,
+                fontWeight: .bold,
+                foregroundColor: .white,
+                currencySymbol: "$"
+            )
+        }
+        .padding()
+        .foregroundColor(.white)
+    }
+
+    @ViewBuilder
+    private func goldCoinOffDayView() -> some View {
+        Text("Enjoy your day off :)")
+            .foregroundColor(.white)
+            .fontWeight(.medium)
+            .padding()
+            .padding(.top)
     }
     
     //MARK: -  Dollars View
     @ViewBuilder
     private func dollarsView() -> some View {
+        let themeColors = getThemeColors()
+
         if !entry.isOff {
             if entry.showCongratulations {
-                
-                Image("widget-face-dollars-congrats")
-                Text("Total earned")
-                    .foregroundStyle(.white.opacity(0.5))
-                Text(String(format: "$%.2f", entry.currentEarned))
-                    .fontWeight(.medium)
-                    .foregroundStyle(.white)
-                    .font(.title)
-                Spacer()
-            } else{
-                VStack(spacing: 4) {
-                   
-                    Text(String(format: "$%.2f", entry.currentEarned))
-                        .fontWeight(.bold)
-                        .foregroundColor(.white)
-                        .font(.title)
-                        .padding(.top)
-                    HStack {
-                        Text(convertHourToString(time: entry.startTime))
-                            .foregroundColor(.white.opacity(0.5))
-                            .font(.caption2)
-                        ProgressBar2(width: 60, progress: entry.progress)
-                        Text(convertHourToString(time: entry.endTime))
-                            .foregroundColor(.white.opacity(0.5))
-                            .font(.caption2)
-                    }
-                    Spacer()
-                    if entry.progress < 0.5  {
-                        Image("widget-face-dollars-0")
-                    }else{
-                        Image("widget-face-dollars-1")
-                    }
-                    
-                        
-                    
-                }
+                dollarsCongratulationsView(themeColors: themeColors)
+            } else {
+                dollarsInProgressView(themeColors: themeColors)
             }
-           
         } else {
-            Image("widget-face-dollars-dayoff")
-            Text("No work day")
-                .foregroundStyle(.white)
+            dollarsOffDayView()
         }
-        
-        
+    }
+
+    @ViewBuilder
+    private func dollarsInProgressView(themeColors: WidgetThemeColors) -> some View {
+        VStack(spacing: 4) {
+            AnimatedCentsView(
+                dollarAmount: Int(entry.currentEarned),
+                baseCents: Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100),
+                startTime: entry.startTime,
+                endTime: entry.endTime,
+                isOff: entry.isOff,
+                font: .title,
+                fontWeight: .bold,
+                foregroundColor: themeColors.textPrimary,
+                currencySymbol: "$"
+            )
+            .padding(.top)
+
+            HStack {
+                Text(convertHourToString(time: entry.startTime))
+                    .foregroundColor(themeColors.textSecondary)
+                    .font(.caption2)
+                ProgressBar2(width: progressBarWidthSmall, progress: entry.progress)
+                Text(convertHourToString(time: entry.endTime))
+                    .foregroundColor(themeColors.textSecondary)
+                    .font(.caption2)
+            }
+
+            Spacer()
+
+            if entry.progress < 0.5 {
+                Image("widget-face-dollars-0")
+            } else {
+                Image("widget-face-dollars-1")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func dollarsCongratulationsView(themeColors: WidgetThemeColors) -> some View {
+        Image("widget-face-dollars-congrats")
+        Text("Total earned")
+            .foregroundStyle(themeColors.textSecondary)
+        AnimatedCentsView(
+            dollarAmount: Int(entry.currentEarned),
+            baseCents: Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100),
+            startTime: entry.startTime,
+            endTime: entry.endTime,
+            isOff: entry.isOff,
+            font: .title,
+            fontWeight: .medium,
+            foregroundColor: themeColors.textPrimary,
+            currencySymbol: "$"
+        )
+        Spacer()
+    }
+
+    @ViewBuilder
+    private func dollarsOffDayView() -> some View {
+        Image("widget-face-dollars-dayoff")
+        Text("No work day")
+            .foregroundStyle(.white)
     }
     
     // MARK: - Vintage View
     @ViewBuilder
     private func vintageView() -> some View {
+        let themeColors = getThemeColors()
+
         GeometryReader { geometry in
-            ZStack{
-                ZStack {
-                    Rectangle()
-                        .fill(
-                            LinearGradient(colors: [ Color(hex: 0x918D78),Color(hex:0xCFC8AC)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                        )
-                        .overlay(
-                               RoundedRectangle(cornerRadius: 6)
-                                .stroke(.white.opacity(0.3), lineWidth: 1)
-                           )
-                        
-                        .frame(width: 138, height: 123)
-                        .cornerRadius(6)
-                  Image("widget-face-vintage-screen")
-                    ZStack{
-                        Rectangle()
-                            .fill(Color.black.opacity(0.7))
-                            .frame(width: 42, height: 4)
-                            .cornerRadius(1)
-                        Rectangle()
-                            .fill(Color.black.opacity(0.2))
-                            .frame(width: 46, height: 6)
-                            .cornerRadius(1)
-                    }
-                    .offset(x: 35, y: 74)
+            ZStack {
+                vintageScreenFrame(geometry: geometry, themeColors: themeColors) {
                     if !entry.isOff {
-                        if !entry.showCongratulations {
-                            VStack(alignment: .leading){
-                                Text("You have \nearned")
-                                    .font(.custom("Home Video Bold", size: 11))
-                                    .foregroundStyle(Color.black.opacity(0.6))
-                                    .padding(.bottom, 4)
-                                Text(localCurrencySymbol ?? "$")
-                                    .font(.custom("Home Video", size: 26))
-                                    .foregroundStyle(.black.opacity(0.6))
-                                + Text(String(format: "%.2f", entry.currentEarned))
-                                    .font(.custom("Home Video", size: 26))
-                                    .foregroundStyle(.black.opacity(0.6))
-                                
-                                Rectangle()
-                                    .fill(Color.black.opacity(0.6))
-                                    .frame(width: 15, height: 3)
-                                    .padding(.top)
-                                    
-                                   
-                                
-                               
-                            }
-                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                            .padding(.top)
-                            .padding(.leading, 12)
-                        }else {
-                            VStack(alignment: .leading){
-                                Text("Total earned")
-                                    .font(.custom("Home Video Bold", size: 11))
-                                    .foregroundStyle(Color.black.opacity(0.6))
-                                    .padding(.bottom, 4)
-                                Text(localCurrencySymbol ?? "$")
-                                    .font(.custom("Home Video", size: 26))
-                                    .foregroundStyle(.black.opacity(0.6))
-                                + Text(String(format: "%.2f", entry.currentEarned))
-                                    .font(.custom("Home Video", size: 26))
-                                    .foregroundStyle(.black.opacity(0.6))
-                                
-                               Text(":)")
-                                    .font(.custom("Home Video", size: 26))
-                                    .foregroundStyle(.black.opacity(0.6))
-                                    .padding(.top)
-                                
-                                    
-                                   
-                                
-                               
-                            }
-                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                            .padding(.top)
-                            .padding(.leading, 12)
-                            
+                        if entry.showCongratulations {
+                            vintageCongratulationsView(themeColors: themeColors)
+                        } else {
+                            vintageInProgressView(themeColors: themeColors)
                         }
-                     
-                 
-                    }else {
-                        Text("Day off")
-                            .font(.custom("Home Video", size: 26))
-                            .foregroundStyle(.black.opacity(0.6))
+                    } else {
+                        vintageOffDayView(themeColors: themeColors)
                     }
-                        
                 }
-                .frame(width: 138, height: 123)
-                .offset(x: 0, y: -8)
-                
-                    
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
             .background(
-                ZStack{
-                    LinearGradient(colors: [Color(hex: 0xD8D1B5), Color(hex: 0xB2AE8E)], startPoint: .top, endPoint: .bottom)
+                ZStack {
+                    themeColors.backgroundView()
                     LinearGradient(colors: [Color.white.opacity(0.2), Color.black.opacity(0.3)], startPoint: .topLeading, endPoint: .bottomTrailing)
                     Image("texture-noise")
                         .resizable()
                         .cornerRadius(12)
                         .opacity(0.15)
-                    
-                    
                 }
-                
-                
-                
             )
-            
         }
+    }
+
+    @ViewBuilder
+    private func vintageInProgressView(themeColors: WidgetThemeColors) -> some View {
+        VStack(alignment: .leading) {
+            Text("You have \nearned")
+                .font(.custom("Home Video Bold", size: 11, relativeTo: .caption))
+                .foregroundStyle(themeColors.textPrimary)
+                .padding(.bottom, 4)
+            AnimatedCentsView(
+                dollarAmount: Int(entry.currentEarned),
+                baseCents: Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100),
+                startTime: entry.startTime,
+                endTime: entry.endTime,
+                isOff: entry.isOff,
+                font: .custom("Home Video", size: 26, relativeTo: .title),
+                fontWeight: .regular,
+                foregroundColor: themeColors.textPrimary,
+                currencySymbol: localCurrencySymbol ?? "$"
+            )
+
+            Rectangle()
+                .fill(themeColors.textPrimary)
+                .frame(width: decorativeBarWidth, height: decorativeBarHeight)
+                .padding(.top)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(.top)
+        .padding(.leading, 12)
+    }
+
+    @ViewBuilder
+    private func vintageCongratulationsView(themeColors: WidgetThemeColors) -> some View {
+        VStack(alignment: .leading) {
+            Text("Total earned")
+                .font(.custom("Home Video Bold", size: 11, relativeTo: .caption))
+                .foregroundStyle(themeColors.textPrimary)
+                .padding(.bottom, 4)
+            Text(localCurrencySymbol ?? "$")
+                .font(.custom("Home Video", size: 26, relativeTo: .title))
+                .foregroundStyle(themeColors.textPrimary)
+            + Text(String(format: "%.2f", entry.currentEarned))
+                .font(.custom("Home Video", size: 26, relativeTo: .title))
+                .foregroundStyle(themeColors.textPrimary)
+
+            Text(":)")
+                .font(.custom("Home Video", size: 26, relativeTo: .title))
+                .foregroundStyle(themeColors.textPrimary)
+                .padding(.top)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(.top)
+        .padding(.leading, 12)
+    }
+
+    @ViewBuilder
+    private func vintageOffDayView(themeColors: WidgetThemeColors) -> some View {
+        Text("Day off")
+            .font(.custom("Home Video", size: 26))
+            .foregroundStyle(themeColors.textPrimary)
+    }
+
+    @ViewBuilder
+    private func vintageScreenFrame<Content: View>(geometry: GeometryProxy, themeColors: WidgetThemeColors, @ViewBuilder content: () -> Content) -> some View {
+        let frameWidth = geometry.size.width * 0.85
+        let frameHeight = geometry.size.height * 0.75
+
+        ZStack {
+            Rectangle()
+                .fill(
+                    LinearGradient(colors: [Color(hex: 0x918D78), Color(hex: 0xCFC8AC)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 6)
+                        .stroke(.white.opacity(0.3), lineWidth: 1)
+                )
+                .frame(width: frameWidth, height: frameHeight)
+                .cornerRadius(6)
+
+            Image("widget-face-vintage-screen")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: frameWidth, height: frameHeight)
+
+            ZStack {
+                Rectangle()
+                    .fill(Color.black.opacity(0.7))
+                    .frame(width: frameWidth * 0.3, height: 4)
+                    .cornerRadius(1)
+                Rectangle()
+                    .fill(Color.black.opacity(0.2))
+                    .frame(width: frameWidth * 0.33, height: 6)
+                    .cornerRadius(1)
+            }
+            .offset(x: frameWidth * 0.25, y: frameHeight * 0.6)
+
+            content()
+        }
+        .frame(width: frameWidth, height: frameHeight)
+        .offset(x: 0, y: -frameHeight * 0.065)
     }
     
     // MARK: - Game Life View
     @ViewBuilder
     private func gameLifeView() -> some View {
+        let themeColors = getThemeColors()
+
         GeometryReader { geometry in
-            VStack(spacing: 0){
-                ZStack{
-                    //purple bg
-                    Rectangle()
-                        .fill(
-                            LinearGradient(colors: [ Color(hex: 0x8B839D),Color(hex:0x686277)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                        )
-                        .overlay(
-                               RoundedRectangle(cornerRadius: 15)
-                                .stroke(LinearGradient(colors: [ Color.black.opacity(0.01),Color.black.opacity(0.3)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
-                           )
-                        
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .cornerRadius(15)
-                        .padding(6)
-                    //LCD screen
-                    RoundedRectangle(cornerRadius: 10)
-                      
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        
-                        .foregroundStyle(
-                            .radialGradient(colors: [ Color(hex: 0x949757),Color(hex:0x757931)], center: .center, startRadius: 50, endRadius: 100)
-                            .shadow(.inner(color: .black.opacity(0.25), radius: 0, x: 2, y: 2))
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 10)
-                                .stroke(.black.opacity(0.2))
-                        )
-                        .padding(12)
-                    //Text
+            VStack(spacing: 0) {
+                gameLifeScreenFrame(themeColors: themeColors) {
                     if !entry.isOff {
-                        if !entry.showCongratulations {
-                            VStack(alignment: .leading){
-                                Text("You have \nearned")
-                                    .font(.custom("Home Video Bold", size: 11))
-                                    .foregroundStyle(Color.black.opacity(0.6))
-                                    .padding(.bottom,4)
-                                Text(localCurrencySymbol ?? "$")
-                                    .font(.custom("Home Video", size: 26))
-                                    .foregroundStyle(.black.opacity(0.6))
-                                + Text(String(format: "%.2f", entry.currentEarned))
-                                    .font(.custom("Home Video", size: 26))
-                                    .foregroundStyle(.black.opacity(0.6))
-                                
-                               
-                            }
-                            .frame(maxWidth: .infinity, alignment: .topLeading)
-                            .padding(.leading, 24)
-                           
-                        }else {
-                            VStack(alignment: .leading){
-                                Text("Total earned")
-                                    .font(.custom("Home Video Bold", size: 11))
-                                    .foregroundStyle(Color.black.opacity(0.6))
-                                    .padding(.bottom,4)
-                                Text(localCurrencySymbol ?? "$")
-                                    .font(.custom("Home Video", size: 26))
-                                    .foregroundStyle(.black.opacity(0.6))
-                                + Text(String(format: "%.2f", entry.currentEarned))
-                                    .font(.custom("Home Video", size: 26))
-                                    .foregroundStyle(.black.opacity(0.6))
-                                
-                                Text(#"\o/"#)
-                                    .font(.custom("Home Video", size: 20))
-                                    .foregroundStyle(.black.opacity(0.6))
-                                    .padding(.top,4)
-                          
-                            }
-                            .frame(maxWidth: .infinity, alignment: .topLeading)
-                            .padding(.leading, 24)
-                          
-                            
+                        if entry.showCongratulations {
+                            gameLifeCongratulationsView(themeColors: themeColors)
+                        } else {
+                            gameLifeInProgressView(themeColors: themeColors)
                         }
-                     
-                 
-                    }else {
-                        Text("Day off")
-                            .font(.custom("Home Video", size: 26))
-                            .foregroundStyle(.black.opacity(0.6))
+                    } else {
+                        gameLifeOffDayView(themeColors: themeColors)
                     }
-                        
                 }
-                //.background(.red)
-                ZStack(alignment: .center){
-                    HStack(spacing: 10){
-                        Image("widget-face-game-plus")
-                        .resizable()
-                        .frame(width: 31, height: 31)
-                        Image("widget-face-game-button1")
-                        .resizable()
-                        .frame(width: 17, height: 15)
-                        .offset(y:10)
-                        Image("widget-face-game-button1")
-                        .resizable()
-                        .frame(width: 17, height: 15)
-                        .offset(y:10)
-                        Image("widget-face-game-button2")
-                        .resizable()
-                        .frame(width: 18, height: 18)
-                        .offset(y:6)
-                        Image("widget-face-game-button2")
-                        .resizable()
-                        .frame(width: 18, height: 18)
-                        .offset(y:-8)
-                        
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.bottom)
-                    //.background(.blue)
-                    
-                  
-                    
-                    ZStack(alignment: .bottomTrailing){
-                        Color.red.opacity(0)
-                        Image("widget-face-game-dec")
-                            
-                    }
-                    .frame(height: 50)
-                    //.background(.green)
-                    
-                }
-               
-                //.background(.yellow)
-              
-                   
-                    
-                   
-              
-                
-                
+
+                gameLifeButtons(themeColors: themeColors)
             }
-           
-                .frame(width: geometry.size.width, height: geometry.size.height)
-                    .background(
-                        ZStack{
-                            LinearGradient(colors: [Color(hex: 0xD7D7D7), Color(hex: 0xBCBCBC)], startPoint: .top, endPoint: .bottom)
-                            LinearGradient(colors: [Color.white.opacity(0.2), Color.black.opacity(0.3)], startPoint: .topLeading, endPoint: .bottomTrailing)
-                         
-                            
-                            
-                        }
-                        
-                        
-                        
-                    )
-            
+            .frame(width: geometry.size.width, height: geometry.size.height)
+            //console bg
+            .background(
+                LinearGradient(colors: themeColors.backgroundGradient!, startPoint: .topLeading, endPoint: .bottomTrailing)
+                 
+                
+            )
         }
-        
+    }
+
+    @ViewBuilder
+    private func gameLifeInProgressView(themeColors: WidgetThemeColors) -> some View {
+        VStack(alignment: .leading) {
+            Text("You have \nearned")
+                .font(.custom("Home Video Bold", size: 11, relativeTo: .caption))
+                .foregroundStyle(Color.black.opacity(0.6))
+                .padding(.bottom, 4)
+            AnimatedCentsView(
+                dollarAmount: Int(entry.currentEarned),
+                baseCents: Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100),
+                startTime: entry.startTime,
+                endTime: entry.endTime,
+                isOff: entry.isOff,
+                font: .custom("Home Video", size: 26, relativeTo: .title),
+                fontWeight: .regular,
+                foregroundColor: Color.black.opacity(0.6),
+                currencySymbol: localCurrencySymbol ?? "$"
+            )
+        }
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .padding(.leading, 24)
+    }
+
+    @ViewBuilder
+    private func gameLifeCongratulationsView(themeColors: WidgetThemeColors) -> some View {
+        VStack(alignment: .leading) {
+            Text("Total earned")
+                .font(.custom("Home Video Bold", size: 11, relativeTo: .caption))
+                .foregroundStyle(Color.black.opacity(0.6))
+                .padding(.bottom, 4)
+            Text(localCurrencySymbol ?? "$")
+                .font(.custom("Home Video", size: 26, relativeTo: .title))
+                .foregroundStyle(.black.opacity(0.6))
+            + Text(String(format: "%.2f", entry.currentEarned))
+                .font(.custom("Home Video", size: 26, relativeTo: .title))
+                .foregroundStyle(.black.opacity(0.6))
+
+            Text(#"\o/"#)
+                .font(.custom("Home Video", size: 20, relativeTo: .body))
+                .foregroundStyle(.black.opacity(0.6))
+                .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .padding(.leading, 24)
+    }
+
+    @ViewBuilder
+    private func gameLifeOffDayView(themeColors: WidgetThemeColors) -> some View {
+        Text("Day off")
+            .font(.custom("Home Video", size: 26))
+            .foregroundStyle(.black.opacity(0.6))
+    }
+
+    @ViewBuilder
+    private func gameLifeScreenFrame<Content: View>(themeColors: WidgetThemeColors, @ViewBuilder content: () -> Content) -> some View {
+      
+
+        ZStack {
+            // Screen border    
+            Rectangle()
+                .fill(
+                    LinearGradient( colors:
+                                        themeColors.accentGradient! ,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 15)
+                        .stroke(LinearGradient(colors: [Color.black.opacity(0.01), Color.black.opacity(0.3)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1)
+                )
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .cornerRadius(20)
+                .padding(7)
+
+            // LCD screen (always the same regardless of theme)
+            RoundedRectangle(cornerRadius: 14)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .foregroundStyle(
+                    EllipticalGradient(
+                        stops: [
+                            Gradient.Stop(color: Color(red: 0.58, green: 0.59, blue: 0.34), location: 0.00),
+                            Gradient.Stop(color: Color(red: 0.46, green: 0.47, blue: 0.19), location: 1.00)
+                        ],
+                        center: UnitPoint(x: 0.5, y: 0.51)
+                    )
+                    .shadow(.inner(color: .black.opacity(0.25), radius: 0, x: 2, y: 2))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14)
+                        .stroke(.black.opacity(0.2))
+                )
+                .padding(14)
+
+            // Content
+            content()
+        }
+    }
+
+    @ViewBuilder
+    private func gameLifeButtons(themeColors: WidgetThemeColors) -> some View {
+        ZStack(alignment: .center) {
+            HStack(spacing: 10) {
+                Image(themeColors.getImageName("widget-face-game-plus"))
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: gameIconSize, height: gameIconSize)
+                Image(themeColors.getImageName("widget-face-game-button1"))
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: gameButton1Size, height: gameButton1Size * 0.88)
+                    .offset(y: 10)
+                Image(themeColors.getImageName("widget-face-game-button1"))
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: gameButton1Size, height: gameButton1Size * 0.88)
+                    .offset(y: 10)
+                Image(themeColors.getImageName("widget-face-game-button2"))
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: gameButton2Size, height: gameButton2Size)
+                    .offset(y: 6)
+                Image(themeColors.getImageName("widget-face-game-button2"))
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: gameButton2Size, height: gameButton2Size)
+                    .offset(y: -8)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.bottom)
+
+            ZStack(alignment: .bottomTrailing) {
+                Color.red.opacity(0)
+                Image(themeColors.getImageName("widget-face-game-dec"))
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: gameIconSize, height: gameIconSize)
+            }
+            .frame(height: 50)
+        }
     }
     //MARK: - CLI View
     @ViewBuilder
     private func cliView() -> some View {
-        VStack(alignment: .leading){
-            
+        let themeColors = getThemeColors()
+
+        VStack(alignment: .leading) {
             if !entry.isOff {
-                if !entry.showCongratulations {
-                    VStack(alignment: .leading){
-                        Text("Earned")
-                            .font(.custom("Home Video", size: 24))
-                            .foregroundStyle(Color(hex: 0xFFCB67))
-                            .padding(.bottom,4)
-                        Text(localCurrencySymbol ?? "$")
-                            .font(.custom("Home Video", size: 24))
-                            .foregroundStyle(Color(hex: 0x40B24A))
-                        + Text(String(format: "%.2f", entry.currentEarned))
-                            .font(.custom("Home Video", size: 26))
-                            .foregroundStyle(Color(hex: 0x40B24A))
-                        Text(">_")
-                            .font(.custom("Home Video", size: 24))
-                            .foregroundStyle(.white)
-                            .padding(.top,4)
-                        
-                       
-                    }
-                    .frame(maxWidth: .infinity, alignment: .topLeading)
-                    .padding(.leading, 24)
-                   
-                }else {
-                    VStack(alignment: .leading){
-                        Text("Total\nearned")
-                            .font(.custom("Home Video", size: 24))
-                            .foregroundStyle(Color(hex: 0xFFCB67))
-                            .padding(.bottom,4)
-                        Text(localCurrencySymbol ?? "$")
-                            .font(.custom("Home Video", size: 24))
-                            .foregroundStyle(Color(hex: 0x40B24A))
-                        + Text(String(format: "%.2f", entry.currentEarned))
-                            .font(.custom("Home Video", size: 26))
-                            .foregroundStyle(Color(hex: 0x40B24A))
-                        
-                        Text(">_")
-                            .font(.custom("Home Video", size: 24))
-                            .foregroundStyle(.white)
-                            .padding(.top,4)
-                  
-                    }
-                    .frame(maxWidth: .infinity, alignment: .topLeading)
-                    .padding(.leading, 24)
-                  
-                    
+                if entry.showCongratulations {
+                    cliCongratulationsView(themeColors: themeColors)
+                } else {
+                    cliInProgressView(themeColors: themeColors)
                 }
-             
-         
-            }else {
-                VStack(alignment: .leading){
-                    Text("No Work")
-                        .font(.custom("Home Video", size: 24))
-                        .foregroundStyle(.white.opacity(0.6))
-                        .padding(.bottom)
-                   
-                    Text(":)")
-                        .font(.custom("Home Video", size: 24))
-                        .foregroundStyle(.white.opacity(0.6))
-                }
-               
+            } else {
+                cliOffDayView(themeColors: themeColors)
             }
         }
     }
 
-    // MARK: - Default View
     @ViewBuilder
-    private func defaultView() -> some View {
-        ZStack(alignment: .center) {
-            Image(systemName: "square.and.pencil")
-                .font(.title)
-                .offset(y: -20)
-            Text("Tap and hold to edit")
-                .multilineTextAlignment(.center)
-                .offset(y: 20)
-                .padding()
+    private func cliInProgressView(themeColors: WidgetThemeColors) -> some View {
+        VStack(alignment: .leading) {
+            Text("Earned")
+                .font(.custom("Home Video", size: 24, relativeTo: .title2))
+                .foregroundStyle(themeColors.textSecondary)
+                .padding(.bottom, 4)
+            AnimatedCentsView(
+                dollarAmount: Int(entry.currentEarned),
+                baseCents: Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100),
+                startTime: entry.startTime,
+                endTime: entry.endTime,
+                isOff: entry.isOff,
+                font: .custom("Home Video", size: 24, relativeTo: .title2),
+                fontWeight: .bold,
+                foregroundColor: themeColors.textPrimary,
+                currencySymbol: localCurrencySymbol ?? "$"
+            )
+            Text(">_")
+                .font(.custom("Home Video", size: 24, relativeTo: .title2))
+                .foregroundStyle(themeColors.textSecondary)
+                .padding(.top, 4)
         }
-        .unredacted()// without this, the view will be redacted(wireframe like)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .padding(.leading, 24)
     }
 
-    // MARK: - Subviews
+    @ViewBuilder
+    private func cliCongratulationsView(themeColors: WidgetThemeColors) -> some View {
+        VStack(alignment: .leading) {
+            Text("Total\nearned")
+                .font(.custom("Home Video", size: 24, relativeTo: .title2))
+                .foregroundStyle(themeColors.textSecondary)
+                .padding(.bottom, 4)
+            Text(localCurrencySymbol ?? "$")
+                .font(.custom("Home Video", size: 24, relativeTo: .title2))
+                .foregroundStyle(themeColors.textPrimary)
+            + Text(String(format: "%.2f", entry.currentEarned))
+                .font(.custom("Home Video", size: 26,))
+                .fontWeight(.bold)
+                .foregroundStyle(themeColors.textPrimary)
+
+            Text(">_")
+                .font(.custom("Home Video", size: 24, relativeTo: .title2))
+                .foregroundStyle(themeColors.textSecondary)
+                .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .padding(.leading, 24)
+    }
 
     @ViewBuilder
-    private func congratulationsView() -> some View {
+    private func cliOffDayView(themeColors: WidgetThemeColors) -> some View {
+        VStack(alignment: .leading) {
+            Text("No Work")
+                .font(.custom("Home Video", size: 24, relativeTo: .title2))
+                .foregroundStyle(themeColors.textSecondary)
+                .padding(.bottom)
+
+            Text(":)")
+                .font(.custom("Home Video", size: 24, relativeTo: .title2))
+                .fontWeight(.bold)
+                .foregroundStyle(themeColors.textPrimary)
+        }
+    }
+
+//    // MARK: - Default View
+//    @ViewBuilder
+//    private func defaultView() -> some View {
+//        ZStack(alignment: .center) {
+//            Image(systemName: "square.and.pencil")
+//                .font(.title)
+//                .offset(y: -20)
+//            Text("Tap and hold to edit")
+//                .multilineTextAlignment(.center)
+//                .offset(y: 20)
+//                .padding()
+//        }
+//        .unredacted()// without this, the view will be redacted(wireframe like)
+//    }
+
+    // MARK: - Subviews (Shared Components)
+
+    @ViewBuilder
+    private func congratulationsView(message: String = "Today earned", textColor: Color) -> some View {
         VStack(){
-            Text("🎉")
-            Text("Congrats! Today you earned")
+            Text("🎊")
+                .font(.system(size: 34))
+                .fontWeight(.medium)
+            Text(message)
                 .font(.subheadline)
-                .foregroundColor(.white.opacity(0.5))
+                .foregroundColor(textColor.opacity(0.6))
                 .multilineTextAlignment(.center)
-            earnedTextView()
+            earnedTextView(textColor: textColor)
         }
     }
 
     @ViewBuilder
-    private func earnedTextView(font: Font = .largeTitle) -> some View {
-        Text(localCurrencySymbol ?? "$")
-            .font(font)
-            .fontWeight(.medium)
-            .foregroundColor(.white)
-        + Text(String(format: "%.2f", entry.currentEarned))
-            .font(font)
-            .fontWeight(.medium)
-            .foregroundColor(.white)
+    private func offdayView(textColor: Color, message: String = "Off Day", emoji: String = "😴") -> some View {
+        VStack(spacing: 16) {
+            Text(emoji)
+                .font(.system(size:24))
+                .opacity(0.6)
+            Text(message)
+                .font(.title2)
+                .foregroundColor(textColor)
+                .fontWeight(.semibold)
+
+        }
     }
 
     @ViewBuilder
-    private func progressRing() -> some View {
+    private func timeRangeView(startTime: Date, endTime: Date, textColor: Color) -> some View {
+        HStack {
+            Text(convertHourToString(time: startTime))
+                .foregroundColor(textColor)
+                .font(.caption2)
+            Spacer()
+            Text(convertHourToString(time: endTime))
+                .foregroundColor(textColor)
+                .font(.caption2)
+        }
+    }
+
+    @ViewBuilder
+    private func earnedTextView(font: Font = .largeTitle, textColor: Color) -> some View {
+        let dollarAmount = Int(entry.currentEarned)
+        let baseCents = Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100)
+
+        AnimatedCentsView(
+            dollarAmount: dollarAmount,
+            baseCents: baseCents,
+            startTime: entry.startTime,
+            endTime: entry.endTime,
+            isOff: entry.isOff,
+            font: font,
+            fontWeight: .medium,
+            foregroundColor: textColor,
+            currencySymbol: localCurrencySymbol ?? "$"
+        )
+    }
+
+    @ViewBuilder
+    private func progressRing(ringColor: Color? = nil, trackColor: Color? = nil) -> some View {
+        let defaultRingColor = Color(hex: 0xFCF438)
+        let actualRingColor = ringColor ?? defaultRingColor
+
         ZStack {
-            CircularProgressView(progress: entry.progress / 2, startColor: Color(hex: 0xFCF438), endColor: Color(hex: 0xFCF438))
+            CircularProgressView(progress: entry.progress / 2, startColor: actualRingColor, endColor: actualRingColor, trackColor: trackColor ?? Color.white.opacity(0.2))
                 .frame(maxWidth: 140)
                 //.offset(y: 16)
             Text(Image(systemName: "sun.max.fill"))
                 .font(.footnote)
-                .foregroundColor(.white.opacity(0.4))
+                .foregroundColor(trackColor)
                 .offset(y: -16)
         }
     }
@@ -823,6 +1148,6 @@ struct SalaryCounterWidgetView: View,Identifiable {
 #Preview("Widget", as: .systemSmall) {
     SalaryCounterWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 522.78, progress: 0.5, showCongratulations: false, widgetFace: WidgetFace(id: "CLI"))
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 522.78, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Game Life"), forceDefaultTheme: false)
    
 }
