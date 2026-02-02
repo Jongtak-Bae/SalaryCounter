@@ -51,7 +51,7 @@ enum WidgetTheme: String, CaseIterable, Identifiable {
             return [.theme1, .theme2, .theme3, .theme4]
         case "Progress Bar", "CLI":
             return [.theme1, .theme2]  // Only 2 themes supported
-        case "Gold Coin", "Dollars":
+        case "Gold Coin", "Dollars", "Vintage":
             return [.theme1]
         default:
             return [.theme1, .theme2, .theme3]
@@ -328,19 +328,11 @@ enum WidgetTheme: String, CaseIterable, Identifiable {
             )
         case .theme2:
             return WidgetThemeColors(
-                background: .clear,
-                backgroundGradient: [Color(hex: 0xC8B8A0), Color(hex: 0xA89878)],
-                gradientType: .linear(startPoint: .top, endPoint: .bottom),
-                textPrimary: Color.black.opacity(0.6),
-                textSecondary: Color.black.opacity(0.6)
+             
             )
         case .theme3:
             return WidgetThemeColors(
-                background: .clear,
-                backgroundGradient: [Color(hex: 0xE8D8C5), Color(hex: 0xC8B8A5)],
-                gradientType: .linear(startPoint: .top, endPoint: .bottom),
-                textPrimary: Color.black.opacity(0.6),
-                textSecondary: Color.black.opacity(0.6)
+             
             )
         case .theme4:
             return WidgetThemeColors()  // Not used
@@ -377,32 +369,29 @@ enum WidgetTheme: String, CaseIterable, Identifiable {
                 background: .clear,
                 backgroundGradient: [Color(hex: 0xBEDDF4), Color(hex: 0x799FBC)],  // Light blue to darker blue
                 gradientType: .linear(startPoint: .top, endPoint: .bottom),
-                textPrimary: Color.white,
-                textSecondary: Color.white.opacity(0.6)
+                accentGradient: [Color(hex: 0xC2DBED), Color(hex: 0x516C7E)]
+              
             )
         case .theme2:  // Yellow
             return WidgetThemeColors(
                 background: .clear,
-                backgroundGradient: [Color(hex: 0xFFF4D4), Color(hex: 0xE8C87C)],  // Light yellow to golden yellow
+                backgroundGradient: [Color(hex: 0xF4E8BE), Color(hex: 0xBCB379)],  // Light yellow to golden yellow
                 gradientType: .linear(startPoint: .top, endPoint: .bottom),
-                textPrimary: Color.white,
-                textSecondary: Color.white.opacity(0.6)
+                accentGradient: [Color(hex: 0xEDECC2), Color(hex: 0x7E7751)]
             )
         case .theme3:  // Pink
             return WidgetThemeColors(
                 background: .clear,
-                backgroundGradient: [Color(hex: 0xFFD9E8), Color(hex: 0xE89BB8)],  // Light pink to darker pink
+                backgroundGradient: [Color(hex: 0xF4BEBE), Color(hex: 0xBC7979)],  // Light pink to darker pink
                 gradientType: .linear(startPoint: .top, endPoint: .bottom),
-                textPrimary: Color.white,
-                textSecondary: Color.white.opacity(0.6)
+                accentGradient: [Color(hex: 0xEDC2C2), Color(hex: 0x7E5151)]
             )
         case .theme4:  // Green
             return WidgetThemeColors(
                 background: .clear,
-                backgroundGradient: [Color(hex: 0xD4F4DD), Color(hex: 0x8BC99F)],  // Light green to darker green
+                backgroundGradient: [Color(hex: 0xBEF4C8), Color(hex: 0x79BC85)],  // Light green to darker green
                 gradientType: .linear(startPoint: .top, endPoint: .bottom),
-                textPrimary: Color.white,
-                textSecondary: Color.white.opacity(0.6)
+                accentGradient: [Color(hex: 0xC2EDCA), Color(hex: 0x517E59)]
             )
         }
     }

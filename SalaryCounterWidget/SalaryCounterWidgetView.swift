@@ -8,7 +8,7 @@
 import SwiftUI
 import WidgetKit
 
-// MARK: - Animated Cents View (Timer-based)
+// MARK: - Static Cents View (Shows actual earned cents)
 struct AnimatedCentsView: View {
     let dollarAmount: Int
     let baseCents: Int
@@ -21,8 +21,9 @@ struct AnimatedCentsView: View {
     let currencySymbol: String
 
     var body: some View {
-        let now = Date()
-        let isWorkTime = !isOff && now >= startTime && now <= endTime
+        // Commented off animation - now always shows actual earned cents (baseCents)
+        // let now = Date()
+        // let isWorkTime = !isOff && now >= startTime && now <= endTime
 
         HStack(spacing: 0) {
             Text(currencySymbol)
@@ -35,47 +36,54 @@ struct AnimatedCentsView: View {
                 .fontWeight(fontWeight)
                 .foregroundColor(foregroundColor)
 
-            if isWorkTime {
-                // Timer-based cents (00-59 from seconds)
-                TimerSecondsExtractor(
-                    font: font,
-                    fontWeight: fontWeight,
-                    foregroundColor: foregroundColor
-                )
-            } else {
-                Text(String(format: "%02d", baseCents))
-                    .font(font)
-                    .fontWeight(fontWeight)
-                    .foregroundColor(foregroundColor)
-                    .monospacedDigit()
-            }
-        }
-    }
-}
-
-// MARK: - Timer Seconds Extractor
-struct TimerSecondsExtractor: View {
-    let font: Font
-    let fontWeight: Font.Weight
-    let foregroundColor: Color
-
-    var body: some View {
-        // TimelineView is required for .contentTransition animations to work
-        TimelineView(.periodic(from: Date(), by: 1.0)) { context in
-            let seconds = Calendar.current.component(.second, from: context.date)
-            // Map 60 seconds to 100 cent values (00-99)
-            let centsValue = Int((Double(seconds) * 100.0) / 60.0)
-
-            Text(String(format: "%02d", centsValue))
+            // Always show actual earned cents instead of timer animation
+            Text(String(format: "%02d", baseCents))
                 .font(font)
                 .fontWeight(fontWeight)
                 .foregroundColor(foregroundColor)
                 .monospacedDigit()
-                .contentTransition(.numericText(value: Double(centsValue)))
-                .animation(.smooth, value: centsValue)
+
+            // Commented off timer-based animation:
+            // if isWorkTime {
+            //     TimerSecondsExtractor(
+            //         font: font,
+            //         fontWeight: fontWeight,
+            //         foregroundColor: foregroundColor
+            //     )
+            // } else {
+            //     Text(String(format: "%02d", baseCents))
+            //         .font(font)
+            //         .fontWeight(fontWeight)
+            //         .foregroundColor(foregroundColor)
+            //         .monospacedDigit()
+            // }
         }
     }
 }
+
+// MARK: - Timer Seconds Extractor (No longer used - commented off)
+// struct TimerSecondsExtractor: View {
+//     let font: Font
+//     let fontWeight: Font.Weight
+//     let foregroundColor: Color
+//
+//     var body: some View {
+//         // TimelineView is required for .contentTransition animations to work
+//         TimelineView(.periodic(from: Date(), by: 1.0)) { context in
+//             let seconds = Calendar.current.component(.second, from: context.date)
+//             // Map 60 seconds to 100 cent values (00-99)
+//             let centsValue = Int((Double(seconds) * 100.0) / 60.0)
+//
+//             Text(String(format: "%02d", centsValue))
+//                 .font(font)
+//                 .fontWeight(fontWeight)
+//                 .foregroundColor(foregroundColor)
+//                 .monospacedDigit()
+//                 .contentTransition(.numericText(value: Double(centsValue)))
+//                 .animation(.smooth, value: centsValue)
+//         }
+//     }
+// }
 
 // MARK: - Salary Counter Widget View
 struct SalaryCounterWidgetView: View,Identifiable {
@@ -148,25 +156,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
         return defaultTheme.colors(for: widgetName)
     }
 
-    /// Get gradient colors for Digi Pet outer circle based on theme
-    private func getDigiPetCircleGradient() -> [Color] {
-        let widgetName = entry.widgetFace.id
-
-        // Determine which theme is active
-        let themeRawValue = UserDefaults(suiteName: "group.salarycounter")?.string(forKey: "widgetTheme_\(widgetName)")
-        let theme = WidgetTheme(rawValue: themeRawValue ?? "") ?? WidgetTheme.defaultTheme(for: widgetName)
-
-        switch theme {
-        case .theme1:  // Blue - slightly darker than background
-            return [Color(hex: 0xC2DBED), Color(hex: 0x516C7E)]
-        case .theme2:  // Yellow - slightly darker than background
-            return [Color(hex: 0xF5E8C0), Color(hex: 0xD4B668)]
-        case .theme3:  // Pink - slightly darker than background
-            return [Color(hex: 0xF0C5D8), Color(hex: 0xD587A4)]
-        case .theme4:  // Green - slightly darker than background
-            return [Color(hex: 0xC0E8CC), Color(hex: 0x77B58B)]
-        }
-    }
+  
 
     // MARK: - Progress Ring View
     @ViewBuilder
@@ -189,7 +179,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     @ViewBuilder
     private func progressRingInProgressView(themeColors: WidgetThemeColors) -> some View {
         Spacer()
-        Text("You have earned")
+        Text(NSLocalizedString("You have earned", comment: ""))
             .font(.subheadline)
             .foregroundColor(themeColors.textSecondary)
 
@@ -206,7 +196,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     @ViewBuilder
     private func progressRingOffDayView(themeColors: WidgetThemeColors) -> some View {
         ZStack {
-            Text("Off Day")
+            Text(NSLocalizedString("Off Day", comment: ""))
                 .foregroundColor(themeColors.textSecondary)
                 .font(.title2)
                 .fontWeight(.semibold)
@@ -244,7 +234,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     @ViewBuilder
     private func moneyMoneyInProgressView(themeColors: WidgetThemeColors) -> some View {
         VStack(alignment: .leading) {
-            Text("You have earned")
+            Text(NSLocalizedString("You have earned", comment: ""))
                 .foregroundColor(themeColors.textSecondary)
                 .font(.caption)
 
@@ -304,7 +294,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
         let dotColor = themeColors.dotColor ?? .white
 
         Spacer()
-        Text("You have earned")
+        Text(NSLocalizedString("You have earned", comment: ""))
             .font(.subheadline)
             .foregroundColor(themeColors.textSecondary)
 
@@ -336,7 +326,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
 
         VStack(spacing: 12) {
             Spacer()
-            Text("Off Day")
+            Text(NSLocalizedString("Off Day", comment: ""))
                 .foregroundColor(themeColors.textSecondary)
                 .fontWeight(.semibold)
             SimleDot(dotColor: dotColor.opacity(0.2))
@@ -508,7 +498,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     @ViewBuilder
     private func goldCoinCongratulationsView() -> some View {
         VStack(alignment: .leading) {
-            Text("Today you earned")
+            Text(NSLocalizedString("Today you earned", comment: ""))
             AnimatedCentsView(
                 dollarAmount: Int(entry.currentEarned),
                 baseCents: Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100),
@@ -527,7 +517,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
 
     @ViewBuilder
     private func goldCoinOffDayView() -> some View {
-        Text("Enjoy your day off :)")
+        Text(NSLocalizedString("Enjoy your day off :)", comment: ""))
             .foregroundColor(.white)
             .fontWeight(.medium)
             .padding()
@@ -648,7 +638,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     @ViewBuilder
     private func vintageInProgressView(themeColors: WidgetThemeColors) -> some View {
         VStack(alignment: .leading) {
-            Text("You have \nearned")
+            Text(NSLocalizedString("You have \nearned", comment: ""))
                 .font(.custom("Home Video Bold", size: 11, relativeTo: .caption))
                 .foregroundStyle(themeColors.textPrimary)
                 .padding(.bottom, 4)
@@ -677,7 +667,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     @ViewBuilder
     private func vintageCongratulationsView(themeColors: WidgetThemeColors) -> some View {
         VStack(alignment: .leading) {
-            Text("Total earned")
+            Text(NSLocalizedString("Total earned", comment: ""))
                 .font(.custom("Home Video Bold", size: 11, relativeTo: .caption))
                 .foregroundStyle(themeColors.textPrimary)
                 .padding(.bottom, 4)
@@ -700,7 +690,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
 
     @ViewBuilder
     private func vintageOffDayView(themeColors: WidgetThemeColors) -> some View {
-        Text("Day off")
+        Text(NSLocalizedString("Day off", comment: ""))
             .font(.custom("Home Video", size: 26))
             .foregroundStyle(themeColors.textPrimary)
     }
@@ -779,7 +769,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     @ViewBuilder
     private func gameLifeInProgressView(themeColors: WidgetThemeColors) -> some View {
         VStack(alignment: .leading) {
-            Text("You have \nearned")
+            Text(NSLocalizedString("You have \nearned", comment: ""))
                 .font(.custom("Home Video Bold", size: 11, relativeTo: .caption))
                 .foregroundStyle(Color.black.opacity(0.6))
                 .padding(.bottom, 4)
@@ -802,7 +792,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     @ViewBuilder
     private func gameLifeCongratulationsView(themeColors: WidgetThemeColors) -> some View {
         VStack(alignment: .leading) {
-            Text("Total earned")
+            Text(NSLocalizedString("Total earned", comment: ""))
                 .font(.custom("Home Video Bold", size: 11, relativeTo: .caption))
                 .foregroundStyle(Color.black.opacity(0.6))
                 .padding(.bottom, 4)
@@ -824,7 +814,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
 
     @ViewBuilder
     private func gameLifeOffDayView(themeColors: WidgetThemeColors) -> some View {
-        Text("Day off")
+        Text(NSLocalizedString("Day off", comment: ""))
             .font(.custom("Home Video", size: 26))
             .foregroundStyle(.black.opacity(0.6))
     }
@@ -965,7 +955,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     @ViewBuilder
     private func cliCongratulationsView(themeColors: WidgetThemeColors) -> some View {
         VStack(alignment: .leading) {
-            Text("Total\nearned")
+            Text(NSLocalizedString("Total\nearned", comment: ""))
                 .font(.custom("Home Video", size: 24, relativeTo: .title2))
                 .foregroundStyle(themeColors.textSecondary)
                 .padding(.bottom, 4)
@@ -1019,7 +1009,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     // MARK: - Subviews (Shared Components)
 
     @ViewBuilder
-    private func congratulationsView(message: String = "Today earned", textColor: Color) -> some View {
+    private func congratulationsView(message: String = NSLocalizedString("Today earned", comment: ""), textColor: Color) -> some View {
         VStack(){
             Text("🎊")
                 .font(.system(size: 34))
@@ -1033,7 +1023,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
     }
 
     @ViewBuilder
-    private func offdayView(textColor: Color, message: String = "Off Day", emoji: String = "😴") -> some View {
+    private func offdayView(textColor: Color, message: String = NSLocalizedString("Off Day", comment: ""), emoji: String = "😴") -> some View {
         VStack(spacing: 16) {
             Text(emoji)
                 .font(.system(size:24))
@@ -1137,7 +1127,7 @@ struct SalaryCounterWidgetView: View,Identifiable {
                 Circle()
                     .fill(
                         LinearGradient(
-                            colors: getDigiPetCircleGradient(),
+                            colors: themeColors.accentGradient!,
                             startPoint: .topTrailing,
                             endPoint: .bottomLeading
                         )
@@ -1181,9 +1171,9 @@ struct SalaryCounterWidgetView: View,Identifiable {
                                     .fill(
                                         LinearGradient(
                                             stops: [
-                                                .init(color: Color.black.opacity(0.15), location: 0.0),
-                                                .init(color: Color.black.opacity(0.15), location: 0.48),
-                                                .init(color: Color.clear, location: 0.52),
+                                                .init(color: Color.black.opacity(0.1), location: 0.0),
+                                                .init(color: Color.black.opacity(0.1), location: 0.5),
+                                                .init(color: Color.clear, location: 0.51),
                                                 .init(color: Color.clear, location: 1.0)
                                             ],
                                             startPoint: .topLeading,
@@ -1198,12 +1188,14 @@ struct SalaryCounterWidgetView: View,Identifiable {
                             if !entry.isOff {
                                 if entry.showCongratulations {
                                     digiPetCongratulationsView(themeColors: themeColors)
+                                        .frame(width: geometry.size.width * 0.5, height: geometry.size .height * 0.5)
                                 } else {
                                     digiPetInProgressView(themeColors: themeColors)
                                         .frame(width: geometry.size.width * 0.5, height: geometry.size .height * 0.5)
                                 }
                             } else {
                                 digiPetOffDayView(themeColors: themeColors)
+                                    .frame(width: geometry.size.width * 0.5, height: geometry.size .height * 0.5)
                             }
                         }
                         
@@ -1267,41 +1259,41 @@ struct SalaryCounterWidgetView: View,Identifiable {
                     .foregroundColor(Color.black.opacity(0.6))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .padding(.leading, lcdGeometry.size.width * 0.08)
-                    .padding(.top, lcdGeometry.size.height * 0.1)
+                    .padding(.top, lcdGeometry.size.height * 0.08)
 
-                // Heart icon - top right
+                // Heart icon - bottom left
                 Image("widgt-face-digipet-pet-heart")
                     .resizable()
                     .aspectRatio(contentMode: .fit)
-                    .frame(width: lcdGeometry.size.width * 0.12, height: lcdGeometry.size.width * 0.12)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                    .padding(.trailing, lcdGeometry.size.width * 0.08)
-                    .padding(.top, lcdGeometry.size.height * 0.08)
+                    .frame(width: lcdGeometry.size.width * 0.5, height: lcdGeometry.size.width * 0.5)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                    .padding(.leading, lcdGeometry.size.width * 0.08)
+                    .padding(.bottom, lcdGeometry.size.height * 0.08)
 
-                // Total amount - center
+                // Total amount - top center
                 Text(String(format: "%.0f", entry.currentEarned))
                     .font(.custom("Ark Pixel 10px M zh_cn", size: 34, relativeTo: .largeTitle))
                     .foregroundColor(Color.black.opacity(0.6))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
 
-                // Cents - bottom right
+                // Cents - top right
                 Text(String(format: ".%02d", Int((entry.currentEarned.truncatingRemainder(dividingBy: 1.0)) * 100)))
                     .font(.custom("Ark Pixel 10px M zh_cn", size: 20, relativeTo: .title3))
                     .foregroundColor(Color.black.opacity(0.6))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-                    .padding(.trailing, lcdGeometry.size.width * 0.1)
-                    .padding(.bottom, lcdGeometry.size.height * 0.12)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    .padding(.trailing, lcdGeometry.size.width * 0.08)
+                    .padding(.top, lcdGeometry.size.height * 0.4)
             }
         }
     }
 
     @ViewBuilder
     private func digiPetOffDayView(themeColors: WidgetThemeColors) -> some View {
-        // Just show ellipsis in center for off day
-        Text("...")
-            .font(.custom("Ark Pixel 10px M zh_cn", size: 34, relativeTo: .largeTitle))
+      
+        Text("OFF\nDAY")
+            .font(.custom("Ark Pixel 10px M zh_cn", size: 24, relativeTo: .largeTitle))
             .foregroundColor(Color.black.opacity(0.6))
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+//            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
     }
 
 
@@ -1351,6 +1343,6 @@ struct SalaryCounterWidgetView: View,Identifiable {
 #Preview("Widget", as: .systemSmall) {
     SalaryCounterWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: false, startTime: Date(), endTime: Date(), currentEarned: 522.78, progress: 0.5, showCongratulations: false, widgetFace: WidgetFace(id: "Digi Pet"), forceDefaultTheme: false)
+    SalaryCounterWidgetEntry(date: Date(), isPremium: false, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 522.78, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: "Digi Pet"), forceDefaultTheme: false)
    
 }

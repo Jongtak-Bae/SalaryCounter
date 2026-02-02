@@ -9,6 +9,7 @@ struct SalaryCounterWidgetEntry: TimelineEntry {
     let endTime: Date
     let currentEarned: Double
     let progress: Double
-    let showCongratulations: Bool 
+    let showCongratulations: Bool
     let widgetFace: WidgetFace
+    let forceDefaultTheme: Bool
 }

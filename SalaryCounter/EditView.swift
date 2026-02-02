@@ -220,13 +220,28 @@ struct EditView: View {
     
     private func loadSavedSettings() {
         let sharedDefaults = UserDefaults(suiteName: "group.salarycounter")
-        
+
+        // Load saved wage
+        if let savedWage = sharedDefaults?.double(forKey: "wage"), savedWage > 0 {
+            wage = savedWage
+        }
+
+        // Load saved start time
+        if let savedStartTime = sharedDefaults?.object(forKey: "startTime") as? Date {
+            startTime = savedStartTime
+        }
+
+        // Load saved end time
+        if let savedEndTime = sharedDefaults?.object(forKey: "endTime") as? Date {
+            endTime = savedEndTime
+        }
+
         // Load saved salary type
         if let savedSalaryType = sharedDefaults?.string(forKey: "salaryType"),
            let salaryType = SalaryType(rawValue: savedSalaryType) {
             selectedSalaryType = salaryType
         }
-        
+
         // Load saved workdays
         if let savedWorkdays = sharedDefaults?.array(forKey: "selectedWorkdays") as? [String] {
             selectedWorkdays = Set(savedWorkdays.compactMap { DayOfWeek(rawValue: $0) })

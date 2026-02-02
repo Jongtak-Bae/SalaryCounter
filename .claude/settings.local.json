@@ -3,7 +3,30 @@
     "allow": [
       "mcp__figma-mcp__get_screenshot",
       "Bash(xcodebuild:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "mcp__figma-mcp__get_design_context",
+      "Bash(brew install:*)",
+      "Bash(ls:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python3:*)",
+      "Bash(fontforge -script:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(swift -frontend -parse:*)",
+      "Bash(xargs:*)",
+      "Bash(chmod:*)",
+      "Bash(/Users/yiqunfang/Documents/SalaryCounter/fix_alternate_icons.sh)",
+      "Bash(done)",
+      "Bash(/Users/yiqunfang/Documents/SalaryCounter/regenerate_all_icon_sizes.sh)",
+      "Bash(plutil:*)",
+      "Bash(/Users/yiqunfang/Documents/SalaryCounter/fix_alternate_icon_contents.sh:*)",
+      "Bash(/Users/yiqunfang/Documents/SalaryCounter/setup_alternate_icons_final.sh)",
+      "Bash(/Users/yiqunfang/Documents/SalaryCounter/fix_alternate_icon_idiom.sh:*)",
+      "Bash(/Users/yiqunfang/Documents/SalaryCounter/fix_alternate_icons_minimal.sh)",
+      "Bash(/Users/yiqunfang/Documents/SalaryCounter/regenerate_opaque_icons.sh:*)",
+      "Bash(sips:*)",
+      "Bash(/Users/yiqunfang/Documents/SalaryCounter/fix_symbol_rendering.sh)"
     ]
   }
 }

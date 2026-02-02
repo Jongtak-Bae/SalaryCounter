@@ -9,9 +9,11 @@ struct PaywallView: View {
     var isInSettings: Bool = false
     
     var body: some View {
-        
-        
-        ScrollView {
+
+        VStack{
+            
+            
+            
             VStack(spacing: 0) {
                 // Decorative header with crown and symbols
                 ZStack(alignment: .top) {
@@ -22,19 +24,19 @@ struct PaywallView: View {
                                 width: 3,
                                 height: 3,
                                 points: [
-                                    [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
+                                    [0.0, 0.0], [0.8, 0.0], [1.0, 0.0],
                                     [0.0, 0.5], [0.2, 0.5], [1.0, 0.5],
                                     [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
                                 ],
                                 colors: [
-                                    Color(red: 255/255, green: 234/255, blue: 194/255).opacity(0.5),
-                                    Color(red: 245/255, green: 223/255, blue: 206/255).opacity(0.5),
-                                    Color(red: 236/255, green: 212/255, blue: 218/255).opacity(0.4),
-                                    Color(red: 245/255, green: 223/255, blue: 206/255).opacity(0.5),
-                                    Color(red: 236/255, green: 212/255, blue: 218/255).opacity(0.4),
-                                    Color(red: 227/255, green: 201/255, blue: 231/255).opacity(0.2),
+                                    Color(red: 255/255, green: 168/255, blue: 0/255).opacity(0.1),
+                                    Color(red: 236/255, green: 156/255, blue: 177/255).opacity(0.2),
+                                    Color(red: 236/255, green: 212/255, blue: 218/255).opacity(0.1),
+                                    Color(red: 255/255, green: 168/255, blue: 0/255).opacity(0.1),
+                                    Color(red: 236/255, green: 156/255, blue: 177/255).opacity(0.2),
+                                    Color(red: 132/255, green: 248/255, blue: 245/255).opacity(0.05),
                                     Color(red: 236/255, green: 212/255, blue: 218/255).opacity(0),
-                                    Color(red: 227/255, green: 201/255, blue: 231/255).opacity(0.1),
+                                    Color(red: 227/255, green: 201/255, blue: 231/255).opacity(0.0),
                                     Color(red: 217/255, green: 189/255, blue: 244/255).opacity(0)
                                 ]
                             )
@@ -46,7 +48,7 @@ struct PaywallView: View {
                         }
                     }
                     .ignoresSafeArea()
-
+                    
                     Image("app-icons-with-symbols")
                         .offset(x:20, y: 0)
                 }
@@ -63,7 +65,7 @@ struct PaywallView: View {
                             .foregroundColor(Color(hex: 0xFFA740))
                     }
                     
-                    Text("Access to all features")
+                    Text(NSLocalizedString("Access to all features", comment: ""))
                         .font(.system(size: 18, weight: .medium))
                         .foregroundColor(.primary)
                 }
@@ -76,9 +78,8 @@ struct PaywallView: View {
                     FeatureRow(icon: "checkmark.circle.fill", text: "Change app icons")
                     FeatureRow(icon: "checkmark.circle.fill", text: "Future updates")
                 }
-                .padding(.horizontal, 31)
-                .padding(.vertical, 24)
-                .frame(maxWidth: 300)
+                .padding(24)
+                .frame(maxWidth: 360)
                 .background( RoundedRectangle(cornerRadius: 16)
                     .fill(.background.quaternary)
                 )
@@ -90,68 +91,66 @@ struct PaywallView: View {
                 Link(destination: URL(string: "https://sites.google.com/view/motivcountprivacypolicy/home")!) {
                     Text("Privacy Policy")
                         .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(.black.opacity(0.5))
+                        .foregroundColor(.secondary)
                 }
                 Text("|")
                     .font(.system(size: 13, weight: .medium))
-                    .foregroundColor(.black.opacity(0.5))
+                    .foregroundColor(.secondary)
                 Link(destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!) {
-                    Text("Terms & Coditions")
+                    Text("Terms & Conditions")
                         .font(.system(size: 13, weight: .medium))
-                        .foregroundColor(.black.opacity(0.5))
+                        .foregroundColor(.secondary)
                 }
             }
             .padding(.top, 12)
+            
             Spacer()
-            // Success banner or purchase buttons
-            if hasPremiumAccess {
-                SuccessBannerView(showStorePayWall: $showStorePayWall)
-                    .padding(.top, 24)
-            } else {
-                VStack(spacing: 16) {
-                    // Restore Purchase
+            //Button Groups
+            VStack(spacing: 16) {
+                // Restore Purchase
+                Button(action: {
+                    storeManager.restorePurchases()
+                }) {
+                    Text(NSLocalizedString("Restore Purchase", comment: ""))
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundColor(Color(hex: 0x007AFF))
+                }
+                .padding(.top, 24)
+                
+                // Purchase button
+                if storeManager.isLoading {
+                    ProgressView()
+                        .frame(maxWidth: 300)
+                        .frame(height: 54)
+                } else if let product = storeManager.products.first {
                     Button(action: {
-                        storeManager.restorePurchases()
+                        storeManager.purchaseProduct(product)
                     }) {
-                        Text("Restore Purchase")
-                            .font(.system(size: 16, weight: .medium))
-                            .foregroundColor(Color(hex: 0x007AFF))
-                    }
-                    .padding(.top, 24)
-                    
-                    // Purchase button
-                    if storeManager.isLoading {
-                        ProgressView()
+                        Text("\(getLocalCurrencySymbol() ?? "$")\(product.price) \(NSLocalizedString("One time purchase", comment: ""))")
+                            .font(.system(size: 18, weight: .medium))
+                            .foregroundColor(Color("White"))
                             .frame(maxWidth: 300)
-                            .frame(height: 54)
-                    } else if let product = storeManager.products.first {
-                        Button(action: {
-                            storeManager.purchaseProduct(product)
-                        }) {
-                            Text("\(getLocalCurrencySymbol() ?? "$")\(product.price) One time purchase")
-                                .font(.system(size: 18, weight: .medium))
-                                .foregroundColor(.white)
-                                .frame(maxWidth: 300)
-                                .padding(.vertical, 17)
-                                .background(Color.black)
-                                .cornerRadius(16)
-                        }
-                    } else {
-                        Text("Loading product info...")
-                            .font(.system(size: 16))
-                            .foregroundColor(.secondary)
-                            .padding(.top, 24)
+                            .padding(.vertical, 17)
+                            .background(Color("Primary"))
+                            .cornerRadius(16)
                     }
+                } else {
+                    Text(NSLocalizedString("Loading product info...", comment: ""))
+                        .font(.system(size: 16))
+                        .foregroundColor(.secondary)
+                        .padding(.top, 24)
                 }
             }
             
-            Spacer(minLength: 40)
+            
+            
+            
         }
-        
-        .background(.background.secondary)
+
         .ignoresSafeArea(edges: .top)
-        
-        
+        .toolbar(.hidden, for: .tabBar)
+        .background(.background.secondary)
+
         .onAppear {
             storeManager.fetchProducts()
         }
@@ -163,28 +162,7 @@ struct PaywallView: View {
     }
 }
 
-    // MARK: - Subviews
-    struct SuccessBannerView: View {
-        @Binding var showStorePayWall: Bool
-        var body: some View {
-            VStack(spacing: 16) {
-                Image(systemName: "checkmark.circle.fill")
-                    .foregroundColor(.green)
-                    .font(.title)
-                Text("Purchase successful!")
-                    .font(.headline)
-                Text("You can enjoy the full features now")
-                    .font(.footnote)
-                    .foregroundColor(.gray)
-            }
-            .frame(maxWidth: 300)
-            .padding()
-            .overlay(
-                RoundedRectangle(cornerRadius: 16)
-                    .stroke(.gray.opacity(0.5), lineWidth: 1)
-            )
-        }
-    }
+
 
 
 // MARK: - Supporting Views
@@ -195,12 +173,12 @@ struct FeatureRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: icon)
-                .font(.system(size: 17, weight: .medium))
+                .font(.title3)
                 .foregroundColor(Color(hex: 0x37A91B))
 
-            Text(text)
-                .font(.system(size: 17, weight: .regular))
-                .foregroundColor(.black)
+            Text(NSLocalizedString(text, comment: ""))
+                .font(.title3)
+                .foregroundColor(.primary)
                 .tracking(-0.43)
 
             Spacer()
@@ -211,5 +189,10 @@ struct FeatureRow: View {
 
 // MARK: - Preview
 #Preview {
-    PaywallView(storeManager: StoreManager(), showStorePayWall: .constant(true))
+    Group{
+        
+        PaywallView(storeManager: StoreManager(), showStorePayWall: .constant(true))
+            .preferredColorScheme(.light)
+    }
+    
 }

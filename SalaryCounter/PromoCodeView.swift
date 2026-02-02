@@ -27,7 +27,7 @@ struct PromoCodeView: View {
                 Text("Access to all features")
                     .font(.subheadline)
                     .padding(.bottom, 24)
-                    .foregroundColor(.gray)
+                    .foregroundColor(.secondary)
             }
             HStack{
                 CustomTextField(text:$promoCode, placeholder:"Enter promo code")
@@ -71,6 +71,7 @@ struct PromoCodeView: View {
             Spacer()
         }
         .padding()
+        .toolbar(.hidden, for: .tabBar)
         .onTapGesture {
                    dismissKeyboard()  // Dismiss keyboard when tapping outside the TextField
                }

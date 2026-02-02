@@ -1,24 +1,22 @@
 import WidgetKit
 import SwiftUI
+
  // MARK: - Main Widget
     struct SalaryCounterWidget: Widget {
-        
+
         let kind: String = "SalaryCounterWidget"
-        
+
         var body: some WidgetConfiguration {
-            
-            AppIntentConfiguration(
+
+            StaticConfiguration(
                 kind: kind,
-                intent: WidgetFaceIntent.self,
-                provider: AppIntentProvider()
-                
+                provider: HomeScreenWidgetProvider()
+
             ) { entry in
                 WidgetViewFamily(entry: entry)
-                    
-                .containerBackground(for: .widget) {
-                    WidgetBackground(widgetName: entry.widgetFace.id)
-                }
-                
+                    .containerBackground(for: .widget) {
+                        BackgroundView(widgetName: entry.widgetFace.id)
+                    }
             }
             
             .contentMarginsDisabled()
@@ -56,9 +54,24 @@ import SwiftUI
             ])
             
         }
-        
+
     }
 
+// MARK: - Background View Helper
+struct BackgroundView: View {
+    let widgetName: String
+
+    var body: some View {
+        Group {
+            if let themeRawValue = UserDefaults(suiteName: "group.salarycounter")?.string(forKey: "widgetTheme_\(widgetName)"),
+               let theme = WidgetTheme(rawValue: themeRawValue) {
+                theme.colors(for: widgetName).backgroundView()
+            } else {
+                WidgetTheme.defaultTheme(for: widgetName).colors(for: widgetName).backgroundView()
+            }
+        }
+    }
+}
 
 
     

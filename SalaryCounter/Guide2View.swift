@@ -46,14 +46,14 @@ struct Guide2View: View {
                             Text("Add it to the widget page")
                         }
                     }
-                    VStack(spacing: 100){
-                        
-                        Image("guide2-5", label: Text("guide2-5"))
-                        HStack{
-                            Image(systemName: "5.circle.fill")
-                            Text("Tap the widget again to choose widget faces")
-                        }
-                    }
+//                    VStack(spacing: 100){
+//                        
+//                        Image("guide2-5", label: Text("guide2-5"))
+//                        HStack{
+//                            Image(systemName: "5.circle.fill")
+//                            Text("Tap the widget again to choose widget faces")
+//                        }
+//                    }
                 }
                 .tabViewStyle(.page)
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
@@ -74,10 +74,11 @@ struct Guide2View: View {
                             Image(systemName: "xmark")
                                 .foregroundColor(Color("Primary"))
                         }
-                        
+
                     }
                 }
             }
+            .toolbar(.hidden, for: .tabBar)
         }
     }
 }

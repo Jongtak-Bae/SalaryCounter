@@ -114,21 +114,21 @@ struct AccessoryInlineWidget: View {
 #Preview("Inline", as: .accessoryInline) {
     LockScreenWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""))
-   
+    SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""), forceDefaultTheme: false)
+
 }
 
 #Preview("Circular", as: .accessoryCircular) {
     LockScreenWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""))
-   
+    SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""), forceDefaultTheme: false)
+
 }
 
 #Preview("Rectangular", as: .accessoryRectangular) {
     LockScreenWidget()
 } timeline: {
-    SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""))
-   
+    SalaryCounterWidgetEntry(date: Date(), isPremium: true, isOff: true, startTime: Date(), endTime: Date(), currentEarned: 85.00, progress: 0.5, showCongratulations: true, widgetFace: WidgetFace(id: ""), forceDefaultTheme: false)
+
 }
 

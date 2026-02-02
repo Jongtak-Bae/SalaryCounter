@@ -18,14 +18,19 @@ struct GalleryView: View {
     //@Binding var progress: Double
    @Binding var startTime: Date
     @Binding var endTime: Date
-    
+    @Binding var newlyAddedWidgetIndex: Int?
+
     @State private var showStorePayWall: Bool = false
     @State private var showPreview: Bool = false
     @State private var selectedWidgetName: String = ""
     @State private var selectedWidgetIndex: Int = 0
 
+    // Device-aware widget size
+    private let widgetSize = WidgetSizeHelper.getSmallWidgetSize()
+    private let cornerRadius = WidgetSizeHelper.getWidgetCornerRadius()
+
     // New release widgets
-    let newReleaseWidgets = ["Digi Pet", "CLI"]
+    let newReleaseWidgets = ["Digi Pet"]
 
     // All widget view names (complete list)
     let allWidgetsList = [
@@ -41,7 +46,10 @@ struct GalleryView: View {
         "Digi Pet"          // 9 - Premium (New Release)
     ]
 
-    private let adaptiveColumn = [GridItem(.adaptive(minimum: 158))]//define the width of the grid view
+    // Computed property to use device-aware widget size
+    private var adaptiveColumn: [GridItem] {
+        [GridItem(.adaptive(minimum: widgetSize))]
+    }
 // MARK: - Body view
     var body: some View {
         NavigationView{
@@ -123,14 +131,14 @@ struct GalleryView: View {
                 // "More coming soon" placeholder
                 VStack {
                     ZStack {
-                        Text("more coming \nsoon :)")
+                        Text("More coming \nsoon :)")
                             .foregroundColor(Color("Secondary"))
-                            .frame(width: 158, height: 158)
+                            .frame(width: widgetSize, height: widgetSize)
                             .padding()
 
-                        RoundedRectangle(cornerRadius: 25.0)
+                        RoundedRectangle(cornerRadius: cornerRadius)
                             .stroke()
-                            .frame(width: 158, height: 158)
+                            .frame(width: widgetSize, height: widgetSize)
                             .foregroundColor(Color("Secondary"))
                     }
 
@@ -155,11 +163,11 @@ struct GalleryView: View {
                 forceDefaultTheme: true)
             )
             .sensoryFeedback(.increase, trigger: selectedWidgetViewList)
-            .frame(width: 158, height: 158)
+            .frame(width: widgetSize, height: widgetSize)
             .background(
                 WidgetTheme.theme1.colors(for: widgetViewName).backgroundView()
             )
-            .cornerRadius(21)
+            .cornerRadius(cornerRadius)
             .onTapGesture {
                 selectedWidgetName = widgetViewName
                 selectedWidgetIndex = globalIndex
@@ -189,6 +197,9 @@ struct GalleryView: View {
         if !selectedWidgetViewList.contains(where: { $0 == widgetViewName }){ // check if user already added in the view
             selectedWidgetViewList.append(widgetViewName)
             updateSelectedWidgetListInUserDefaults()
+
+            // Set the newly added widget index for animation
+            newlyAddedWidgetIndex = selectedWidgetViewList.count - 1
         }
         // Widget is added to collection but NOT set as current/active
         // User must manually "Set as Current" from My Widget tab

@@ -18,7 +18,6 @@
 		B1287A242C580B2600D0B0C6 /* SalaryCounterWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1287A232C580B2600D0B0C6 /* SalaryCounterWidget.swift */; };
 		B1287A262C580B2900D0B0C6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1287A252C580B2900D0B0C6 /* Assets.xcassets */; };
 		B1287A2A2C580B2900D0B0C6 /* SalaryCounterWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B1287A182C580B2600D0B0C6 /* SalaryCounterWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		B1287A2F2C580B7B00D0B0C6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1CF22B92C514DD200782F9A /* ContentView.swift */; };
 		B1327AB02C98AB5D007B5865 /* StaticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1327AAF2C98AB5D007B5865 /* StaticProvider.swift */; };
 		B1327AB12C98AB5D007B5865 /* StaticProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1327AAF2C98AB5D007B5865 /* StaticProvider.swift */; };
 		B1327AB32C9B6744007B5865 /* SimleDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1327AB22C9B6744007B5865 /* SimleDot.swift */; };
@@ -92,8 +91,15 @@
 		E704559F2F2ADDE0000455CB /* WidgetGalleryPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E704559D2F2ADDE0000455CB /* WidgetGalleryPreviewView.swift */; };
 		E70455A12F2C1851000455CB /* SalaryCounterCents.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E70455A02F2C1851000455CB /* SalaryCounterCents.ttf */; };
 		E70455A22F2C1851000455CB /* SalaryCounterCents.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E70455A02F2C1851000455CB /* SalaryCounterCents.ttf */; };
+		E70BCAC02F2FE95000A4CB01 /* AppIconCustomizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E79789C22F2FE52D0083FAE8 /* AppIconCustomizerView.swift */; };
+		E70BCAC12F2FE95600A4CB01 /* AppIconManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E79789C32F2FE52D0083FAE8 /* AppIconManager.swift */; };
+		E70BCAC22F2FE95B00A4CB01 /* AppIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = E79789C12F2FE52D0083FAE8 /* AppIcon.swift */; };
+		E73E48962F2EE01700D47587 /* ark-pixel-10px-monospaced-zh_cn.otf in Resources */ = {isa = PBXBuildFile; fileRef = E73E48952F2EE01700D47587 /* ark-pixel-10px-monospaced-zh_cn.otf */; };
+		E73E48972F2EE01700D47587 /* ark-pixel-10px-monospaced-zh_cn.otf in Resources */ = {isa = PBXBuildFile; fileRef = E73E48952F2EE01700D47587 /* ark-pixel-10px-monospaced-zh_cn.otf */; };
 		E7EAFB352F2C57DE0018AC2E /* WidgetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7EAFB342F2C57DE0018AC2E /* WidgetTheme.swift */; };
 		E7EAFB362F2C57DE0018AC2E /* WidgetTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7EAFB342F2C57DE0018AC2E /* WidgetTheme.swift */; };
+		E7EAFB372F2C57DF0018AC2F /* WidgetSizeHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7EAFB352F2C57DF0018AC2F /* WidgetSizeHelper.swift */; };
+		E7EAFB382F2C57DF0018AC30 /* WidgetSizeHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7EAFB352F2C57DF0018AC2F /* WidgetSizeHelper.swift */; };
 		FFFFFFFF2C580B2900D0B0C6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1CF22BB2C514DD500782F9A /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -180,7 +186,12 @@
 		DC8609742C75214C0040C215 /* Guide2View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Guide2View.swift; sourceTree = "<group>"; };
 		E704559D2F2ADDE0000455CB /* WidgetGalleryPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetGalleryPreviewView.swift; sourceTree = "<group>"; };
 		E70455A02F2C1851000455CB /* SalaryCounterCents.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = SalaryCounterCents.ttf; sourceTree = "<group>"; };
+		E73E48952F2EE01700D47587 /* ark-pixel-10px-monospaced-zh_cn.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ark-pixel-10px-monospaced-zh_cn.otf"; sourceTree = "<group>"; };
+		E79789C12F2FE52D0083FAE8 /* AppIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIcon.swift; sourceTree = "<group>"; };
+		E79789C22F2FE52D0083FAE8 /* AppIconCustomizerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconCustomizerView.swift; sourceTree = "<group>"; };
+		E79789C32F2FE52D0083FAE8 /* AppIconManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconManager.swift; sourceTree = "<group>"; };
 		E7EAFB342F2C57DE0018AC2E /* WidgetTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetTheme.swift; sourceTree = "<group>"; };
+		E7EAFB352F2C57DF0018AC2F /* WidgetSizeHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSizeHelper.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -244,6 +255,7 @@
 		B1496DA32CC9CBF8008DEE53 /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
+				E73E48952F2EE01700D47587 /* ark-pixel-10px-monospaced-zh_cn.otf */,
 				E70455A02F2C1851000455CB /* SalaryCounterCents.ttf */,
 				B1496DA42CC9CD0C008DEE53 /* Home Video.ttf */,
 				B1496DA52CC9CD0C008DEE53 /* Home Video Bold.ttf */,
@@ -278,7 +290,11 @@
 		B1CF22B62C514DD200782F9A /* SalaryCounter */ = {
 			isa = PBXGroup;
 			children = (
+				E79789C12F2FE52D0083FAE8 /* AppIcon.swift */,
+				E79789C22F2FE52D0083FAE8 /* AppIconCustomizerView.swift */,
+				E79789C32F2FE52D0083FAE8 /* AppIconManager.swift */,
 				E7EAFB342F2C57DE0018AC2E /* WidgetTheme.swift */,
+				E7EAFB352F2C57DF0018AC2F /* WidgetSizeHelper.swift */,
 				B17465CE2DBBDAD900DDE68C /* EarningModel.swift */,
 				B1287A322C582D0C00D0B0C6 /* SalaryCounter.entitlements */,
 				B1CF22B72C514DD200782F9A /* SalaryCounterApp.swift */,
@@ -421,6 +437,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E73E48972F2EE01700D47587 /* ark-pixel-10px-monospaced-zh_cn.otf in Resources */,
 				B1287A262C580B2900D0B0C6 /* Assets.xcassets in Resources */,
 				FFFFFFFF2C580B2900D0B0C6 /* Assets.xcassets in Resources */,
 				B1496DA72CC9CD0C008DEE53 /* Home Video.ttf in Resources */,
@@ -438,6 +455,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B1CF22BC2C514DD500782F9A /* Assets.xcassets in Resources */,
+				E73E48962F2EE01700D47587 /* ark-pixel-10px-monospaced-zh_cn.otf in Resources */,
 				B1496DA62CC9CD0C008DEE53 /* Home Video.ttf in Resources */,
 				B18BE79F2CC7CCF8003D97A1 /* GoogleService-Info.plist in Resources */,
 				E70455A22F2C1851000455CB /* SalaryCounterCents.ttf in Resources */,
@@ -462,12 +480,12 @@
 				DC8609312C729F370040C215 /* EditView.swift in Sources */,
 				B19B79042C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */,
 				E7EAFB352F2C57DE0018AC2E /* WidgetTheme.swift in Sources */,
+				E7EAFB372F2C57DF0018AC2F /* WidgetSizeHelper.swift in Sources */,
 				B107C9E52C62B9CB000A2F7E /* SalaryCounterWidgetEntry.swift in Sources */,
 				B1E74D3B2C9338450044407A /* ProgressBar2View.swift in Sources */,
 				B107C9E82C62BB3C000A2F7E /* AppIntentProvider.swift in Sources */,
 				B18BE7AC2CC7E2CE003D97A1 /* PromoCodeService.swift in Sources */,
 				B1E74D482C96025F0044407A /* WidgetViewFamily.swift in Sources */,
-				B1287A2F2C580B7B00D0B0C6 /* ContentView.swift in Sources */,
 				B18BE7942CB95A72003D97A1 /* CustomWidgetView.swift in Sources */,
 				B1E74D372C9219A00044407A /* ProgressBarView.swift in Sources */,
 				B1FAFF0E2C8B485700BAE1D1 /* PaywallView.swift in Sources */,
@@ -507,10 +525,12 @@
 				B1D8B4B52C637A9A00281594 /* AppIntentProvider.swift in Sources */,
 				DC24E8D12C64DDDD004CE700 /* SalaryCounterWidget.swift in Sources */,
 				B1E74D362C9219A00044407A /* ProgressBarView.swift in Sources */,
+				E70BCAC02F2FE95000A4CB01 /* AppIconCustomizerView.swift in Sources */,
 				B19B79032C7B7473007EDAC5 /* SalaryCounterWidgetView.swift in Sources */,
 				B1E74D432C95A8A20044407A /* Helpers.swift in Sources */,
 				B1CF22BA2C514DD200782F9A /* ContentView.swift in Sources */,
 				DC8609752C75214C0040C215 /* Guide2View.swift in Sources */,
+				E70BCAC12F2FE95600A4CB01 /* AppIconManager.swift in Sources */,
 				B1E74D472C96025F0044407A /* WidgetViewFamily.swift in Sources */,
 				B16779F12C60E53400002F98 /* CircularProgressView.swift in Sources */,
 				DC8609302C729F370040C215 /* EditView.swift in Sources */,
@@ -520,7 +540,9 @@
 				B1CF22B82C514DD200782F9A /* SalaryCounterApp.swift in Sources */,
 				B1EF0FEE2C6F6DD1000971C2 /* GuideView.swift in Sources */,
 				E7EAFB362F2C57DE0018AC2E /* WidgetTheme.swift in Sources */,
+				E7EAFB382F2C57DF0018AC30 /* WidgetSizeHelper.swift in Sources */,
 				B1E74D4A2C9603100044407A /* LockScreenWidgetView.swift in Sources */,
+				E70BCAC22F2FE95B00A4CB01 /* AppIcon.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -715,7 +737,7 @@
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = SalaryCounter/SalaryCounter.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
@@ -725,16 +747,18 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MotivCount-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MotivCount;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.6.1;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jeongpei.motivcount;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -755,7 +779,7 @@
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = SalaryCounter/SalaryCounter.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
@@ -765,16 +789,18 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "MotivCount-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MotivCount;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.6.1;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.jeongpei.motivcount;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

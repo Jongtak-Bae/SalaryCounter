@@ -14,7 +14,8 @@ struct StaticProvider: TimelineProvider {
             currentEarned: 0.0,
             progress: 0.0,
             showCongratulations: false,
-            widgetFace: WidgetFace(id: "")
+            widgetFace: WidgetFace(id: ""),
+            forceDefaultTheme: false
         )
     }
 
@@ -28,7 +29,8 @@ struct StaticProvider: TimelineProvider {
             currentEarned: 0.0,
             progress: 0.0,
             showCongratulations: false,
-            widgetFace: WidgetFace(id: "")
+            widgetFace: WidgetFace(id: ""),
+            forceDefaultTheme: false
         )
         completion(entry)
     }
@@ -70,7 +72,8 @@ struct StaticProvider: TimelineProvider {
             currentEarned: earnings.earned,
             progress: progress,
             showCongratulations: earnings.showCongratulations,
-            widgetFace: WidgetFace(id: "")
+            widgetFace: WidgetFace(id: ""),
+            forceDefaultTheme: false
         )
     }
     
@@ -117,7 +120,8 @@ struct StaticProvider: TimelineProvider {
                 currentEarned: earnings.earned,
                 progress: progress,
                 showCongratulations: earnings.showCongratulations,
-                widgetFace: WidgetFace(id: "")
+                widgetFace: WidgetFace(id: ""),
+                forceDefaultTheme: false
             ))
         }
 

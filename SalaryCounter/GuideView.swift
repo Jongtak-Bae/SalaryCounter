@@ -38,14 +38,14 @@ struct GuideView: View {
                             Text("Search MotivCount and tap Add Widget")
                         }
                     }
-                    VStack(spacing: 24){
-                        
-                        Image("onboarding4", label: Text("onboarding4"))
-                        HStack{
-                            Image(systemName: "4.circle.fill")
-                            Text("Press and hold MotivCount widget to edit Widget face")
-                        }
-                    }
+//                    VStack(spacing: 24){
+//                        
+//                        Image("onboarding4", label: Text("onboarding4"))
+//                        HStack{
+//                            Image(systemName: "4.circle.fill")
+//                            Text("Press and hold MotivCount widget to edit Widget face")
+//                        }
+//                    }
                 }
                 .tabViewStyle(.page)
                 .indexViewStyle(.page(backgroundDisplayMode: .always))
@@ -63,14 +63,15 @@ struct GuideView: View {
                         Button{
                             presentationMode.wrappedValue.dismiss()
                         } label: {
-                            
+
                             Image(systemName: "xmark")
                                 .foregroundColor(Color("Primary"))
                         }
-                            
+
                     }
                     }
                 }
+            .toolbar(.hidden, for: .tabBar)
             }
         }
     }

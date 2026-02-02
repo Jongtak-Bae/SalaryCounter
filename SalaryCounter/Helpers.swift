@@ -7,6 +7,8 @@
 
 import Foundation
 import SwiftUI
+import UIKit
+import WidgetKit
 
 // Used for creating colors using hex codes.
 extension Color {
@@ -152,6 +154,18 @@ func getLocalCurrencySymbol() -> String? {
     
 }
 
+// MARK: - Global Widget Face Management
+func getActiveWidgetFace() -> String {
+    let defaults = UserDefaults(suiteName: "group.salarycounter")
+    return defaults?.string(forKey: "activeWidgetFace") ?? "Progress Ring"
+}
+
+func setActiveWidgetFace(_ faceName: String) {
+    let defaults = UserDefaults(suiteName: "group.salarycounter")
+    defaults?.set(faceName, forKey: "activeWidgetFace")
+    WidgetCenter.shared.reloadAllTimelines()
+}
+
 // MARK: - Custom Text Field
 struct CustomTextField: View {
     @Binding var text: String
@@ -162,7 +176,7 @@ struct CustomTextField: View {
     var keyboardType: UIKeyboardType = .default
     var textSize: CGFloat = 18.0 // New: Text size for input
     var height: CGFloat = 32.0 // New: Height of the TextField
-    
+
     var body: some View {
         HStack {
             // Optional icon in front of the text field
@@ -170,7 +184,7 @@ struct CustomTextField: View {
                 Image(systemName: icon)
                     .foregroundColor(.gray)
             }
-            
+
             // TextField with customizable text size and height
             TextField(placeholder, text: $text)
                 .keyboardType(keyboardType)

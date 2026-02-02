@@ -19,7 +19,7 @@ struct WelcomeView: View {
                 .resizable()
                 .frame(width: 48, height: 48)
                 .cornerRadius(14)
-            Text("Welcome to Salary Counter")
+            Text(NSLocalizedString("Welcome to Salary Counter", comment: ""))
                 .font(.largeTitle)
                 .fontWeight(.bold)
                 .padding(.bottom, 40)
@@ -87,19 +87,20 @@ struct HighLightingView: View {
     var iconColor: Color
     var title: String
     var description: String
-    
-    
+
+
     var body: some View {
-        HStack(alignment: .center){
+        HStack(alignment: .center, spacing: 16){
             Image(systemName: icon)
                 .font(/*@START_MENU_TOKEN@*/.title/*@END_MENU_TOKEN@*/)
                 .foregroundColor(iconColor)
                 .symbolRenderingMode(.hierarchical)
-            
+                .frame(width: 24, height: 24)
+
             VStack(alignment: .leading){
-                Text(title)
+                Text(NSLocalizedString(title, comment: ""))
                     .font(.headline)
-                Text(description)
+                Text(NSLocalizedString(description, comment: ""))
                     .foregroundColor(Color("Secondary"))
             }
         }
