@@ -242,7 +242,8 @@ struct MyWidgetTab: View {
                                 }
                         }
                     }
-                    .padding(.horizontal, sideInset)
+                    .padding(.leading, sideInset)
+                    .padding(.trailing, sideInset + spacing)
                     .scrollTargetLayout()
                 }
                 .scrollTargetBehavior(.viewAligned)
