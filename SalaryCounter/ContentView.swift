@@ -242,12 +242,16 @@ struct MyWidgetTab: View {
                                 }
                         }
                     }
-                    .padding(.leading, sideInset)
-                    .padding(.trailing, sideInset + spacing)
                     .scrollTargetLayout()
                 }
                 .scrollTargetBehavior(.viewAligned)
                 .scrollPosition(id: $scrolledID, anchor: .center)
+                .safeAreaInset(edge: .leading, spacing: 0) {
+                    Color.clear.frame(width: sideInset)
+                }
+                .safeAreaInset(edge: .trailing, spacing: 0) {
+                    Color.clear.frame(width: sideInset)
+                }
                 .onChange(of: scrolledID) { _, newID in
                     if let newID = newID, selectedWidgetViewList.indices.contains(newID) {
                         selectedCarouselIndex = newID

@@ -52,8 +52,8 @@ struct GalleryView: View {
     }
 // MARK: - Body view
     var body: some View {
-        NavigationView{
-            ScrollView(.vertical){
+        NavigationStack {
+            ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 24) {
                     // New Release Section
                     newReleaseSection
@@ -61,12 +61,12 @@ struct GalleryView: View {
                     // All Widgets Section
                     allWidgetsSection
                 }
-                .padding()
-                Spacer()
+                .padding(.horizontal)
+                .padding(.top, 8)
+                .padding(.bottom)
             }
             .navigationTitle("Gallery")
             .navigationBarTitleDisplayMode(.large)
-
         }
         .sheet(isPresented: $showStorePayWall) {
             PaywallView(storeManager: storeManager, showStorePayWall: $showStorePayWall)
