@@ -30,9 +30,8 @@ class EarningModel: ObservableObject {
         if lastResetDate == nil {
             lastResetDate = Date()
         }
-       // getStartAndEndTimeinUserDefaults()
+        loadSettingsFromUserDefaults()
         checkForMidnightReset()
-       
     }
    // MARK: - functions
     
@@ -154,14 +153,29 @@ class EarningModel: ObservableObject {
     }
     
     private func checkForMidnightReset() {
-        
+
         let now = Date()
         let calendar = Calendar.current
         if !calendar.isDate(now, inSameDayAs: lastResetDate ?? Date()) {
             resetEarnings()
         }
     }
-    
+
+    private func loadSettingsFromUserDefaults() {
+        let defaults = UserDefaults(suiteName: "group.salarycounter")
+
+        // Load start and end times if they exist
+        if let savedStartTime = defaults?.object(forKey: "startTime") as? Date {
+            startTime = savedStartTime
+        }
+        if let savedEndTime = defaults?.object(forKey: "endTime") as? Date {
+            endTime = savedEndTime
+        }
+
+        // Ensure times are for today
+        updateStartAndEndTimesForToday()
+    }
+
     // MARK: - Public functions
     
     func updateEarnings() {
@@ -197,6 +211,14 @@ class EarningModel: ObservableObject {
         self.startTime = startTime
         self.endTime = endTime
         updateEarnings()
+
+        // Live Activity - Commented out
+        // Task {
+        //     await LiveActivityManager.shared.endLiveActivity()
+        //     if await LiveActivityManager.shared.shouldStartLiveActivityNow() {
+        //         try? await LiveActivityManager.shared.startLiveActivity()
+        //     }
+        // }
     }
     
     

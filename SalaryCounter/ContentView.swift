@@ -1,6 +1,7 @@
 import SwiftUI
 import WidgetKit
 import StoreKit
+// import ActivityKit  // Commented out - Live Activity not configured
 
 struct ContentView: View {
     @AppStorage("showWelcome") var showWelcome: Bool = true
@@ -45,6 +46,17 @@ struct MainTabView: View {
             performMigrationIfNeeded()
             WidgetCenter.shared.reloadAllTimelines()
             configureTabBarAppearance()
+
+            // Live Activity - Commented out
+            // Task {
+            //     if await LiveActivityManager.shared.shouldStartLiveActivityNow() {
+            //         if Activity<SalaryCounterWidgetAttributes>.activities.isEmpty {
+            //             try? await LiveActivityManager.shared.startLiveActivity()
+            //         }
+            //     } else {
+            //         await LiveActivityManager.shared.endLiveActivity()
+            //     }
+            // }
         }
     }
 
