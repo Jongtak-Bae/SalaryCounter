@@ -600,11 +600,11 @@ struct SettingsTab: View {
                         }
                     }
 
-                    NavigationLink {
-                        PromoCodeView()
-                    } label: {
-                        Row(icon: "app.gift.fill", iconColor: .red, title: "Promo Code")
-                    }
+//                    NavigationLink {
+//                        PromoCodeView()
+//                    } label: {
+//                        Row(icon: "app.gift.fill", iconColor: .red, title: "Promo Code")
+//                    }
 
                     NavigationLink {
                         AppIconCustomizerView(storeManager: storeManager)
